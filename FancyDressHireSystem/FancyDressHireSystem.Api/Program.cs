@@ -11,10 +11,8 @@ string connectionString = builder.Configuration.GetConnectionString("GrandAtelie
 builder.Services.AddSingleton(new DatabaseConnection(connectionString));
 builder.Services.AddSingleton<UserRepository>();
 builder.Services.AddSingleton<CostumeRepository>();
-feature/rental-repository
 builder.Services.AddSingleton<RentalRepository>();
 builder.Services.AddSingleton<CustomerRepository>();
-main
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

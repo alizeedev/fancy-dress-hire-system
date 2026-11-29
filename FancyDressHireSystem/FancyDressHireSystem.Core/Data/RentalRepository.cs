@@ -50,7 +50,7 @@ namespace FancyDressHireSystem.Core.Data
         {
             if (count <= 0)
                 return new Rental[0];
-            return await QueryRentalAsync("", "ORDER BY StartDate DESC, RenatlId DESC", count);
+            return await QueryRentalAsync("", "ORDER BY StartDate DESC, RentalId DESC", count);
         }
 
         ///<summary>
@@ -65,7 +65,7 @@ namespace FancyDressHireSystem.Core.Data
             {
                 using SqlCommand command = new SqlCommand(sql, connection);
                 command.Parameters.Add("@RentalId", SqlDbType.NVarChar, 10).Value = rental.RentalId;
-                command.Parameters.Add("@CostumeIdId", SqlDbType.NVarChar, 10).Value = rental.CostumeId;
+                command.Parameters.Add("@CostumeId", SqlDbType.NVarChar, 10).Value = rental.CostumeId;
                 command.Parameters.Add("@CustomerId", SqlDbType.NVarChar, 10).Value = rental.CustomerId;
                 command.Parameters.Add("@StartDate", SqlDbType.Date).Value = rental.StartDate;
                 command.Parameters.Add("@DueDate", SqlDbType.Date).Value = rental.DueDate;
@@ -136,7 +136,7 @@ namespace FancyDressHireSystem.Core.Data
         ///</summary>
         private async Task<Rental[]> QueryRentalAsync(string whereClause, string orderBy, int maxRows)
         {
-            string sql = "SELECT COUNT(*) FROM Rentals " + whereClause + ";" + "SELECT TOP(@MaxRows)" + RentalColumns + "FROM Rentals" + whereClause + " " + orderBy + ";";
+            string sql = "SELECT COUNT(*) FROM Rentals " + whereClause + ";" + "SELECT TOP (@MaxRows)" + RentalColumns + " FROM Rentals " + whereClause + " " + orderBy + ";";
             using SqlConnection connection = await _database.GetConnectionAsync();
             try
             {
