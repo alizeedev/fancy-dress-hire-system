@@ -62,14 +62,36 @@ public class DashboardController : ControllerBase
                     customerName = customer.FullName;
                 }
             }
+            string status;
+            if (rental.IsReturned)                 
+            {
+                status = "Returned";
+            }
+            else if (rental.IsOverdue)            
+            {
+                status = "Overdue";
+            }
+            else
+            {
+                status = "On Hire";
+            }
+
+            rows[i] = new                 
+            {
+                customerName,
+                costumeName,
+                dueDate = rental.DueDate.ToString("yyyy-MM-dd"),
+                status
+            };
         }
 
         return Ok(new
         {
             totalCostumes = totalPieces,
             available = availablePieces,
-            onHire = active.Length,                        
-            overdue = overdue.Length
+            onHire = active.Length,
+            overdue = overdue.Length,
+            recentRentals = rows
         });
         
     }
