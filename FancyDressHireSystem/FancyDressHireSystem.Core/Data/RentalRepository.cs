@@ -107,7 +107,7 @@ namespace FancyDressHireSystem.Core.Data
         ///<returns>True if the updated,false if the ID is not found or it was already returned</returns>
         public async Task<bool> MarkReturnedAsync(string rentalId, DateTime returnDate, decimal lateFee = 0)
         {
-            string sql = "UPDATE Rentals SET ReturnDate = @ReturnDate, LateFee = @LateFee" + "WHERE RentalId=@RentalId AND ReturnDate IS NULL;";
+            string sql = "UPDATE Rentals SET ReturnDate = @ReturnDate, LateFee = @LateFee " + " WHERE RentalId=@RentalId AND ReturnDate IS NULL;";
             using SqlConnection connection = await _database.GetConnectionAsync();
             try
             {
@@ -167,7 +167,7 @@ namespace FancyDressHireSystem.Core.Data
             }
         }
 
-        //<summary>
+        ///<summary>
         ///Turns the current database row into a Rental object.
         ///</summary>
         private static Rental ReadRental(SqlDataReader reader)

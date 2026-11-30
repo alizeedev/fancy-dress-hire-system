@@ -35,7 +35,7 @@ namespace FancyDressHireSystem.Core.Data
                 Customer[] customers = new Customer[count];
 
                 //read each row into the array
-                string sql = "SELECT CustomerId, FullName, Email, Phone" + "FROM Customers ORDER BY CustomerId;";
+                string sql = "SELECT CustomerId, FullName, Email, Phone " + " FROM Customers ORDER BY CustomerId;";
                 using SqlCommand command = new SqlCommand(sql, connection);
                 using SqlDataReader reader = await command.ExecuteReaderAsync();
 
@@ -67,7 +67,7 @@ namespace FancyDressHireSystem.Core.Data
             if (string.IsNullOrWhiteSpace(customerId))
                 return null;
 
-            string sql = "SELECT CustomerId, FullName, Email, Phone" + "FROM Customers WHERE CustomerId = @CustomerId;";
+            string sql = "SELECT CustomerId, FullName, Email, Phone " + " FROM Customers WHERE CustomerId = @CustomerId;";
             using SqlConnection connection = await _database.GetConnectionAsync();
             try
             {
@@ -104,6 +104,7 @@ namespace FancyDressHireSystem.Core.Data
                 using SqlCommand command = new SqlCommand(sql, connection);
                 command.Parameters.Add("@CustomerId", SqlDbType.NVarChar, 10).Value = customer.CustomerId;
                 command.Parameters.Add("@FullName", SqlDbType.NVarChar, 100).Value = customer.FullName;
+                command.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = customer.Email;
                 command.Parameters.Add("@Phone", SqlDbType.NVarChar, 15).Value = customer.Phone;
                 await command.ExecuteNonQueryAsync();
 
