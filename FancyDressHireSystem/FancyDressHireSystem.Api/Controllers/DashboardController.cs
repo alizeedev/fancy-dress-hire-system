@@ -38,6 +38,31 @@ public class DashboardController : ControllerBase
             totalPieces += costume.TotalQuantity;                 
             availablePieces += costume.AvailableQuantity;
         }
+        
+        object[] rows = new object[recent.Length];
+
+        for (int i = 0; i < recent.Length; i++)
+        {
+            Rental rental = recent[i];
+
+            string costumeName = "Unknown";
+            foreach (Costume costume in costumes)
+            {
+                if (costume.CostumeId == rental.CostumeId)
+                {
+                    costumeName = costume.CostumeName;
+                }
+            }
+
+            string customerName = "Unknown";
+            foreach (Customer customer in customers)
+            {
+                if (customer.CustomerId == rental.CustomerId)
+                {
+                    customerName = customer.FullName;
+                }
+            }
+        }
 
         return Ok(new
         {
