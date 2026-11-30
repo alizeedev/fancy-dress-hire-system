@@ -30,9 +30,16 @@ public class AuthController : ControllerBase
         {
             return BadRequest(new { error = "Please provide a username and password" });
         }
-
-        User? user = await _users.GetByUsernameAsync(request.UserName);
-
+        
+        User? user;
+        try
+        {
+            user = await _users.GetByUsernameAsync(request.UserName);
+        }
+        catch (InvalidOperationException)                                  
+        {
+            return StatusCode(500, new { error = "Database is not available" });   
+        }
         if (user == null)
         {
             return Unauthorized(new { error = "Invalid username or password" });
@@ -42,6 +49,7 @@ public class AuthController : ControllerBase
         {
             return Unauthorized(new { error = "Invalid username or password" });
         }
+        
         
         Claim[] claims =
         {
