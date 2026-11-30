@@ -124,5 +124,65 @@ namespace FancyDressHireSystem.Tests
             Assert.AreEqual(1, table.Count);
         }
 
+        // TEST 8: after Remove, Search for that key should be null
+        [TestMethod]
+        public void HashTable_SearchAfterRemove_ReturnsNull()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+            table.Add("GA001", MakeCostume("GA001"));
+            table.Remove("GA001");
+
+            // ACT: look up the key we just removed.
+            Costume? found = table.Search("GA001");
+
+            // ASSERT: it should be gone, so null comes back.
+            Assert.IsNull(found);
+        }
+
+        // TEST 9: adding many items triggers a resize
+        // Default capacity is 16 and the table resizes when it goes above 75% full, so the 13th Add triggers a resize. Adding
+        // 20 items forces at least one resize; every item must still be findable after the resize finishes.
+        [TestMethod]
+        public void HashTable_AfterResize_KeepsAllItems()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+
+            // ACT: add 20 costumes with IDs GA000..GA019.
+            for (int i = 0; i < 20; i++)
+            {
+                string id = "GA" + i.ToString("D3");   // "GA000","GA001",...
+                table.Add(id, MakeCostume(id));
+            }
+
+            // ASSERT 1: Count should be exactly 20 (nothing lost in resize).
+            Assert.AreEqual(20, table.Count);
+
+            // ASSERT 2: every key we added should still be findable.
+            for (int i = 0; i < 20; i++)
+            {
+                string id = "GA" + i.ToString("D3");
+                Assert.IsNotNull(table.Search(id));
+            }
+        }
+
+        //TEST 10: two keys that hash to the same bucket both work
+        // "A" is char 65 and "Q" is char 81. The default capacity is 16,
+        // so 65 % 16 == 81 % 16 == 1 -- both land in bucket 1. If the
+        // chain (linked list inside the bucket) is broken, one of them
+        // would be lost. Both should still be findable.
+        [TestMethod]
+        public void HashTable_WithCollidingKeys_FindsBoth()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+
+            // ACT: add two keys that are KNOWN to collide (same bucket).
+            table.Add("A", MakeCostume("A"));
+            table.Add("Q", MakeCostume("Q"));
+
+            // ASSERT: both should still be findable; neither was dropped.
+            Assert.IsNotNull(table.Search("A"));
+            Assert.IsNotNull(table.Search("Q"));
+        }
+
     }
 }
