@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using FancyDressHireSystem.Core.Data;
+using FancyDressHireSystem.Core.DataStructures;
+using FancyDressHireSystem.Core.Models;
 var builder = WebApplication.CreateBuilder(args);
+
 
 // Add services to the container.
 
@@ -13,6 +16,9 @@ builder.Services.AddSingleton<UserRepository>();
 builder.Services.AddSingleton<CostumeRepository>();
 builder.Services.AddSingleton<RentalRepository>();
 builder.Services.AddSingleton<CustomerRepository>();
+// One shared HashTable each, loaded once at startup (see below)
+builder.Services.AddSingleton<HashTable<Costume>>();
+builder.Services.AddSingleton<HashTable<Customer>>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -22,6 +28,34 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 
 var app = builder.Build();
+
+// Load the database into the HashTables once, at startup
+CostumeRepository costumeRepository = app.Services.GetRequiredService<CostumeRepository>();
+CustomerRepository customerRepository = app.Services.GetRequiredService<CustomerRepository>();
+HashTable<Costume> costumeTable = app.Services.GetRequiredService<HashTable<Costume>>();
+HashTable<Customer> customerTable = app.Services.GetRequiredService<HashTable<Customer>>();
+
+try
+{
+    Costume[] costumes = await costumeRepository.GetAllAsync();
+    for (int i = 0; i < costumes.Length; i++)
+    {
+        costumeTable.Add(costumes[i].CostumeId, costumes[i]);
+    }
+    
+    Customer[] customers = await customerRepository.GetAllAsync();
+    for (int i = 0; i < customers.Length; i++)
+    {
+        customerTable.Add(customers[i].CustomerId, customers[i]);
+    }
+
+    Console.WriteLine("Loaded " + costumeTable.Count + " costumes, " + customerTable.Count + " customers");
+}
+catch (InvalidOperationException)
+{
+    // DB down at startup: app still starts, tables stay empty
+    Console.WriteLine("Database not available at startup - HashTables are empty");
+}
 
 // Safety net: any unhandled error becomes { "error": "..." } instead of an error page
 app.UseExceptionHandler(errorApp =>
