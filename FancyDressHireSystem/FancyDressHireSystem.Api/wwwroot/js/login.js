@@ -2,7 +2,7 @@
 
 /* Temporary switch: true = use a test login so the page works
    on its own. Set to false once the real login API is ready. */
-const USE_FAKE = true;
+const USE_FAKE = false;
 
 /* Grab the parts of the form we need from the HTML. */
 const form     = document.getElementById("loginForm");

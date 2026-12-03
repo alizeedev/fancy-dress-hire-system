@@ -5,7 +5,7 @@
    and the same function names will fetch from the server instead.
  */
 
-const USE_FAKE = true;
+const USE_FAKE = false;
 
 /* ---- Sample data (only used while USE_FAKE is true) ----
    Fields match the backend: CostumeId, CostumeName, Category, Era,
