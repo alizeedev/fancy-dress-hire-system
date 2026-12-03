@@ -125,6 +125,31 @@ namespace FancyDressHireSystem.Core.DataStructures
                 }
             }
         }
+        // Returns every value in the table as an array (order = drawer order, not ID order)
+        public TValue[] GetAll()
+        { 
+            TValue[] results = new TValue[_count];
+            int position = 0;
+            for (int i = 0; i < _capacity; i++)
+            {
+                HashNode<string, TValue>? node = _buckets[i];
+                while (node != null)
+                {
+                    results[position] = node.Value;
+                    position++;
+                    node = node.Next;
+                    
+                }
+            }
+            return results;
+            
+            
+            
+            
+           
+        }
+        
+        
 
     }
 }
