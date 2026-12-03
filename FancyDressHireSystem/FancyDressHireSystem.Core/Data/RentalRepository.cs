@@ -168,6 +168,32 @@ namespace FancyDressHireSystem.Core.Data
         }
 
         ///<summary>
+        ///Finds one rental by its ID</summary>
+        ///<returns>The rental  or null if not found</returns>
+        public async Task<Rental?> GetByIdAsync(string rentalId)
+        {
+            string sql = "SELECT " + RentalColumns + " FROM Rentals WHERE RentalId = @RentalId;";
+
+            using SqlConnection connection = await _database.GetConnectionAsync();
+            try
+            {
+                using SqlCommand command = new SqlCommand(sql, connection);
+                command.Parameters.Add("@RentalId", SqlDbType.NVarChar, 10).Value = rentalId;
+
+                using SqlDataReader reader = await command.ExecuteReaderAsync();
+                if (!await reader.ReadAsync())
+                    return null;
+                return ReadRental(reader);
+            }
+
+            catch (SqlException)
+            {
+                throw new InvalidOperationException("Database is not available");
+            }
+
+        }
+
+        ///<summary>
         ///Turns the current database row into a Rental object.
         ///</summary>
         private static Rental ReadRental(SqlDataReader reader)
