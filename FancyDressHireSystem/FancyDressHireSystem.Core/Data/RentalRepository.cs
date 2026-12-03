@@ -1,6 +1,7 @@
 ﻿using System.Data;
 using Microsoft.Data.SqlClient;
 using FancyDressHireSystem.Core.Models;
+using Microsoft.IdentityModel.Tokens;
 
 namespace FancyDressHireSystem.Core.Data
 {
@@ -193,6 +194,51 @@ namespace FancyDressHireSystem.Core.Data
 
         }
 
+        ///<summary>
+        ///Returns a rental: sets the return date and late fee and puts the costume back in stock.
+        ///Both updates run in one transaction so either both are saved or neither is saved.
+        ///</summary>
+        ///<returns>True if returned and false if rental wasnt found or if it was already returned.</returns>
+        public async Task<bool> ReturnRentalAsync(string rentalId, string costumeId, DateTime returnDate, decimal lateFee)
+        {
+            string updateRental = "Update Rentals SET ReturnDate = @ReturnDate, LateFee = @LateFee " + "WHERE RentalId = @RentalId AND ReturnDate IS NULL;";
+            string updateStock = "UPDATE Costumes SET AvailableQuantity = AvailableQuantity + 1 " + "WHERE CostumeId = @CostumeId AND AvailableQuantity < TotalQuantity;";
+
+            using SqlConnection connection = await _database.GetConnectionAsync();
+            using SqlTransaction transaction = connection.BeginTransaction();
+            try
+            {
+                //Mark the rental as returned
+                using SqlCommand rentalCommand = new SqlCommand(updateRental, connection, transaction);
+                rentalCommand.Parameters.Add("@RentalId", SqlDbType.NVarChar, 10).Value = rentalId;
+                rentalCommand.Parameters.Add("@ReturnDate", SqlDbType.Date).Value = returnDate;
+                AddMoneyParameter(rentalCommand, "@LateFee", lateFee);
+
+                int rowsChanged = await rentalCommand.ExecuteNonQueryAsync();
+                if (rowsChanged == 0)
+                {
+                    // not found or already returned: undo and stop
+                    await transaction.RollbackAsync();
+                    return false;
+                }
+
+                // put one unit of the costume back in stock
+                using SqlCommand stockCommand = new SqlCommand(updateStock, connection, transaction);
+                stockCommand.Parameters.Add("@CostumeId", SqlDbType.NVarChar, 10).Value = costumeId;
+                await stockCommand.ExecuteNonQueryAsync();
+
+                //both worked: save them together
+                await transaction.CommitAsync();
+                return true;
+            }
+            catch (SqlException)
+            {
+                //if anything failed, undo both changes
+                await transaction.RollbackAsync();
+                throw new InvalidOperationException("Database is not available");
+            }
+        }
+            
         ///<summary>
         ///Turns the current database row into a Rental object.
         ///</summary>

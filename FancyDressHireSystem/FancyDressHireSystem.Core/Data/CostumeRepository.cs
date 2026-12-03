@@ -1,7 +1,7 @@
 ﻿using System.Data;
 using Microsoft.Data.SqlClient;
 using FancyDressHireSystem.Core.Models;
-using System.Security.Cryptography.X509Certificates;
+
 
 namespace FancyDressHireSystem.Core.Data
 {
@@ -165,6 +165,31 @@ namespace FancyDressHireSystem.Core.Data
                     throw new InvalidOperationException("Database is not available");
                 }
             }
+        ///<summary>
+        ///To find one costume by its ID.
+        ///</summary>
+        ///<returns>The costume, or null if not found.</returns>
+        public async Task<Costume?> GetByIdAsync(string costumeId)
+        {
+            string sql = "SELECT CostumeId, CostumeName, Category, Era, Size, " + "DailyHirePrice, TotalQuantity, AvailableQuantity " + "From Costumes WHERE CostumeId = @CostumeId;";
+
+            using SqlConnection connection  = await _database.GetConnectionAsync();
+            try
+            {
+                using SqlCommand command = new SqlCommand(sql, connection);
+                command.Parameters.Add("@CostumeId", SqlDbType.NVarChar, 10).Value = costumeId;
+
+                using SqlDataReader reader = await command.ExecuteReaderAsync();
+                if (!await reader.ReadAsync())
+                    return null;
+                return ReadCostume(reader);
+            }
+            catch (SqlException)
+            {
+                throw new InvalidOperationException("Database is not available");
+            }
+
+        }
 
         ///<summary>
         ///Turns the current database row into a costume object</summary>
