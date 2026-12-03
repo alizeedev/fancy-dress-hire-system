@@ -55,7 +55,14 @@ async function apiGet(url) {
 
     const res = await fetch(url, { credentials: "same-origin" });
     if (res.status === 401) { window.location.href = "login.html"; throw new Error("Not logged in"); }
-    if (!res.ok) throw new Error("Request failed");
+    if (!res.ok) {
+        let errorMsg = "Request failed";
+        try {
+            const data = await res.json();
+            if (data.error) errorMsg = data.error;
+        } catch (e) { /* no JSON body */ }
+        throw new Error(errorMsg);
+    }
     return res.json();
 }
 
@@ -70,7 +77,14 @@ async function apiPost(url, body) {
         body: JSON.stringify(body)
     });
     if (res.status === 401) { window.location.href = "login.html"; throw new Error("Not logged in"); }
-    if (!res.ok) throw new Error("Request failed");
+    if (!res.ok) {
+        let errorMsg = "Request failed";
+        try {
+            const data = await res.json();
+            if (data.error) errorMsg = data.error;
+        } catch (e) { /* no JSON body */ }
+        throw new Error(errorMsg);
+    }
     return res.json();
 }
 
