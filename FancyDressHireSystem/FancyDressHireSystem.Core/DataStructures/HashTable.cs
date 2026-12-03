@@ -6,6 +6,7 @@ namespace FancyDressHireSystem.Core.DataStructures
         private HashNode<string, TValue>?[] _buckets;
         private int _capacity;
         private int _count;
+        private readonly object _lock = new object();
 
         public int Count
         {
@@ -34,76 +35,88 @@ namespace FancyDressHireSystem.Core.DataStructures
         // Adds a new item. Throws an error if the key is already used
         public void Add(string key, TValue value)
         {
-            int index = Hash(key);
-            HashNode<string, TValue>? node = _buckets[index];
-
-            while (node != null)
+            lock (_lock)
             {
-                if (node.Key == key)
+                int index = Hash(key);
+                HashNode<string, TValue>? node = _buckets[index];
+
+                while (node != null)
                 {
-                    throw new ArgumentException("Key already exists: " + key);
+                    if (node.Key == key)
+                    {
+                        throw new ArgumentException("Key already exists: " + key);
+                    }
+                    node = node.Next;
                 }
-                node = node.Next;
-            }
 
-            HashNode<string, TValue> newNode = new HashNode<string, TValue>(key, value);
-            newNode.Next = _buckets[index];
-            _buckets[index] = newNode;
-            _count = _count + 1;
+                HashNode<string, TValue> newNode = new HashNode<string, TValue>(key, value);
+                newNode.Next = _buckets[index];
+                _buckets[index] = newNode;
+                _count = _count + 1;
 
-            // Resize check 
-            // Grow the cabinet when it's more than 75% full
-            if ((double)_count / _capacity > 0.75)
-            {
-                Resize();
+                // Resize check 
+                // Grow the cabinet when it's more than 75% full
+                if ((double)_count / _capacity > 0.75)
+                {
+                    Resize();
+                }
             }
+            
         }
         
         // Finds an item by its key. Returns null if it isn't there
         public TValue? Search(string key)
         {
-            int index = Hash(key);
-            HashNode<string, TValue>? node = _buckets[index];
-
-            while (node != null)
+            lock (_lock)
             {
-                if (node.Key == key)
-                {
-                    return node.Value;
-                }
-                node = node.Next;
-            }
+                int index = Hash(key);
+                HashNode<string, TValue>? node = _buckets[index];
 
-            return null;
+                while (node != null)
+                {
+                    if (node.Key == key)
+                    {
+                        return node.Value;
+                    }
+                    node = node.Next;
+                }
+
+                return null;
+            }
+            
         }
         
         // Removes an item by its key. Returns true if removed, false if not found
         public bool Remove(string key)
         {
-            int index = Hash(key);
-            HashNode<string, TValue>? node = _buckets[index];
-            HashNode<string, TValue>? previousNode = null;
-
-            while (node != null)
+            lock (_lock)
             {
-                if (node.Key == key)
-                {
-                    if (previousNode == null)
-                    {
-                        _buckets[index] = node.Next;
-                    }
-                    else
-                    {
-                        previousNode.Next = node.Next;
-                    }
-                    _count = _count - 1;
-                    return true;
-                }
-                previousNode = node;
-                node = node.Next;
-            }
+                int index = Hash(key);
+                HashNode<string, TValue>? node = _buckets[index];
+                HashNode<string, TValue>? previousNode = null;
 
-            return false;
+                while (node != null)
+                {
+                    if (node.Key == key)
+                    {
+                        if (previousNode == null)
+                        {
+                            _buckets[index] = node.Next;
+                        }
+                        else
+                        {
+                            previousNode.Next = node.Next;
+                        }
+                        _count = _count - 1;
+                        return true;
+                    }
+                    previousNode = node;
+                    node = node.Next;
+                }
+
+                return false;
+            }
+            
         }
         // Doubles the number of drawers and moves every card into its new drawer
         private void Resize()
@@ -127,43 +140,48 @@ namespace FancyDressHireSystem.Core.DataStructures
         }
         // Returns every value in the table as an array (order = drawer order, not ID order)
         public TValue[] GetAll()
-        { 
-            TValue[] results = new TValue[_count];
-            int position = 0;
-            for (int i = 0; i < _capacity; i++)
+        {
+            lock (_lock)
             {
-                HashNode<string, TValue>? node = _buckets[i];
-                while (node != null)
+                TValue[] results = new TValue[_count];
+                int position = 0;
+                for (int i = 0; i < _capacity; i++)
                 {
-                    results[position] = node.Value;
-                    position++;
-                    node = node.Next;
+                    HashNode<string, TValue>? node = _buckets[i];
+                    while (node != null)
+                    {
+                        results[position] = node.Value;
+                        position++;
+                        node = node.Next;
                     
+                    }
                 }
+                return results; 
             }
-            return results;
+            
             
         }
         
         // Returns every value that passes the test, e.g. FindAll(c => c.Category == "Royal")
         public TValue[] FindAll(Func<TValue, bool> match)
         {
-            // Pass 1: count the matches
-            int matches = 0;
-            for (int i = 0; i < _capacity; i++)
+            lock (_lock)
             {
-                HashNode<string, TValue>? node = _buckets[i];
-                while (node != null)
+                int matches = 0;
+                for (int i = 0; i < _capacity; i++)
                 {
-                    if (match(node.Value))
+                    HashNode<string, TValue>? node = _buckets[i];
+                    while (node != null)
                     {
-                        matches++;
+                        if (match(node.Value))
+                        {
+                            matches++;
+                        }
+                        node = node.Next;
                     }
-                    node = node.Next;
                 }
-            }
             
-            TValue[] results = new TValue[matches];
+                TValue[] results = new TValue[matches];
                 int position = 0;
                 for (int i = 0; i < _capacity; i++)
                 {
@@ -172,8 +190,8 @@ namespace FancyDressHireSystem.Core.DataStructures
                     {
                         if (match(node.Value))
                         {
-                                results[position] = node.Value;
-                                position++;
+                            results[position] = node.Value;
+                            position++;
                                 
                         }
                         node = node.Next;
@@ -181,7 +199,9 @@ namespace FancyDressHireSystem.Core.DataStructures
                     
                 }
 
-            return results;
+                return results;
+            }
+            
         }
     }
 }
