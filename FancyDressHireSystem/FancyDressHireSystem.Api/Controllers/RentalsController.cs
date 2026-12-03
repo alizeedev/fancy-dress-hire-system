@@ -48,7 +48,7 @@ public class RentalsController : ControllerBase
                     rentalId = rental.RentalId,
                     customerName = FindCustomerName(customers, rental.CustomerId),
                     costumeName = FindCostumeName(costumes, rental.CostumeId),
-                    dueDate = rental.DueDate.ToString("yyy-MM-dd"),
+                    dueDate = rental.DueDate.ToString("yyyy-MM-dd"),
                     status = rental.IsOverdue ? "Overdue" : "On Hire"
 
                 };
