@@ -143,13 +143,45 @@ namespace FancyDressHireSystem.Core.DataStructures
             }
             return results;
             
-            
-            
-            
-           
         }
         
-        
+        // Returns every value that passes the test, e.g. FindAll(c => c.Category == "Royal")
+        public TValue[] FindAll(Func<TValue, bool> match)
+        {
+            // Pass 1: count the matches
+            int matches = 0;
+            for (int i = 0; i < _capacity; i++)
+            {
+                HashNode<string, TValue>? node = _buckets[i];
+                while (node != null)
+                {
+                    if (match(node.Value))
+                    {
+                        matches++;
+                    }
+                    node = node.Next;
+                }
+            }
+            
+            TValue[] results = new TValue[matches];
+                int position = 0;
+                for (int i = 0; i < _capacity; i++)
+                {
+                    HashNode<string, TValue>? node = _buckets[i];
+                    while (node != null)
+                    {
+                        if (match(node.Value))
+                        {
+                                results[position] = node.Value;
+                                position++;
+                                
+                        }
+                        node = node.Next;
+                    }
+                    
+                }
 
+            return results;
+        }
     }
 }
