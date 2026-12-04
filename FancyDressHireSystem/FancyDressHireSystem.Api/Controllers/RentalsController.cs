@@ -65,6 +65,61 @@ public class RentalsController : ControllerBase
         }
     }
 
+    ///<summary>
+    ///POST/api/rentals, hires a costume to a customer.
+    ///</summary>
+    ///<returns> 201 with the same rental ID and cost, 400 for bad input, 404 if customer or costume doesnt exist, 409 if the costume is fully hired
+    ///500 if the database is down.</returns>
+    [HttpPost]
+    public async Task<IActionResult> Hire([FromBody] HireRequest request)
+    {
+        //check the input
+        if (string.IsNullOrWhiteSpace(request.CostumeId) || string.IsNullOrWhiteSpace(request.CustomerId)
+            || request.StartDate == null || request.DueDate == null)
+            return BadRequest(new { error = "Costume, customer, start date and due date are all required" });
+
+        DateTime startDate = request.StartDate.Value.Date;
+        DateTime dueDate = request.DueDate.Value.Date;
+        if (startDate < DateTime.Today)
+            return BadRequest(new { error = "Start date cannot be in the past"});
+        if (dueDate < startDate)
+            return BadRequest(new { error = "Due date cannot be before the start date" });
+        // find the costume and customer in the hash table(fast lookup)
+        Costume? costume = _costumeTable.Search(request.CostumeId.Trim());
+        if (costume == null)
+            return NotFound(new { error = $"Costume {request.CostumeId} not found " });
+        Customer? customer = _customerTable.Search(request.CustomerId.Trim());
+        if (customer == null)
+            return NotFound(new { error = $"Customer {request.CustomerId} not found " });
+        if (!costume.IsAvailable)
+            return Conflict(new {error = $"{costume.CostumeName} is fully hired and not available" });
+        //work out the cost: days * daily hire price
+        int days = (dueDate - startDate).Days;
+        if (days < 1)
+            days = 1;
+        decimal totalCost = days * costume.DailyHirePrice;
+        try
+        {
+            //save it: stock -1, new rental , all in one transaction
+            string rentalId = await _rentals.GetNextIdAsync();
+            Rental rental = new Rental(rentalId, costume.CostumeId, customer.CustomerId, startDate, dueDate, null, totalCost, 0, false);
+
+            bool hired = await _rentals.HireRentalAsync(rental);
+            if (!hired)
+                return Conflict(new { error = $"{costume.CostumeName} is fully hired and not available" });
+
+            //keep the hash table in step with the database
+            if (costume.AvailableQuantity > 0)
+                costume.AvailableQuantity = costume.AvailableQuantity - 1;
+            return StatusCode(201, new { rentalId, totalCost });
+        }
+        catch (InvalidOperationException)
+        {
+            return StatusCode(500, new { error = "Datebase is not available" });
+        }
+
+    } 
+
     /// <summary>
     /// POST /api/rentals/{id}/return - returns a costume and works out any late fee.
     /// </summary>
@@ -90,6 +145,11 @@ public class RentalsController : ControllerBase
             bool returned = await _rentals.ReturnRentalAsync(id, rental.CostumeId, today, lateFee);
             if (!returned)
                 return BadRequest(new { error = $"Rental {id} has already been returned" });
+
+            //keep the hash table in step with database
+            Costume? cached = _costumeTable.Search(rental.CostumeId);
+            if (cached!= null && cached.AvailableQuantity < cached.TotalQuantity)
+                cached.AvailableQuantity = cached.AvailableQuantity + 1;
 
             return Ok(new { rentalId = id, lateFee });
         }
@@ -121,4 +181,19 @@ public class RentalsController : ControllerBase
             return "Unknown";
         return customer.FullName;
     }
+}
+
+///<summary>
+///TheJSON body sent by the hire form
+///</summary>
+public class HireRequest
+{
+    ///<summary>The costume's ID </summary>
+    public string? CostumeId { get; set; }
+    ///<summary>The customer hiring it (Id)</summary>
+    public string? CustomerId { get; set; }
+    ///<summary>The hire start date</summary>
+    public DateTime? StartDate { get; set; }
+    ///<summary>The hire due date</summary>
+    public DateTime? DueDate { get; set; }
 }
