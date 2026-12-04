@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FancyDressHireSystem.Core.Data;
+using FancyDressHireSystem.Core.DataStructures;
 using FancyDressHireSystem.Core.Models;
 
 namespace FancyDressHireSystem.Api.Controllers;
@@ -13,12 +14,14 @@ namespace FancyDressHireSystem.Api.Controllers;
 public class CustomersController : ControllerBase
 {
     private readonly CustomerRepository _customers;
+    private readonly HashTable<Customer> _customerTable;
     ///<summary>
-    ///Creates the controller with customer repository
+    ///Creates the controller with customer repository and HashTable
     ///</summary>
-    public CustomersController(CustomerRepository customers)
+    public CustomersController(CustomerRepository customers, HashTable<Customer> customerTable)
     {
         _customers = customers;
+        _customerTable = customerTable;
     }
     ///<summary>
     ///GET/api/customers, every customer for the hire form dropdown
@@ -53,6 +56,7 @@ public class CustomersController : ControllerBase
                 request.Email ?? "",
                 request.Phone ?? "");
             await _customers.InsertAsync(customer);
+            _customerTable.Add(customer.CustomerId, customer);
             return StatusCode(201, customer);        
         }
 
