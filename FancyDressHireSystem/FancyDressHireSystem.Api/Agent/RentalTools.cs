@@ -22,4 +22,12 @@ public class RentalTools
     {
         return await _rentals.GetOverdueAsync();
     }
+    
+    [KernelFunction("get_rental")]
+    [Description("Gets one rental by its ID, for example R007")]
+    public async Task<Rental?> GetRentalAsync(
+        [Description("The rental ID, for example R007")] string rentalId)
+    {
+        return await _rentals.GetByIdAsync(rentalId);
+    }
 }
