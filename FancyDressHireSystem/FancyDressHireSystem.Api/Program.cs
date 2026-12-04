@@ -1,6 +1,12 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using FancyDressHireSystem.Core.Data;
+using FancyDressHireSystem.Core.DataStructures;
+using FancyDressHireSystem.Core.Models;
+using Microsoft.SemanticKernel;
+using System.Net.Security;
+using System.Security.Cryptography.X509Certificates;
 var builder = WebApplication.CreateBuilder(args);
+
 
 // Add services to the container.
 
@@ -13,6 +19,45 @@ builder.Services.AddSingleton<UserRepository>();
 builder.Services.AddSingleton<CostumeRepository>();
 builder.Services.AddSingleton<RentalRepository>();
 builder.Services.AddSingleton<CustomerRepository>();
+// One shared HashTable each, loaded once at startup (see below)
+builder.Services.AddSingleton<HashTable<Costume>>();
+builder.Services.AddSingleton<HashTable<Customer>>();
+
+// AI agent: Semantic Kernel talking to Groq (OpenAI-compatible endpoint)
+string groqKey = builder.Configuration["Groq:ApiKey"] ?? "";
+
+
+// Some networks/Macs can't reach the certificate revocation server (RevocationStatusUnknown).
+// Accept ONLY that problem; every other certificate error is still rejected.
+SocketsHttpHandler groqHandler = new SocketsHttpHandler
+{
+    SslOptions = new SslClientAuthenticationOptions
+    {
+        RemoteCertificateValidationCallback = (sender, certificate, chain, errors) =>
+        {
+            if (errors == SslPolicyErrors.None) return true;
+            if (errors != SslPolicyErrors.RemoteCertificateChainErrors || chain == null) return false;
+            foreach (X509ChainStatus status in chain.ChainStatus)
+            {
+                if (status.Status != X509ChainStatusFlags.RevocationStatusUnknown &&
+                    status.Status != X509ChainStatusFlags.OfflineRevocation)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+};
+HttpClient groqHttpClient = new HttpClient(groqHandler);
+#pragma warning disable SKEXP0010
+builder.Services.AddKernel()
+    .AddOpenAIChatCompletion(
+        modelId: "openai/gpt-oss-20b",
+        endpoint: new Uri("https://api.groq.com/openai/v1"),
+        apiKey: groqKey,
+        httpClient: groqHttpClient);
+#pragma warning restore SKEXP0010
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -22,6 +67,34 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 
 var app = builder.Build();
+
+// Load the database into the HashTables once, at startup
+CostumeRepository costumeRepository = app.Services.GetRequiredService<CostumeRepository>();
+CustomerRepository customerRepository = app.Services.GetRequiredService<CustomerRepository>();
+HashTable<Costume> costumeTable = app.Services.GetRequiredService<HashTable<Costume>>();
+HashTable<Customer> customerTable = app.Services.GetRequiredService<HashTable<Customer>>();
+
+try
+{
+    Costume[] costumes = await costumeRepository.GetAllAsync();
+    for (int i = 0; i < costumes.Length; i++)
+    {
+        costumeTable.Add(costumes[i].CostumeId, costumes[i]);
+    }
+    
+    Customer[] customers = await customerRepository.GetAllAsync();
+    for (int i = 0; i < customers.Length; i++)
+    {
+        customerTable.Add(customers[i].CustomerId, customers[i]);
+    }
+
+    Console.WriteLine("Loaded " + costumeTable.Count + " costumes, " + customerTable.Count + " customers");
+}
+catch (InvalidOperationException)
+{
+    // DB down at startup: app still starts, tables stay empty
+    Console.WriteLine("Database not available at startup - HashTables are empty");
+}
 
 // Safety net: any unhandled error becomes { "error": "..." } instead of an error page
 app.UseExceptionHandler(errorApp =>
