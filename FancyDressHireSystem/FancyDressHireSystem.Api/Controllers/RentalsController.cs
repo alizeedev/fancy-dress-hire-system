@@ -115,7 +115,7 @@ public class RentalsController : ControllerBase
         }
         catch (InvalidOperationException)
         {
-            return StatusCode(500, new { error = "Datebase is not available" });
+            return StatusCode(500, new { error = "Database is not available" });
         }
 
     } 
@@ -134,6 +134,8 @@ public class RentalsController : ControllerBase
                 return NotFound(new { error = $"Rental {id} not found" });
             if (rental.IsReturned)
                 return BadRequest(new { error = $"Rental {id} has already been returned" });
+            if (DateTime.Today < rental.StartDate)
+                return BadRequest(new { error = "This rental hasn't started yet" });
 
             Costume? costume = await _costumes.GetByIdAsync(rental.CostumeId);
             if (costume == null)
