@@ -184,5 +184,29 @@ namespace FancyDressHireSystem.Tests
             Assert.IsNotNull(table.Search("Q"));
         }
 
+        // ---- TEST 11: removing a key from the MIDDLE of a chain keeps the rest ----
+        // "A" (65), "Q" (81) and "a" (97) all mod 16 give 1, so all three land
+        // in bucket 1. Add them in that order and the chain becomes a -> Q -> A
+        // (Add prepends). Removing "Q" should leave "A" and "a" findable and
+        // should drop Count by 1.
+        [TestMethod]
+        public void HashTable_RemovingMiddleOfChain_KeepsOtherKeys()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+            table.Add("A", MakeCostume("A"));
+            table.Add("Q", MakeCostume("Q"));
+            table.Add("a", MakeCostume("a"));
+
+            // ACT: remove the middle key in the chain.
+            bool removed = table.Remove("Q");
+
+            // ASSERT: Remove reports success; the middle is gone; the other two remain.
+            Assert.IsTrue(removed);
+            Assert.IsNull(table.Search("Q"));
+            Assert.IsNotNull(table.Search("A"));
+            Assert.IsNotNull(table.Search("a"));
+            Assert.AreEqual(2, table.Count);
+        }
+
     }
 }
