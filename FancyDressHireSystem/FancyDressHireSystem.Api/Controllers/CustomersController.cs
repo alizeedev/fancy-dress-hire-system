@@ -26,7 +26,7 @@ public class CustomersController : ControllerBase
     ///<summary>
     ///GET/api/customers, every customer for the hire form dropdown
     ///</summary>
-    ///<returns>200 with all customers or 500 if the database is down.</returns>
+    ///<returns>200 with all customers, from the HashTable if the database is down.</returns>
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -37,7 +37,9 @@ public class CustomersController : ControllerBase
         }
         catch (InvalidOperationException)
         {
-            return StatusCode(500, new { error = "Database is not available" });
+            // DB down: serve the copy loaded at startup
+            Customer[] backup = _customerTable.GetAll();
+            return Ok(backup);
         }
     }
     ///<summary>
@@ -69,6 +71,7 @@ public class CustomersController : ControllerBase
         catch (InvalidOperationException)
         {
             return StatusCode(500, new { error = "Database is not available" });
+            
 
         }
 
