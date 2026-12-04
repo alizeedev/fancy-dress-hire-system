@@ -36,7 +36,7 @@ public class RentalTools
     }
     
     [KernelFunction("calculate_late_fee")]
-    [Description("Works out the late fee in rupees for a rental if it is returned today")]
+    [Description("Works out the late fee in Mauritian rupees (Rs) for a rental if it is returned today")]
     public async Task<decimal?> CalculateLateFeeAsync(
         [Description("The rental ID, for example R007")] string rentalId)
     {
