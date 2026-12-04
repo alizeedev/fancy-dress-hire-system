@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.SemanticKernel;
 using Microsoft.SemanticKernel.ChatCompletion;
+using Microsoft.SemanticKernel.Connectors.OpenAI;
 
 namespace FancyDressHireSystem.Api.Controllers;
 
@@ -43,7 +44,11 @@ public class ChatController : ControllerBase
         try
         {
             IChatCompletionService chat = _kernel.GetRequiredService<IChatCompletionService>();
-            ChatMessageContent answer = await chat.GetChatMessageContentAsync(history);
+            OpenAIPromptExecutionSettings settings = new OpenAIPromptExecutionSettings
+            {
+                FunctionChoiceBehavior = FunctionChoiceBehavior.Auto()
+            };
+            ChatMessageContent answer = await chat.GetChatMessageContentAsync(history, settings, _kernel);
             return Ok(new { reply = answer.Content, confirm = (object?)null });   
         }
         catch (Exception ex)
