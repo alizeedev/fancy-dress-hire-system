@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FancyDressHireSystem.Core.Data;
+using FancyDressHireSystem.Core.DataStructures;
 using FancyDressHireSystem.Core.Models;
 using FancyDressHireSystem.Core.Services;
 
@@ -16,16 +17,18 @@ public class RentalsController : ControllerBase
 {
     private readonly RentalRepository _rentals;
     private readonly CostumeRepository _costumes;
-    private readonly CustomerRepository _customers;
+    private readonly HashTable<Costume> _costumeTable;
+    private readonly HashTable<Customer> _customerTable;
 
     ///<summary>
-    ///Creates the controller with the repositories it needs.</summary>
+    ///Creates the controller with the repositories and HashTables it needs.</summary>
     
-    public RentalsController(RentalRepository rentals, CostumeRepository costumes, CustomerRepository customers)
+    public RentalsController(RentalRepository rentals, CostumeRepository costumes, HashTable<Costume> costumeTable, HashTable<Customer> customerTable)
     {
         _rentals = rentals;
         _costumes = costumes;
-        _customers = customers;
+        _costumeTable = costumeTable;
+        _customerTable = customerTable;
     }
 
     ///<summary>
@@ -38,8 +41,6 @@ public class RentalsController : ControllerBase
         try
         {
             Rental[] active = await _rentals.GetActiveAsync();
-            Costume[] costumes = await _costumes.GetAllAsync();
-            Customer[] customers = await _customers.GetAllAsync();
 
             object[] rows = new object[active.Length];
             for (int i=0; i < active.Length; i++)
@@ -48,8 +49,8 @@ public class RentalsController : ControllerBase
                 rows[i] = new
                 {
                     rentalId = rental.RentalId,
-                    customerName = FindCustomerName(customers, rental.CustomerId),
-                    costumeName = FindCostumeName(costumes, rental.CostumeId),
+                    customerName = FindCustomerName(rental.CustomerId),
+                    costumeName = FindCostumeName(rental.CostumeId),
                     dueDate = rental.DueDate.ToString("yyyy-MM-dd"),
                     status = rental.IsOverdue ? "Overdue" : "On Hire"
 
@@ -100,29 +101,24 @@ public class RentalsController : ControllerBase
 
 
     ///<summary>
-    ///Finds a costume's name from its ID, or "Unknown" if it is not in the array.
+    ///Finds a costume's name from its ID, or "Unknown" if it is not in the hash table.
     ///</summary>
-    private static string FindCostumeName(Costume[] costumes, string costumeId)
+    private string FindCostumeName(string costumeId)
     {
-        foreach (Costume costume in costumes)
-        {
-            if (costume.CostumeId == costumeId)
-                return costume.CostumeName;
-        }
-        return "Unknown";
-
+        Costume? costume = _costumeTable.Search(costumeId);
+        if (costume == null)
+            return "Unknown";
+        return costume.CostumeName;
     }
 
     ///<summary>
-    ///Finds a customer's full name from their Id or "Unknown" is it is not in the array.
+    ///Finds a customer's full name from their Id or "Unknown" is it is not in the hash table.
     ///</summary>
-    private static string FindCustomerName(Customer[] customers, string customerId)
+    private string FindCustomerName(string customerId)
     {
-        foreach(Customer customer in customers)
-        {
-            if (customer.CustomerId == customerId)
-                return customer.FullName;
-        }
-        return "Unknown";
+        Customer? customer = _customerTable.Search(customerId);
+        if (customer == null)
+            return "Unknown";
+        return customer.FullName;
     }
 }
