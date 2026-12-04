@@ -23,6 +23,18 @@ namespace FancyDressHireSystem.Tests
             );
         }
 
+        // Helper for tests that need costumes in specific categories.
+        private static Costume MakeCostumeInCategory(string id, string category)
+        {
+            return new Costume(id, "Test Gown", category, "Tudor", "M", 100m, 1, 1);
+        }
+
+        // Helper for tests that need costumes with specific names.
+        private static Costume MakeCostumeNamed(string id, string name)
+        {
+            return new Costume(id, name, "Royal", "Tudor", "M", 100m, 1, 1);
+        }
+
         //Test1: a brand-new hash table should have count=0
         [TestMethod]
         public void HashTable_WhenNew_CountIsZero()
@@ -182,6 +194,159 @@ namespace FancyDressHireSystem.Tests
             // ASSERT: both should still be findable; neither was dropped.
             Assert.IsNotNull(table.Search("A"));
             Assert.IsNotNull(table.Search("Q"));
+        }
+
+        // ---- TEST 11: removing a key from the MIDDLE of a chain keeps the rest ----
+        // "A" (65), "Q" (81) and "a" (97) all mod 16 give 1, so all three land
+        // in bucket 1. Add them in that order and the chain becomes a -> Q -> A
+        // (Add prepends). Removing "Q" should leave "A" and "a" findable and
+        // should drop Count by 1.
+        [TestMethod]
+        public void HashTable_RemovingMiddleOfChain_KeepsOtherKeys()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+            table.Add("A", MakeCostume("A"));
+            table.Add("Q", MakeCostume("Q"));
+            table.Add("a", MakeCostume("a"));
+
+            // ACT: remove the middle key in the chain.
+            bool removed = table.Remove("Q");
+
+            // ASSERT: Remove reports success; the middle is gone; the other two remain.
+            Assert.IsTrue(removed);
+            Assert.IsNull(table.Search("Q"));
+            Assert.IsNotNull(table.Search("A"));
+            Assert.IsNotNull(table.Search("a"));
+            Assert.AreEqual(2, table.Count);
+        }
+
+        // ---- TEST 12: GetAll on a new table returns an empty array ----
+        [TestMethod]
+        public void HashTable_GetAllOnNewTable_ReturnsEmptyArray()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+
+            Costume[] items = table.GetAll();
+
+            Assert.AreEqual(0, items.Length);
+        }
+
+        // ---- TEST 13: GetAll after three Adds returns all three items ----
+        [TestMethod]
+        public void HashTable_GetAllAfterThreeAdds_ReturnsAllThree()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+            table.Add("GA001", MakeCostume("GA001"));
+            table.Add("GA002", MakeCostume("GA002"));
+            table.Add("GA003", MakeCostume("GA003"));
+
+            Costume[] items = table.GetAll();
+
+            Assert.AreEqual(3, items.Length);
+        }
+
+        // ---- TEST 14: GetAll after a resize still returns every item ----
+        // Adding 13 items pushes load factor above 0.75 (default capacity 16),
+        // so the table doubles to capacity 32. GetAll must still return all 13.
+        [TestMethod]
+        public void HashTable_GetAllAfterResize_ReturnsEveryItem()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+            for (int i = 0; i < 13; i++)
+            {
+                string id = "GA" + i.ToString("D3");
+                table.Add(id, MakeCostume(id));
+            }
+
+            Costume[] items = table.GetAll();
+
+            Assert.AreEqual(13, items.Length);
+        }
+
+        // ---- TEST 15: GetAll after Remove does not include the removed item ----
+        [TestMethod]
+        public void HashTable_GetAllAfterRemove_LeavesItOut()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+            table.Add("GA001", MakeCostume("GA001"));
+            table.Add("GA002", MakeCostume("GA002"));
+            table.Add("GA003", MakeCostume("GA003"));
+            table.Remove("GA002");
+
+            Costume[] items = table.GetAll();
+
+            Assert.AreEqual(2, items.Length);
+            // The removed one should no longer appear.
+            foreach (Costume c in items)
+            {
+                Assert.AreNotEqual("GA002", c.CostumeId);
+            }
+        }
+
+        // ---- TEST 16: FindAll by category returns only the matching costumes ----
+        [TestMethod]
+        public void HashTable_FindAllByCategory_ReturnsOnlyMatches()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+            table.Add("GA001", MakeCostumeInCategory("GA001", "Royal"));
+            table.Add("GA002", MakeCostumeInCategory("GA002", "Royal"));
+            table.Add("GA003", MakeCostumeInCategory("GA003", "Masquerade"));
+
+            Costume[] royal = table.FindAll(c => c.Category == "Royal");
+
+            Assert.AreEqual(2, royal.Length);
+            foreach (Costume c in royal)
+            {
+                Assert.AreEqual("Royal", c.Category);
+            }
+        }
+
+        // ---- TEST 17: FindAll with no match returns an empty array (not null) ----
+        [TestMethod]
+        public void HashTable_FindAllWithNoMatch_ReturnsEmptyArray()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+            table.Add("GA001", MakeCostume("GA001"));
+
+            // "Pirate" is not stored anywhere, FindAll should give an empty array,
+            // not null and not throw.
+            Costume[] matches = table.FindAll(c => c.Category == "Pirate");
+
+            Assert.IsNotNull(matches);
+            Assert.AreEqual(0, matches.Length);
+        }
+
+        // ---- TEST 18: FindAll by name part is case-insensitive ----
+        [TestMethod]
+        public void HashTable_FindAllByNamePart_IgnoresCase()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+            table.Add("GA001", MakeCostumeNamed("GA001", "Queen Elizabeth Gown"));
+            table.Add("GA002", MakeCostumeNamed("GA002", "Victorian Ball Gown"));
+
+            // Searching lower-case "queen" should still find "Queen Elizabeth Gown".
+            Costume[] queens = table.FindAll(c => c.CostumeName.ToLower().Contains("queen"));
+
+            Assert.AreEqual(1, queens.Length);
+            Assert.AreEqual("Queen Elizabeth Gown", queens[0].CostumeName);
+        }
+
+        // ---- TEST 19: Add from many threads at once keeps Count correct ----
+        // Proves the lock inside HashTable.Add works. Without the lock,
+        // concurrent _count++ calls would race and Count would be < 1000.
+        [TestMethod]
+        public void HashTable_AddFromManyThreads_KeepsCorrectCount()
+        {
+            HashTable<Costume> table = new HashTable<Costume>();
+
+            // Parallel.For runs the body on many threads at once.
+            System.Threading.Tasks.Parallel.For(0, 1000, i =>
+            {
+                string id = "K" + i.ToString("D4");
+                table.Add(id, MakeCostume(id));
+            });
+
+            Assert.AreEqual(1000, table.Count);
         }
 
     }
