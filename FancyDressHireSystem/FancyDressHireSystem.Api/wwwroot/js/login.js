@@ -2,7 +2,7 @@
 
 /* Temporary switch: true = use a test login so the page works
    on its own. Set to false once the real login API is ready. */
-const USE_FAKE = true;
+const USE_FAKE = false;
 
 /* Grab the parts of the form we need from the HTML. */
 const form     = document.getElementById("loginForm");
@@ -63,9 +63,15 @@ form.addEventListener("submit", async function (event) {
         if (response.ok) {
             window.location.href = "dashboard.html";
         } else {
-            message.textContent = "Invalid username or password.";
+            // Read the error message from the response body, if any.
+            let errorMsg = "Invalid username or password.";
+            try {
+                const data = await response.json();
+                if (data.error) errorMsg = data.error;
+            } catch (e) { /* no JSON body */ }
+            message.textContent = errorMsg;
         }
     } catch (err) {
-        message.textContent = "Could not reach the server. Please try again.";
+        message.textContent = err.message || "Could not reach the server. Please try again.";
     }
 });
