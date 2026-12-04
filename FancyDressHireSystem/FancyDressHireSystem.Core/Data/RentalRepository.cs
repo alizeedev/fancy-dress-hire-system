@@ -238,7 +238,77 @@ namespace FancyDressHireSystem.Core.Data
                 throw new InvalidOperationException("Database is not available");
             }
         }
-            
+
+        ///<summary>
+        ///Works out the next rental ID , eg  "R016"  if "R015" is the highest.</summary>
+        ///<returns>The next free rental ID.</returns>
+        public async Task<string> GetNextIdAsync()
+        {
+            //take the number part of every ID (eg. 15 for R015) and find the biggest
+            string sql = "SELECT ISNULL(MAX(CAST(SUBSTRING(RentalId, 2, 10) AS INT)), 0) FROM Rentals;";
+
+            using SqlConnection connection = await _database.GetConnectionAsync();
+            try
+            {
+                using SqlCommand command = new SqlCommand(sql, connection);
+                int highest = (int)(await command.ExecuteScalarAsync() ?? 0);
+                return "R" + (highest + 1).ToString("D3"); //D3 means at least 3 digits so 16 -> 016
+            }
+
+            catch (SqlException)
+            {
+                throw new InvalidOperationException("Database is not available");
+
+            }
+
+        }
+
+        ///<summary>
+        ///Hires a costume: takes one unit out of the stock and saves the new rental
+        ///Both run in one transaction so either both are saved or neither is.
+        ///</summary>
+        ///<returns>True is hired and false if no units are available for hire.</returns>
+        public async Task<bool> HireRentalAsync(Rental rental)
+        {
+            string updateStock = "UPDATE Costumes SET AvailableQuantity = AvailableQuantity - 1 " + "WHERE CostumeId =@CostumeId AND AvailableQuantity > 0;";
+            string insertRental = "INSERT INTO Rentals (" + RentalColumns + ") " + "VALUES (@RentalId, @CostumeId,@CustomerId,@StartDate,@DueDate, " + "NULL, @TotalCost, 0, 0);";
+
+            using SqlConnection connection = await _database.GetConnectionAsync();
+            using SqlTransaction transaction = connection.BeginTransaction();
+            try
+            {
+                //take one unit out of the stock if at least one is available
+                using SqlCommand stockCommand = new SqlCommand(updateStock, connection, transaction);
+                stockCommand.Parameters.Add("@CostumeId", SqlDbType.NVarChar, 10).Value = rental.CostumeId;
+                int rowsChanged = await stockCommand.ExecuteNonQueryAsync();
+                if (rowsChanged == 0)
+                {
+                    //no units available
+                    await transaction.RollbackAsync();
+                    return false;
+                }
+
+                //save the new rental
+                using SqlCommand rentalCommand = new SqlCommand(insertRental, connection, transaction);
+                rentalCommand.Parameters.Add("@RentalId", SqlDbType.NVarChar, 10).Value = rental.RentalId;
+                rentalCommand.Parameters.Add("@CostumeId", SqlDbType.NVarChar, 10).Value = rental.CostumeId;
+                rentalCommand.Parameters.Add("@CustomerId", SqlDbType.NVarChar, 10).Value = rental.CustomerId;
+                rentalCommand.Parameters.Add("@StartDate", SqlDbType.Date).Value = rental.StartDate;
+                rentalCommand.Parameters.Add("@DueDate", SqlDbType.Date).Value = rental.DueDate;
+                AddMoneyParameter(rentalCommand, "@TotalCost", rental.TotalCost);
+                await rentalCommand.ExecuteNonQueryAsync();
+
+                //both worked:save them together
+                await transaction.CommitAsync();
+                return true;
+            }
+            catch (SqlException)
+            {
+                await transaction.RollbackAsync();
+                throw new InvalidOperationException("Database is not available");
+            }
+        }
+
         ///<summary>
         ///Turns the current database row into a Rental object.
         ///</summary>
