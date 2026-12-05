@@ -31,7 +31,30 @@ namespace FancyDressHireSystem.Core.DataStructures
                 dist[i] = int.MaxValue;       
                 previous[i] = -1;   
             }
-            dist[start] = 0;       
+            dist[start] = 0;     
+            
+            for (int round = 0; round < count; round++) // one round per place
+            {
+                int closest = -1; // none found yet
+
+                for (int i = 0; i < count; i++) // inner search
+                {
+                    if (!visited[i] && dist[i] != int.MaxValue
+                             && (closest == -1 || dist[i] < dist[closest]))
+                    {
+                        closest = i;
+                    }
+                }
+
+                if (closest == -1) // nothing reachable left
+                {
+                    break;
+                }
+
+                visited[closest] = true;
+
+                // Part 2b: update neighbours (next step)
+            }
 
             return dist;
         }
