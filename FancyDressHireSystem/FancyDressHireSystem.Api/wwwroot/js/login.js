@@ -15,12 +15,12 @@ const toggle   = document.getElementById("togglePassword");
    the button flips it to type="text" (readable) and back. */
 toggle.addEventListener("click", function () {
     if (password.type === "password") {
-        password.type = "text";              /* reveal the characters */
-        toggle.textContent = "🙈";           /* closed-eye = click to hide */
+        password.type = "text";
+        toggle.classList.add("is-showing");
         toggle.setAttribute("aria-label", "Hide password");
     } else {
-        password.type = "password";          /* hide them again */
-        toggle.textContent = "👁";            /* open-eye = click to show */
+        password.type = "password";
+        toggle.classList.remove("is-showing");
         toggle.setAttribute("aria-label", "Show password");
     }
 });

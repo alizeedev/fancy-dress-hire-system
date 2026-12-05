@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Atelier — Create Account</title>
+
+    <!-- Google Fonts: serif (Cormorant) + sans-serif (Jost) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Our shared stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Same split layout as the login page, kept consistent on purpose. -->
+    <div class="login-wrap">
+
+        <!-- LEFT HALF: photo panel -->
+        <section class="login-hero">
+            <p class="login-hero__eyebrow">A Legacy in Every Stitch</p>
+            <h1 class="login-hero__title">THE GRAND<br>ATELIER</h1>
+            <p class="login-hero__sub">
+                Join as a customer to hire costumes from the archive.
+            </p>
+            <p class="login-hero__quote">"Costume is the silent storyteller."</p>
+        </section>
+
+        <!-- RIGHT HALF: the registration form -->
+        <section class="login-panel login-panel--top">
+
+            <img src="images/logo-mono.png" alt="The Grand Atelier" class="login-panel__logo">
+
+            <h1>Create account</h1>
+            <p class="login-panel__hint">Customer sign-up only. Staff accounts are set up by the administrator.</p>
+
+            <!-- novalidate = we check it in JavaScript ourselves -->
+            <form id="registerForm" novalidate>
+
+                <!-- Two fields side-by-side: name + email -->
+                <div class="field-row-h">
+                    <div class="field">
+                        <label for="fullName">Full name</label>
+                        <input type="text" id="fullName" name="fullName"
+                               autocomplete="name" placeholder="e.g. Emma Wilson">
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email"
+                               autocomplete="email" placeholder="you@email.com">
+                    </div>
+                </div>
+
+                <!-- Two fields side-by-side: phone + username -->
+                <div class="field-row-h">
+                    <div class="field">
+                        <label for="phone">Phone</label>
+                        <input type="text" id="phone" name="phone"
+                               autocomplete="tel" placeholder="e.g. 12345678">
+                    </div>
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username"
+                               autocomplete="username" placeholder="Pick a username">
+                    </div>
+                </div>
+
+                <!-- Password: full width because of the eye icon -->
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" name="password"
+                               autocomplete="new-password" placeholder="••••••••">
+                        <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                            <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                            <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Confirm password with live match check -->
+                <div class="field">
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                               autocomplete="new-password" placeholder="••••••••">
+                        <button type="button" class="password-toggle" id="toggleConfirmPassword" aria-label="Show confirm password">
+                            <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                            <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                        </button>
+                    </div>
+                    <p id="passwordMatchMessage" class="field__helper"></p>
+                </div>
+
+                <p id="registerMessage" class="message message--error" role="alert"></p>
+
+                <button type="submit" class="btn btn--primary btn--block">Create account</button>
+
+                <!-- Link back to the login page -->
+                <div class="login-panel__links">
+                    <a href="login.html">Already have an account? Sign in</a>
+                </div>
+            </form>
+
+            <p class="login-panel__footer">
+                The Grand Atelier · Costume Hire System<br>
+                Staff and customer access
+            </p>
+        </section>
+    </div>
+
+    <!-- Our JavaScript that handles registration -->
+    <script src="js/register.js"></script>
+</body>
+</html>

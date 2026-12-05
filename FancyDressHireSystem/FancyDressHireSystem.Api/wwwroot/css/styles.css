@@ -455,8 +455,10 @@ a {
    LOGIN PAGE  (two halves: photo panel + sign-in form)
    ============================================================ */
 .login-wrap {
-    min-height: 100vh; /* 100vh = full height of the screen */
-    display: flex; /* the two halves sit side by side */
+    min-height: 100vh;
+    max-height: 100vh; /* stay at viewport height */
+    display: flex;
+    overflow: hidden; /* clip anything beyond */
 }
 /* LEFT HALF: the photo panel with a dark emerald tint over it
    so the white title stays readable on top of the image. */
@@ -506,16 +508,24 @@ a {
     font-size: 1.05rem;
 }
 
-/* RIGHT HALF: the sign-in form panel */
+/* Default panel = centered (login page) */
 .login-panel {
     width: 460px;
     background: var(--ivory);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 4rem 3.5rem;
+    padding: 2rem 3rem;
+    overflow-y: auto;
+    max-height: 100vh;
 }
 
+/* Variant for forms with many fields (register, etc.) */
+.login-panel--top {
+    justify-content: flex-start;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
 .login-panel__brand {
     display: flex;
     align-items: center;
@@ -544,7 +554,7 @@ a {
 }
 /* The full transparent logo badge at the top of the login form */
 .login-panel__logo {
-    width: 190px;
+    width: 120px;
     height: auto;
     margin: 0 auto 0.5rem;
     display: block;
@@ -575,6 +585,26 @@ a {
     letter-spacing: 0.5px;
 }
 
+/* Tighter field spacing inside auth forms (login/register/etc.) */
+.login-panel .field {
+    margin-bottom: 0.8rem;
+}
+
+/* Small helper line under a field (e.g. "Passwords match") */
+.field__helper {
+    font-size: 0.78rem;
+    margin-top: 0.3rem;
+    min-height: 1rem;
+    color: #9a948a;
+}
+
+.field__helper--ok {
+    color: var(--ok);
+}
+
+.field__helper--error {
+    color: var(--danger);
+}
 /* ============================================================
    DASHBOARD
    ============================================================ */
@@ -2669,4 +2699,56 @@ table.atelier th:nth-child(4) {
 
 .login-panel__divider {
     color: #9a948a;
+}
+/* Hide Edge/IE native password reveal button */
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+/* Clean up the password toggle button for SVG icons */
+.password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8a8178;
+    font-size: 0;
+}
+
+    .password-toggle svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+    }
+
+    .password-toggle:hover {
+        color: var(--emerald);
+    }
+
+    /* Show the correct icon based on state */
+    .password-toggle .icon-eye {
+        display: inline-block;
+    }
+
+    .password-toggle .icon-eye-off {
+        display: none;
+    }
+
+    .password-toggle.is-showing .icon-eye {
+        display: none;
+    }
+
+    .password-toggle.is-showing .icon-eye-off {
+        display: inline-block;
+    }
+
+/* Register variant: footer sits tight under the sign-in link */
+.login-panel--top .login-panel__footer {
+    margin-top: 1.25rem;
+}
+
+/* Shared footer divider line (applies to both pages) */
+.login-panel__footer {
+    border-top: 1px solid rgba(12, 36, 31, 0.12);
+    padding-top: 1rem;
 }
