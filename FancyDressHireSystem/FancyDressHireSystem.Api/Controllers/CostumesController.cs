@@ -37,4 +37,141 @@ public class CostumesController : ControllerBase
             return Ok(backup);
         }
     }
+
+    private const string DatabaseDownMessage = "Database is not available";
+
+    ///<summary>
+    ///POST/api/costumes (adds a new costume)
+    ///</summary>
+    ///<returns>201 with the costume, 400 for bad details, 409 is the ID already exists or  500 if database is down</returns>
+    [HttpPost]
+    public async Task<IActionResult> Add([FromBody] CostumeRequest request)
+    {
+        try
+        {
+            Costume costume = BuildCostume(request.CostumeId, request);
+            await _costumes.InsertAsync(costume);
+
+            //keep the hash table in step with the database
+            if (_costumeTable.Search(costume.CostumeId) != null)
+                _costumeTable.Remove(costume.CostumeId);
+            _costumeTable.Add(costume.CostumeId, costume);
+
+            return StatusCode(201, costume);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+        catch (InvalidOperationException ex)
+        {
+            if (ex.Message == DatabaseDownMessage)
+                return StatusCode(500, new { error = DatabaseDownMessage });
+            return Conflict(new { error = ex.Message }); //Id already exists
+        }
+    }
+
+    ///<summary>
+    ///PUT/api/costumes/{id} edits an existing costume
+    ///</summary>
+    ///<returns>
+    ///200 with the costume, 400 for bad details, 404 if not found, 500 if database is down.</returns>
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Edit(string id, [FromBody] CostumeRequest request)
+    {
+        try
+        {
+            //the Id in the URL wins so the body cannot change which costume is edited
+            Costume costume = BuildCostume(id, request);
+            bool updated = await _costumes.UpdateAsync(costume);
+            if (!updated)
+                return NotFound(new { error = $"Costume {id} not found" });
+
+            //replace the old copy in hashtable
+            _costumeTable.Remove(costume.CostumeId);
+            _costumeTable.Add(costume.CostumeId, costume);
+
+            return Ok(costume);
+
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+        catch (InvalidOperationException)
+        {
+            return StatusCode(500, new { error = DatabaseDownMessage });
+        }
+    }
+    ///<summary>
+    ///DELETE/api/costume/{id} , deletes a costume that has no rentals
+    ///</summary>
+    ///<returns>200 if deleted, 404 if not found, 409 if it has rentals, 500 if database is down</returns>
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(string id)
+    {
+        try
+        {
+            bool deleted = await _costumes.DeleteAsync(id);
+            if (!deleted)
+                return NotFound(new { error = $"Costume {id} not found" });
+            _costumeTable.Remove(id);
+            return Ok(new { costumeId = id });
+
+        }
+        catch (InvalidOperationException ex)
+        {
+            if (ex.Message == DatabaseDownMessage)
+                return StatusCode(500, new { error = DatabaseDownMessage });
+            return Conflict(new { error = ex.Message }); //has rentals, cant delete
+        }
+    }
+
+    ///<summary>
+    ///Builds a costume form the form data. The costume class checks every field
+    ///and throws ArgumentException if anything is wrong
+    ///</summary>
+    private static Costume BuildCostume(string? costumeId, CostumeRequest request)
+    {
+        return new Costume(
+            costumeId ?? "",
+            request.CostumeName ?? "",
+            request.Category ?? "",
+            request.Era ?? "",
+            request.Size ?? "",
+            request.DailyHirePrice ?? 0,
+            request.TotalQuantity ?? 0,
+            request.AvailableQuantity ?? 0);
+            
+    }
+}
+///<summary>
+///The JSON body sent by the costume Add/Edit form</summary>
+public class CostumeRequest
+{
+    ///<summary>Costume Id  ( used to add; edit uses the URL)</summary>
+    public string? CostumeId { get; set; }
+    ///<summary>Display name</summary>
+    public string? CostumeName { get; set; }
+
+    ///<summary>Royal, hsitorical, masquerade</summary>
+    public string? Category { get; set; }
+
+    ///<summary>Time period</summary>
+    public string? Era { get; set; }
+
+    ///<summary>XS,S,M,L,XL,XXL</summary>
+    public string? Size { get; set; }
+
+    ///<summary>
+    ///Price per day</summary>
+    public decimal? DailyHirePrice { get; set; }
+
+    ///<summary>Units owned</summary>
+    public int? TotalQuantity { get; set; }
+
+    ///<summary>Units available now (0 to TotalQuantity)</summary>
+    public int? AvailableQuantity { get; set; }
+
+
 }
