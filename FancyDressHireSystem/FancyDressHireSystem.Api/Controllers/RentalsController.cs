@@ -118,7 +118,35 @@ public class RentalsController : ControllerBase
             return StatusCode(500, new { error = "Database is not available" });
         }
 
-    } 
+    }
+    ///<summary>
+    ///GET /api/rentals/{id}/calendar, downloads a ics return reminder for the rental's due date
+    ///</summary>
+    ///<returns>The .ics file, 400 if already returned, 404 if not found, 500 if database is down.</returns>
+    [HttpGet("{id}/calendar")]
+    public async Task<IActionResult> GetCalendar(string id)
+    {
+        try
+        {
+            Rental? rental = await _rentals.GetByIdAsync(id);
+            if (rental == null)
+                return NotFound(new { error = $"Rental {id} not found" });
+            if (rental.IsReturned)
+                return BadRequest(new { error = $"Rental {id} has already been returned." });
+
+            string ics = CalendarService.BuildReturnReminder(
+                rental.RentalId,
+                FindCostumeName(rental.CostumeId),
+                FindCustomerName(rental.CustomerId),
+                rental.DueDate);
+            byte[] fileBytes = System.Text.Encoding.UTF8.GetBytes(ics);
+            return File(fileBytes, "text/calendar", $"{rental.RentalId}-return-reminder.ics");
+        }
+        catch(InvalidOperationException)
+        {
+            return StatusCode(500, new { error = "Database is not available" });
+        }
+    }
 
     /// <summary>
     /// POST /api/rentals/{id}/return - returns a costume and works out any late fee.
