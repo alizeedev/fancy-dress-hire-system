@@ -455,8 +455,10 @@ a {
    LOGIN PAGE  (two halves: photo panel + sign-in form)
    ============================================================ */
 .login-wrap {
-    min-height: 100vh; /* 100vh = full height of the screen */
-    display: flex; /* the two halves sit side by side */
+    min-height: 100vh;
+    max-height: 100vh; /* stay at viewport height */
+    display: flex;
+    overflow: hidden; /* clip anything beyond */
 }
 /* LEFT HALF: the photo panel with a dark emerald tint over it
    so the white title stays readable on top of the image. */
@@ -506,14 +508,23 @@ a {
     font-size: 1.05rem;
 }
 
-/* RIGHT HALF: the sign-in form panel */
+/* Default panel = centered (login page) */
 .login-panel {
     width: 460px;
     background: var(--ivory);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 4rem 3.5rem;
+    padding: 2rem 3rem;
+    overflow-y: auto;
+    max-height: 100vh;
+}
+
+/* Variant for forms with many fields (register, etc.) */
+.login-panel--top {
+    justify-content: flex-start;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
 }
 
 .login-panel__brand {
@@ -544,7 +555,7 @@ a {
 }
 /* The full transparent logo badge at the top of the login form */
 .login-panel__logo {
-    width: 190px;
+    width: 120px;
     height: auto;
     margin: 0 auto 0.5rem;
     display: block;
@@ -575,6 +586,26 @@ a {
     letter-spacing: 0.5px;
 }
 
+/* Tighter field spacing inside auth forms (login/register/etc.) */
+.login-panel .field {
+    margin-bottom: 0.8rem;
+}
+
+/* Small helper line under a field (e.g. "Passwords match") */
+.field__helper {
+    font-size: 0.78rem;
+    margin-top: 0.3rem;
+    min-height: 1rem;
+    color: #9a948a;
+}
+
+.field__helper--ok {
+    color: var(--ok);
+}
+
+.field__helper--error {
+    color: var(--danger);
+}
 /* ============================================================
    DASHBOARD
    ============================================================ */
@@ -968,6 +999,7 @@ table.atelier {
 
 /* The white dialog box in the middle */
 .modal {
+    position: relative; /* lets the close X sit inside */
     background: var(--ivory);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lift);
@@ -2645,4 +2677,128 @@ table.atelier th:nth-child(4) {
    button, so its dropdown must stretch to fill the space. */
 .field-with-btn .dd {
     flex: 1;
+}
+
+/* Small links row under the Sign In button (register / forgot password) */
+.login-panel__links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+    font-size: 0.85rem;
+}
+
+    .login-panel__links a {
+        color: var(--gold-deep);
+        border-bottom: 1px solid transparent;
+        transition: border-bottom-color 0.2s var(--ease);
+    }
+
+        .login-panel__links a:hover {
+            border-bottom-color: var(--gold);
+        }
+
+.login-panel__divider {
+    color: #9a948a;
+}
+/* Hide Edge/IE native password reveal button */
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+/* Clean up the password toggle button for SVG icons */
+.password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8a8178;
+    font-size: 0;
+}
+
+    .password-toggle svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+    }
+
+    .password-toggle:hover {
+        color: var(--emerald);
+    }
+
+    /* Show the correct icon based on state */
+    .password-toggle .icon-eye {
+        display: inline-block;
+    }
+
+    .password-toggle .icon-eye-off {
+        display: none;
+    }
+
+    .password-toggle.is-showing .icon-eye {
+        display: none;
+    }
+
+    .password-toggle.is-showing .icon-eye-off {
+        display: inline-block;
+    }
+
+/* Register variant: footer sits tight under the sign-in link */
+.login-panel--top .login-panel__footer {
+    margin-top: 1.25rem;
+}
+
+/* Shared footer divider line (applies to both pages) */
+.login-panel__footer {
+    border-top: 1px solid rgba(12, 36, 31, 0.12);
+    padding-top: 1rem;
+}
+/* ============================================================
+   FORGOT PASSWORD MODAL (form variant)
+   A modal that holds a form inside: title + text stay centered,
+   the field label and input line up on the left so the form
+   reads naturally. Reuses .modal styles for the box, border
+   and close button.
+   ============================================================ */
+.modal--form {
+    max-width: 440px;
+    text-align: left;
+    padding-top: 2.2rem;
+}
+
+    /* title and lead text stay centered inside the form modal */
+    .modal--form .modal__title,
+    .modal--form .modal__text {
+        text-align: center;
+    }
+
+    .modal--form .modal__text {
+        margin: 0.5rem 0 1.5rem;
+    }
+
+    /* a little room at the top of the form */
+    .modal--form form {
+        margin-top: 0.3rem;
+    }
+
+/* step wrapper: each of the 3 steps lives in a .forgot-step div.
+   login.js flips the hidden attribute to show one at a time. */
+.forgot-step[hidden] {
+    display: none;
+}
+
+/* the green tick on the success screen */
+.forgot-done__icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 0.8rem;
+    border-radius: 50%;
+    background: rgba(47, 107, 79, 0.14);
+    color: var(--ok);
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
 }

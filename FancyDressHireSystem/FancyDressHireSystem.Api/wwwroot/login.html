@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Grand Atelier — Sign In</title>
+    <title>The Grand Atelier - Sign In</title>
 
     <!-- Google Fonts: serif (Cormorant) + sans-serif (Jost) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@
             <img src="images/logo-mono.png" alt="The Grand Atelier" class="login-panel__logo">
 
             <h1>Welcome back</h1>
-            <p class="login-panel__hint">Please sign in to the management platform.</p>
+            <p class="login-panel__hint">Please sign in to your account.</p>
 
             <!-- novalidate = we do our own checking in JavaScript -->
             <form id="loginForm" novalidate>
@@ -55,7 +55,10 @@
                         <input type="password" id="password" name="password"
                                autocomplete="current-password" placeholder="••••••••">
                         <!-- Clicking this eye toggles the password visibility -->
-                        <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">👁</button>
+                        <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                            <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                            <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                        </button>
                     </div>
                 </div>
 
@@ -64,15 +67,96 @@
 
                 <!-- type="submit" sends the form (runs our JavaScript) -->
                 <button type="submit" class="btn btn--primary btn--block">Sign In</button>
+
+                <!-- Links for customers who are new or who forgot their password. -->
+                <div class="login-panel__links">
+                    <a href="register.html">New here? Sign up</a>
+                    <span class="login-panel__divider">·</span>
+                    <!-- opens the forgot-password modal below (login.js handles it) -->
+                    <a href="#" id="forgotPasswordLink">Forgot password?</a>
+                </div>
             </form>
 
-            <hr class="gold-divider">
-
             <p class="login-panel__footer">
-                The Grand Atelier · Costume Management Platform<br>
-                Authorised staff access only
+                The Grand Atelier · Costume Hire System<br>
+                Staff and customer access
             </p>
         </section>
+    </div>
+
+    <!-- ====================================================
+         FORGOT PASSWORD MODAL (3 steps)
+         Step 1: enter email
+         Step 2: pick a new password (with confirm)
+         Step 3: success screen
+         login.js controls which step is visible.
+         ==================================================== -->
+    <div class="modal-overlay" id="forgotPasswordOverlay" role="dialog" aria-modal="true" aria-labelledby="forgotPasswordTitle">
+        <div class="modal modal--form">
+            <!-- little X in the top corner -->
+            <button type="button" class="modal__close" id="forgotPasswordClose" aria-label="Close">&times;</button>
+
+            <!-- STEP 1: ask for the email -->
+            <div class="forgot-step" id="forgotStep1">
+                <h2 class="modal__title" id="forgotPasswordTitle">Reset your password</h2>
+                <p class="modal__text">Enter the email on your account. We will send you a link to reset your password.</p>
+                <form id="forgotEmailForm" novalidate>
+                    <div class="field">
+                        <label for="forgotEmail">Email</label>
+                        <input type="email" id="forgotEmail" name="forgotEmail"
+                               autocomplete="email" placeholder="you@email.com">
+                    </div>
+                    <p id="forgotEmailMessage" class="message" role="alert"></p>
+                    <button type="submit" class="btn btn--primary btn--block">Send reset link</button>
+                </form>
+            </div>
+
+            <!-- STEP 2: set the new password -->
+            <div class="forgot-step" id="forgotStep2" hidden>
+                <h2 class="modal__title">Create a new password</h2>
+                <p class="modal__text">We sent a reset link to <strong id="forgotEmailDisplay">your email</strong>. Enter your new password below.</p>
+                <form id="forgotResetForm" novalidate>
+
+                    <!-- New password with eye toggle -->
+                    <div class="field">
+                        <label for="forgotNewPassword">New password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="forgotNewPassword" name="forgotNewPassword"
+                                   autocomplete="new-password" placeholder="••••••••">
+                            <button type="button" class="password-toggle" id="toggleForgotNew" aria-label="Show password">
+                                <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                                <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Confirm password with eye toggle + live match check -->
+                    <div class="field">
+                        <label for="forgotConfirmPassword">Confirm password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="forgotConfirmPassword" name="forgotConfirmPassword"
+                                   autocomplete="new-password" placeholder="••••••••">
+                            <button type="button" class="password-toggle" id="toggleForgotConfirm" aria-label="Show confirm password">
+                                <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                                <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                            </button>
+                        </div>
+                        <p id="forgotMatchMessage" class="field__helper"></p>
+                    </div>
+
+                    <p id="forgotResetMessage" class="message" role="alert"></p>
+                    <button type="submit" class="btn btn--primary btn--block" id="forgotResetSubmit" disabled>Reset password</button>
+                </form>
+            </div>
+
+            <!-- STEP 3: all done -->
+            <div class="forgot-step" id="forgotStep3" hidden>
+                <div class="forgot-done__icon">&#10003;</div>
+                <h2 class="modal__title">Password reset</h2>
+                <p class="modal__text">Your password has been updated. You can now sign in with your new password.</p>
+                <button type="button" class="btn btn--primary btn--block" id="forgotDoneClose">Back to sign in</button>
+            </div>
+        </div>
     </div>
 
     <!-- Our JavaScript that handles the login -->
