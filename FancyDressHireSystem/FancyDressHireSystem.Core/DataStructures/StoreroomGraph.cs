@@ -53,7 +53,20 @@ namespace FancyDressHireSystem.Core.DataStructures
 
                 visited[closest] = true;
 
-                // Part 2b: update neighbours (next step)
+                // update neighbours
+                for (int n = 0; n < count; n++) // every place
+                {
+                    if (_metres[closest, n] > 0  && !visited[n]) // check is there is a path, any path is greater than 0
+                    {
+                        int newDist = dist[closest] + _metres[closest, n];
+
+                        if (newDist < dist[n]) // shorter distance?
+                        {
+                            dist[n] = newDist;
+                            previous[n] = closest; // came from here
+                        }
+                    }
+                }
             }
 
             return dist;
