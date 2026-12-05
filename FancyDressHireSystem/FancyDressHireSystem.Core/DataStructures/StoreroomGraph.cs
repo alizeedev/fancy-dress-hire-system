@@ -17,6 +17,25 @@ namespace FancyDressHireSystem.Core.DataStructures
             _metres[from, to] = metres;
             _metres[to, from] = metres;
         }
+        
+        // Dijkstra: shortest metres from start to every place
+        public int[] ShortestDistances(int start)
+        {
+            int count = _names.Length;
+            int[] dist = new int[count];
+            bool[] visited = new bool[count];
+            int[] previous = new int[count];
+
+            for (int i = 0; i < count; i++)
+            {
+                dist[i] = int.MaxValue;       
+                previous[i] = -1;   
+            }
+            dist[start] = 0;       
+
+            return dist;
+        }
+        
     }
     
     
