@@ -25,6 +25,15 @@ namespace FancyDressHireSystem.Core.Data
         }
 
         ///<summary>
+        ///Gets every rental,returned or not, newest first
+        ///</summary>
+        ///<returns>An array of all results</returns>
+        public async Task<Rental[]> GetAllAsync()
+        {
+            return await QueryRentalAsync("", "ORDER BY StartDate DESC, RentalId DESC", int.MaxValue);
+        }
+
+        ///<summary>
         ///Gets every rental that has not been returned yet, including overdue ones</summary>
         ///<returns>An array of active rentals, soonest due first.</returns>
         public async Task<Rental[]> GetActiveAsync()

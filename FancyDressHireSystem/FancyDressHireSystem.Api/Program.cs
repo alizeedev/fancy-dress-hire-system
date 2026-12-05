@@ -19,6 +19,7 @@ builder.Services.AddSingleton(new DatabaseConnection(connectionString));
 builder.Services.AddSingleton<UserRepository>();
 builder.Services.AddSingleton<CostumeRepository>();
 builder.Services.AddSingleton<RentalRepository>();
+builder.Services.AddSingleton<StorageRepository>();
 builder.Services.AddSingleton<CustomerRepository>();
 // One shared HashTable each, loaded once at startup (see below)
 builder.Services.AddSingleton<HashTable<Costume>>();
