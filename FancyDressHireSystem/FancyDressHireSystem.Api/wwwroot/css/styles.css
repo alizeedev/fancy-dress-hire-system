@@ -2646,3 +2646,27 @@ table.atelier th:nth-child(4) {
 .field-with-btn .dd {
     flex: 1;
 }
+
+/* Small links row under the Sign In button (register / forgot password) */
+.login-panel__links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+    font-size: 0.85rem;
+}
+
+    .login-panel__links a {
+        color: var(--gold-deep);
+        border-bottom: 1px solid transparent;
+        transition: border-bottom-color 0.2s var(--ease);
+    }
+
+        .login-panel__links a:hover {
+            border-bottom-color: var(--gold);
+        }
+
+.login-panel__divider {
+    color: #9a948a;
+}

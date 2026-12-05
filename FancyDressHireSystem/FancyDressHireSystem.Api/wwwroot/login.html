@@ -36,7 +36,7 @@
             <img src="images/logo-mono.png" alt="The Grand Atelier" class="login-panel__logo">
 
             <h1>Welcome back</h1>
-            <p class="login-panel__hint">Please sign in to the management platform.</p>
+            <p class="login-panel__hint">Please sign in to your account.</p>
 
             <!-- novalidate = we do our own checking in JavaScript -->
             <form id="loginForm" novalidate>
@@ -64,13 +64,20 @@
 
                 <!-- type="submit" sends the form (runs our JavaScript) -->
                 <button type="submit" class="btn btn--primary btn--block">Sign In</button>
+
+                <!-- Links for customers who are new or who forgot their password. -->
+                <div class="login-panel__links">
+                    <a href="register.html">New here? Sign up</a>
+                    <span class="login-panel__divider">·</span>
+                    <a href="forgot-password.html">Forgot password?</a>
+                </div>
             </form>
 
             <hr class="gold-divider">
 
             <p class="login-panel__footer">
-                The Grand Atelier · Costume Management Platform<br>
-                Authorised staff access only
+                The Grand Atelier · Costume Hire System<br>
+                Staff and customer access
             </p>
         </section>
     </div>
