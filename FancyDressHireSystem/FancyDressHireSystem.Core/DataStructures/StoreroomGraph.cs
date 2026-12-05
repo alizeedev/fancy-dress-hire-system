@@ -11,5 +11,13 @@ namespace FancyDressHireSystem.Core.DataStructures
             _names = names;
             _metres = new int[names.Length, names.Length];
         }
+        // A path can be walked both ways
+        public void AddEdge(int from, int to, int metres)
+        {
+            _metres[from, to] = metres;
+            _metres[to, from] = metres;
+        }
     }
+    
+    
 }
