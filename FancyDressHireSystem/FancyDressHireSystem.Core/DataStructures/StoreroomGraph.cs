@@ -6,6 +6,7 @@ namespace FancyDressHireSystem.Core.DataStructures
         private string[] _names;
         private int[,] _metres;
         private int[]? _previous; // filled by ShortestDistances, used by GetRoute
+        private int[]? _dist;       // filled by ShortestDistances, used by GetRoute
 
         public StoreroomGraph(string[] names)
         {
@@ -74,6 +75,7 @@ namespace FancyDressHireSystem.Core.DataStructures
             }
 
             _previous = previous;
+            _dist = dist;            // save the distances, same as previous
             return dist;
         }
 
@@ -81,9 +83,14 @@ namespace FancyDressHireSystem.Core.DataStructures
         // Builds the route from start to end, using previous[] from the last Dijkstra run
         public string[] GetRoute(int end)
         {
-            if (_previous == null)
+            if (_previous == null || _dist == null)
             {
                 throw new InvalidOperationException("Run ShortestDistances first");
+            }
+            // still ∞ = no path ever led here = no route
+            if (_dist[end] == int.MaxValue) 
+            {
+                return new string[0];   // empty route
             }
 
             // pass 1: count the places on the route
