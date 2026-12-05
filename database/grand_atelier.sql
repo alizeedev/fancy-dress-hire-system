@@ -5,6 +5,8 @@
 DROP TABLE IF EXISTS Rentals;
 DROP TABLE IF EXISTS Customers;
 DROP TABLE IF EXISTS Costumes;
+DROP TABLE IF EXISTS StorageEdge;
+DROP TABLE IF EXISTS StorageNode;
 DROP TABLE IF EXISTS Users;
 
 --Create Users table for staff who will log in
@@ -18,6 +20,27 @@ CREATE TABLE Users (
 	CONSTRAINT check_userRole CHECK (UserRole IN ('Admin', 'Staff'))
 );
 
+--Storeroom map for the shortest route (Dijkstra)
+--A node is a place in the storeroom (counter, corridor, aisle, rack)
+CREATE TABLE StorageNode (
+	NodeId NVARCHAR(10) NOT NULL PRIMARY KEY,
+	Name NVarChar(50) NOT NULL
+	
+);
+
+-- An edge is a walkable place between 2 places
+CREATE TABLE StorageEdge (
+    FromNodeId NVARCHAR(10) NOT NULL,
+    ToNodeId NVARCHAR(10) NOT NULL,
+    Metres INT NOT NULL,
+    CONSTRAINT pk_storage_edge PRIMARY KEY (FromNodeId, ToNodeId),
+    CONSTRAINT fk_edge_from FOREIGN KEY (FromNodeId) REFERENCES StorageNode(NodeId),
+    CONSTRAINT fk_edge_to FOREIGN KEY (ToNodeId) REFERENCES StorageNode(NodeId),
+    CONSTRAINT check_edge_metres CHECK (Metres > 0),
+    CONSTRAINT check_edge_not_self CHECK (FromNodeId <> ToNodeId)
+);
+
+
 --Create costumes table
 CREATE Table Costumes (
 	CostumeId NVARCHAR(10) NOT NULL PRIMARY KEY,
@@ -28,10 +51,12 @@ CREATE Table Costumes (
 	DailyHirePrice DECIMAL(8,2) NOT NULL,
 	TotalQuantity INT NOT NULL,
 	AvailableQuantity INT NOT NULL,
+    StorageLocation NVARCHAR(10) NOT NULL DEFAULT N'N01',
 	CONSTRAINT check_costume_category CHECK (Category IN ('Royal','Historical','Masquerade')),
 	CONSTRAINT check_costume_size CHECK (Size IN ('XS','S','M','L','XL','XXL')),
 	CONSTRAINT check_costume_price CHECK (DailyHirePrice > 0),
-	CONSTRAINT check_costume_quantity CHECK (TotalQuantity >=0 AND AvailableQuantity BETWEEN 0 AND TotalQuantity)
+	CONSTRAINT check_costume_quantity CHECK (TotalQuantity >=0 AND AvailableQuantity BETWEEN 0 AND TotalQuantity),
+    CONSTRAINT fk_costume_location FOREIGN KEY (StorageLocation) REFERENCES StorageNode(NodeId),
 );		
 
 --Create customers table
@@ -63,10 +88,44 @@ CREATE TABLE Rentals(
 
 );
 
+GO
+
 --inserting sample data
 INSERT INTO Users (UserId, UserName, PasswordHash, PasswordSalt, UserRole) VALUES
 (N'U001', N'admin', N'l/27WJmxfpxD5I9MhGh7B4xGCUbHsxZIL718+O/Q2Ig=', N'iiMtPlVQRUjSmv1tcFJQsg==', N'Admin'),
 (N'U002', N'staff', N'B4xf4jRm4S4xhs1cAsG1rrh0vBgT9SQAVaDRT2+x6/c=', N'Ci2/btgInoCRpNdzDNVs0A==', N'Staff');
+
+--Storeroom places (12).Every route starts at the counter(N01)
+INSERT INTO StorageNode (NodeId, Name) VALUES
+    (N'N01', N'Counter'),
+    (N'N02', N'Main Corridor'),
+    (N'N03', N'Back Corridor'),
+    (N'N04', N'Royal Aisle'),
+    (N'N05', N'Historical Aisle'),
+    (N'N06', N'Masquerade Aisle'),
+    (N'N07', N'Royal Rack A'),
+    (N'N08', N'Royal Rack B'),
+    (N'N09', N'Historical Rack A'),
+    (N'N10', N'Historical Rack B'),
+    (N'N11', N'Masquerade Rack A'),
+    (N'N12', N'Masquerade Rack B');
+---Paths between places, in meters
+INSERT INTO StorageEdge (FromNodeId, ToNodeId, Metres) VALUES
+    (N'N01', N'N02', 5),
+    (N'N01', N'N06', 18),   -- side passage: fewer steps but longer
+    (N'N02', N'N03', 9),
+    (N'N02', N'N04', 4),
+    (N'N02', N'N05', 6),
+    (N'N02', N'N06', 8),
+    (N'N04', N'N07', 3),
+    (N'N04', N'N08', 6),
+    (N'N05', N'N09', 3),
+    (N'N05', N'N10', 6),
+    (N'N06', N'N11', 3),
+    (N'N06', N'N12', 6),
+    (N'N03', N'N08', 2),
+    (N'N03', N'N10', 2),
+    (N'N03', N'N12', 2);
 
 --sample data for costumes (40 costumes, 3 categoreis, all sizes)
 --the available quantity is the total quantity at the start
@@ -111,6 +170,14 @@ INSERT INTO Costumes (CostumeId, CostumeName, Category, Era, Size, DailyHirePric
     (N'GA038', N'Musketeer Captain Outfit',       N'Historical', N'Baroque',N'XL',800.00, 3, 3),
     (N'GA039', N'Rose Gold Carnival Suit',        N'Masquerade', N'Rococo',N'L',1050.00, 2, 2),
     (N'GA040', N'Rococo Marquise Gown',           N'Royal',      N'Rococo',N'S',1400.00, 1, 1);
+
+-- Put each costume on a rack: first half of each category on rack A, the rest on rack B
+UPDATE Costumes SET StorageLocation = N'N07' WHERE Category = N'Royal';
+UPDATE Costumes SET StorageLocation = N'N08' WHERE Category = N'Royal' AND CostumeId > N'GA020';
+UPDATE Costumes SET StorageLocation = N'N09' WHERE Category = N'Historical';
+UPDATE Costumes SET StorageLocation = N'N10' WHERE Category = N'Historical' AND CostumeId > N'GA020';
+UPDATE Costumes SET StorageLocation = N'N11' WHERE Category = N'Masquerade';
+UPDATE Costumes SET StorageLocation = N'N12' WHERE Category = N'Masquerade' AND CostumeId > N'GA020';
 
 	--sample customers( 10 customers)
 INSERT INTO Customers (CustomerId, FullName, Email, Phone) VALUES

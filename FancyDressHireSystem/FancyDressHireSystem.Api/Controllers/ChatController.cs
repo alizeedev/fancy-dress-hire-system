@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.SemanticKernel;
 using Microsoft.SemanticKernel.ChatCompletion;
+using Microsoft.SemanticKernel.Connectors.OpenAI;
 
 namespace FancyDressHireSystem.Api.Controllers;
 
@@ -37,13 +38,23 @@ public class ChatController : ControllerBase
         }
 
         ChatHistory history = new ChatHistory();
-        history.AddSystemMessage("You are the Grand Atelier costume hire assistant. Answer briefly and politely. Only help with costume hire questions.");
+        history.AddSystemMessage(
+            "You are the Grand Atelier costume hire assistant. Answer briefly and politely. " +
+            "Only help with costume hire questions. " +
+            "Always use your tools to look up rentals and late fees; never make up data. " +
+            "All prices are in Mauritian rupees; write them as Rs, for example Rs 1,200. " +
+            "If a tool returns nothing, tell the user that rental ID was not found. " +
+            "Always finish with a complete answer for the user.");
         history.AddUserMessage(request.Message);
 
         try
         {
             IChatCompletionService chat = _kernel.GetRequiredService<IChatCompletionService>();
-            ChatMessageContent answer = await chat.GetChatMessageContentAsync(history);
+            OpenAIPromptExecutionSettings settings = new OpenAIPromptExecutionSettings
+            {
+                FunctionChoiceBehavior = FunctionChoiceBehavior.Auto()
+            };
+            ChatMessageContent answer = await chat.GetChatMessageContentAsync(history, settings, _kernel);
             return Ok(new { reply = answer.Content, confirm = (object?)null });   
         }
         catch (Exception ex)

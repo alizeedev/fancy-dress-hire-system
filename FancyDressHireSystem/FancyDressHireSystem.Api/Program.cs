@@ -5,6 +5,7 @@ using FancyDressHireSystem.Core.Models;
 using Microsoft.SemanticKernel;
 using System.Net.Security;
 using System.Security.Cryptography.X509Certificates;
+using FancyDressHireSystem.Api.Agent;
 var builder = WebApplication.CreateBuilder(args);
 
 
@@ -18,6 +19,7 @@ builder.Services.AddSingleton(new DatabaseConnection(connectionString));
 builder.Services.AddSingleton<UserRepository>();
 builder.Services.AddSingleton<CostumeRepository>();
 builder.Services.AddSingleton<RentalRepository>();
+builder.Services.AddSingleton<StorageRepository>();
 builder.Services.AddSingleton<CustomerRepository>();
 // One shared HashTable each, loaded once at startup (see below)
 builder.Services.AddSingleton<HashTable<Costume>>();
@@ -56,7 +58,10 @@ builder.Services.AddKernel()
         modelId: "openai/gpt-oss-20b",
         endpoint: new Uri("https://api.groq.com/openai/v1"),
         apiKey: groqKey,
-        httpClient: groqHttpClient);
+        httpClient: groqHttpClient)
+        .Plugins.AddFromType<RentalTools>("rentals");
+
+
 #pragma warning restore SKEXP0010
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
