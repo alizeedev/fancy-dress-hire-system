@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FancyDressHireSystem.Core.Data;
+using FancyDressHireSystem.Core.DataStructures;
 using FancyDressHireSystem.Core.Models;
 
 namespace FancyDressHireSystem.Api.Controllers;
@@ -13,17 +14,19 @@ namespace FancyDressHireSystem.Api.Controllers;
 public class CustomersController : ControllerBase
 {
     private readonly CustomerRepository _customers;
+    private readonly HashTable<Customer> _customerTable;
     ///<summary>
-    ///Creates the controller with customer repository
+    ///Creates the controller with customer repository and HashTable
     ///</summary>
-    public CustomersController(CustomerRepository customers)
+    public CustomersController(CustomerRepository customers, HashTable<Customer> customerTable)
     {
         _customers = customers;
+        _customerTable = customerTable;
     }
     ///<summary>
     ///GET/api/customers, every customer for the hire form dropdown
     ///</summary>
-    ///<returns>200 with all customers or 500 if the database is down.</returns>
+    ///<returns>200 with all customers, from the HashTable if the database is down.</returns>
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -34,7 +37,9 @@ public class CustomersController : ControllerBase
         }
         catch (InvalidOperationException)
         {
-            return StatusCode(500, new { error = "Database is not available" });
+            // DB down: serve the copy loaded at startup
+            Customer[] backup = _customerTable.GetAll();
+            return Ok(backup);
         }
     }
     ///<summary>
@@ -53,6 +58,7 @@ public class CustomersController : ControllerBase
                 request.Email ?? "",
                 request.Phone ?? "");
             await _customers.InsertAsync(customer);
+            _customerTable.Add(customer.CustomerId, customer);
             return StatusCode(201, customer);        
         }
 
@@ -65,6 +71,7 @@ public class CustomersController : ControllerBase
         catch (InvalidOperationException)
         {
             return StatusCode(500, new { error = "Database is not available" });
+            
 
         }
 

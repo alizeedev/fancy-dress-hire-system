@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FancyDressHireSystem.Core.Data;
+using FancyDressHireSystem.Core.DataStructures;
 using FancyDressHireSystem.Core.Models;
 using FancyDressHireSystem.Core.Services;
 
@@ -16,16 +17,18 @@ public class RentalsController : ControllerBase
 {
     private readonly RentalRepository _rentals;
     private readonly CostumeRepository _costumes;
-    private readonly CustomerRepository _customers;
+    private readonly HashTable<Costume> _costumeTable;
+    private readonly HashTable<Customer> _customerTable;
 
     ///<summary>
-    ///Creates the controller with the repositories it needs.</summary>
+    ///Creates the controller with the repositories and HashTables it needs.</summary>
     
-    public RentalsController(RentalRepository rentals, CostumeRepository costumes, CustomerRepository customers)
+    public RentalsController(RentalRepository rentals, CostumeRepository costumes, HashTable<Costume> costumeTable, HashTable<Customer> customerTable)
     {
         _rentals = rentals;
         _costumes = costumes;
-        _customers = customers;
+        _costumeTable = costumeTable;
+        _customerTable = customerTable;
     }
 
     ///<summary>
@@ -38,8 +41,6 @@ public class RentalsController : ControllerBase
         try
         {
             Rental[] active = await _rentals.GetActiveAsync();
-            Costume[] costumes = await _costumes.GetAllAsync();
-            Customer[] customers = await _customers.GetAllAsync();
 
             object[] rows = new object[active.Length];
             for (int i=0; i < active.Length; i++)
@@ -48,8 +49,8 @@ public class RentalsController : ControllerBase
                 rows[i] = new
                 {
                     rentalId = rental.RentalId,
-                    customerName = FindCustomerName(customers, rental.CustomerId),
-                    costumeName = FindCostumeName(costumes, rental.CostumeId),
+                    customerName = FindCustomerName(rental.CustomerId),
+                    costumeName = FindCostumeName(rental.CostumeId),
                     dueDate = rental.DueDate.ToString("yyyy-MM-dd"),
                     status = rental.IsOverdue ? "Overdue" : "On Hire"
 
@@ -63,6 +64,61 @@ public class RentalsController : ControllerBase
             return StatusCode(500, new { error = "Database is not available" });
         }
     }
+
+    ///<summary>
+    ///POST/api/rentals, hires a costume to a customer.
+    ///</summary>
+    ///<returns> 201 with the same rental ID and cost, 400 for bad input, 404 if customer or costume doesnt exist, 409 if the costume is fully hired
+    ///500 if the database is down.</returns>
+    [HttpPost]
+    public async Task<IActionResult> Hire([FromBody] HireRequest request)
+    {
+        //check the input
+        if (string.IsNullOrWhiteSpace(request.CostumeId) || string.IsNullOrWhiteSpace(request.CustomerId)
+            || request.StartDate == null || request.DueDate == null)
+            return BadRequest(new { error = "Costume, customer, start date and due date are all required" });
+
+        DateTime startDate = request.StartDate.Value.Date;
+        DateTime dueDate = request.DueDate.Value.Date;
+        if (startDate < DateTime.Today)
+            return BadRequest(new { error = "Start date cannot be in the past"});
+        if (dueDate < startDate)
+            return BadRequest(new { error = "Due date cannot be before the start date" });
+        // find the costume and customer in the hash table(fast lookup)
+        Costume? costume = _costumeTable.Search(request.CostumeId.Trim());
+        if (costume == null)
+            return NotFound(new { error = $"Costume {request.CostumeId} not found " });
+        Customer? customer = _customerTable.Search(request.CustomerId.Trim());
+        if (customer == null)
+            return NotFound(new { error = $"Customer {request.CustomerId} not found " });
+        if (!costume.IsAvailable)
+            return Conflict(new {error = $"{costume.CostumeName} is fully hired and not available" });
+        //work out the cost: days * daily hire price
+        int days = (dueDate - startDate).Days;
+        if (days < 1)
+            days = 1;
+        decimal totalCost = days * costume.DailyHirePrice;
+        try
+        {
+            //save it: stock -1, new rental , all in one transaction
+            string rentalId = await _rentals.GetNextIdAsync();
+            Rental rental = new Rental(rentalId, costume.CostumeId, customer.CustomerId, startDate, dueDate, null, totalCost, 0, false);
+
+            bool hired = await _rentals.HireRentalAsync(rental);
+            if (!hired)
+                return Conflict(new { error = $"{costume.CostumeName} is fully hired and not available" });
+
+            //keep the hash table in step with the database
+            if (costume.AvailableQuantity > 0)
+                costume.AvailableQuantity = costume.AvailableQuantity - 1;
+            return StatusCode(201, new { rentalId, totalCost });
+        }
+        catch (InvalidOperationException)
+        {
+            return StatusCode(500, new { error = "Database is not available" });
+        }
+
+    } 
 
     /// <summary>
     /// POST /api/rentals/{id}/return - returns a costume and works out any late fee.
@@ -78,6 +134,8 @@ public class RentalsController : ControllerBase
                 return NotFound(new { error = $"Rental {id} not found" });
             if (rental.IsReturned)
                 return BadRequest(new { error = $"Rental {id} has already been returned" });
+            if (DateTime.Today < rental.StartDate)
+                return BadRequest(new { error = "This rental hasn't started yet" });
 
             Costume? costume = await _costumes.GetByIdAsync(rental.CostumeId);
             if (costume == null)
@@ -90,6 +148,11 @@ public class RentalsController : ControllerBase
             if (!returned)
                 return BadRequest(new { error = $"Rental {id} has already been returned" });
 
+            //keep the hash table in step with database
+            Costume? cached = _costumeTable.Search(rental.CostumeId);
+            if (cached!= null && cached.AvailableQuantity < cached.TotalQuantity)
+                cached.AvailableQuantity = cached.AvailableQuantity + 1;
+
             return Ok(new { rentalId = id, lateFee });
         }
         catch (InvalidOperationException)
@@ -100,29 +163,39 @@ public class RentalsController : ControllerBase
 
 
     ///<summary>
-    ///Finds a costume's name from its ID, or "Unknown" if it is not in the array.
+    ///Finds a costume's name from its ID, or "Unknown" if it is not in the hash table.
     ///</summary>
-    private static string FindCostumeName(Costume[] costumes, string costumeId)
+    private string FindCostumeName(string costumeId)
     {
-        foreach (Costume costume in costumes)
-        {
-            if (costume.CostumeId == costumeId)
-                return costume.CostumeName;
-        }
-        return "Unknown";
-
+        Costume? costume = _costumeTable.Search(costumeId);
+        if (costume == null)
+            return "Unknown";
+        return costume.CostumeName;
     }
 
     ///<summary>
-    ///Finds a customer's full name from their Id or "Unknown" is it is not in the array.
+    ///Finds a customer's full name from their Id or "Unknown" is it is not in the hash table.
     ///</summary>
-    private static string FindCustomerName(Customer[] customers, string customerId)
+    private string FindCustomerName(string customerId)
     {
-        foreach(Customer customer in customers)
-        {
-            if (customer.CustomerId == customerId)
-                return customer.FullName;
-        }
-        return "Unknown";
+        Customer? customer = _customerTable.Search(customerId);
+        if (customer == null)
+            return "Unknown";
+        return customer.FullName;
     }
+}
+
+///<summary>
+///TheJSON body sent by the hire form
+///</summary>
+public class HireRequest
+{
+    ///<summary>The costume's ID </summary>
+    public string? CostumeId { get; set; }
+    ///<summary>The customer hiring it (Id)</summary>
+    public string? CustomerId { get; set; }
+    ///<summary>The hire start date</summary>
+    public DateTime? StartDate { get; set; }
+    ///<summary>The hire due date</summary>
+    public DateTime? DueDate { get; set; }
 }

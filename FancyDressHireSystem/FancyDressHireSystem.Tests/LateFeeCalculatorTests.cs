@@ -66,5 +66,12 @@ namespace FancyDressHireSystem.Tests
             Assert.ThrowsExactly<ArgumentException>(() =>
                 LateFeeCalculator.Calculate(0m, _dueDate, _dueDate.AddDays(1)));
         }
+        // --- Negative price is not allowed ---
+        [TestMethod]
+        public void Calculate_NegativePrice_Throws()
+        {
+            Assert.ThrowsExactly<ArgumentException>(() =>
+                LateFeeCalculator.Calculate(-50m, _dueDate, _dueDate.AddDays(1)));
+        }
     }
 }

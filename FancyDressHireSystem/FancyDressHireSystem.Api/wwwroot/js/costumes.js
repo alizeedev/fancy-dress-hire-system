@@ -260,7 +260,7 @@ async function submitCostumeForm(event) {
         closeModal("formModal");
         render();
     } catch (e) {
-        msg.textContent = "Could not save the costume. Please try again.";
+        msg.textContent = e.message || "Could not save the costume. Please try again.";
     }
 }
 

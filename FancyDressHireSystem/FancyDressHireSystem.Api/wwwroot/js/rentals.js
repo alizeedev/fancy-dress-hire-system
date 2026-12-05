@@ -113,7 +113,7 @@ async function submitCustomer(event) {
         document.getElementById("customerModal").classList.remove("is-open");
         toast("Customer added", "ok");
     } catch (e) {
-        msg.textContent = "Could not save the customer. Please try again.";
+        msg.textContent = e.message || "Could not save the customer. Please try again.";
     }
 }
 
@@ -267,7 +267,7 @@ async function submitHire(event) {
         updateCost();
         await loadRentals();
     } catch (e) {
-        msg.textContent = "Could not save the reservation. Please try again.";
+        msg.textContent = e.message || "Could not save the reservation. Please try again.";
     }
 }
 
