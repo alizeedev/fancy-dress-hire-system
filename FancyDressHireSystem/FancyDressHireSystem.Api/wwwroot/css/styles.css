@@ -526,6 +526,7 @@ a {
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
 }
+
 .login-panel__brand {
     display: flex;
     align-items: center;
@@ -998,6 +999,7 @@ table.atelier {
 
 /* The white dialog box in the middle */
 .modal {
+    position: relative; /* lets the close X sit inside */
     background: var(--ivory);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lift);
@@ -2751,4 +2753,52 @@ input::-ms-clear {
 .login-panel__footer {
     border-top: 1px solid rgba(12, 36, 31, 0.12);
     padding-top: 1rem;
+}
+/* ============================================================
+   FORGOT PASSWORD MODAL (form variant)
+   A modal that holds a form inside: title + text stay centered,
+   the field label and input line up on the left so the form
+   reads naturally. Reuses .modal styles for the box, border
+   and close button.
+   ============================================================ */
+.modal--form {
+    max-width: 440px;
+    text-align: left;
+    padding-top: 2.2rem;
+}
+
+    /* title and lead text stay centered inside the form modal */
+    .modal--form .modal__title,
+    .modal--form .modal__text {
+        text-align: center;
+    }
+
+    .modal--form .modal__text {
+        margin: 0.5rem 0 1.5rem;
+    }
+
+    /* a little room at the top of the form */
+    .modal--form form {
+        margin-top: 0.3rem;
+    }
+
+/* step wrapper: each of the 3 steps lives in a .forgot-step div.
+   login.js flips the hidden attribute to show one at a time. */
+.forgot-step[hidden] {
+    display: none;
+}
+
+/* the green tick on the success screen */
+.forgot-done__icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 0.8rem;
+    border-radius: 50%;
+    background: rgba(47, 107, 79, 0.14);
+    color: var(--ok);
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
 }
