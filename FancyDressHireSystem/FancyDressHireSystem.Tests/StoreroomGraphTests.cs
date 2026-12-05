@@ -43,5 +43,23 @@ namespace FancyDressHireSystem.Tests
             string[] expected = { "Counter", "Main Corridor", "Masquerade Aisle" };   // the middle stop
             CollectionAssert.AreEqual(expected, route);
         }
+        
+        // Test 3: a place with no paths gets an empty route
+        [TestMethod]
+        public void GetRoute_PlaceWithNoPaths_ReturnsEmptyRoute()
+        {
+            // ARRANGE: Island Rack has no paths to anything
+            string[] names = { "Counter", "Main Corridor", "Island Rack" };
+            StoreroomGraph graph = new StoreroomGraph(names);
+            graph.AddEdge(0, 1, 5);
+            // no AddEdge for Island Rack (index 2)
+
+            // ACT
+            graph.ShortestDistances(0);
+            string[] route = graph.GetRoute(2);       // index of Island Rack
+
+            // ASSERT: empty route = 0 places
+            Assert.AreEqual( 0,route.Length); // how many places in an empty route?
+        }
     }
-}
+}   
