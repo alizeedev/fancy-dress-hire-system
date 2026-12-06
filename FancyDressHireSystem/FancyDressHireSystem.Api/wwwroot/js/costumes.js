@@ -1,9 +1,9 @@
-/* costumes.js — the Costume Catalogue page.
+/* costumes.js - the Costume Catalogue page.
    Shows costumes as cards, filters by category + search, and
    manages costumes through modals:
      - View Details (read-only popup)
-     - Add / Edit (a form in a modal)
-     - Delete (a confirmation modal)
+     - Add / Edit (a form in a modal, uses POST and PUT)
+     - Delete (a confirmation modal, uses DELETE)
      - Filters (a small panel for size / availability)
    Field names match the backend Costume class. */
 
@@ -248,11 +248,13 @@ async function submitCostumeForm(event) {
 
     try {
         if (mode === "edit") {
-            await apiPost("/api/costumes/" + id, payload);   /* PUT in the real API */
+            /* PUT updates the costume in place */
+            await apiPut("/api/costumes/" + id, payload);
             const i = allCostumes.findIndex(x => x.costumeId === id);
             if (i !== -1) allCostumes[i] = payload;
             toast("Costume updated", "ok");
         } else {
+            /* POST creates a new costume */
             await apiPost("/api/costumes", payload);
             allCostumes.push(payload);
             toast("Costume added", "ok");
@@ -276,12 +278,16 @@ function openDeleteConfirm(costume) {
     confirmBtn.parentNode.replaceChild(fresh, confirmBtn);
     fresh.addEventListener("click", async function () {
         try {
-            await apiPost("/api/costumes/" + costume.costumeId + "/delete", {});  /* DELETE in the real API */
+            /* DELETE removes the costume from the backend */
+            await apiDelete("/api/costumes/" + costume.costumeId);
             allCostumes = allCostumes.filter(x => x.costumeId !== costume.costumeId);
             closeModal("deleteModal");
             render();
             toast("Costume removed", "ok");
-        } catch (e) { /* keep modal open on failure */ }
+        } catch (e) {
+            /* keep the modal open on failure, show a toast so the user knows */
+            toast(e.message || "Could not delete the costume.", "error");
+        }
     });
 
     openModal("deleteModal");
