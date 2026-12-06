@@ -3532,3 +3532,134 @@ input::-ms-clear {
     .chat-panel.is-maximized .chat-table {
         font-size: 0.88rem;
     }
+
+/* ============================================================
+   COSTUME PHOTOS (Task #15)
+   Each card and the details modal try to load an image from
+   images/costumes/{costumeId}.png. If the file is missing,
+   onerror removes the img and the GA monogram placeholder
+   behind it shows through. If it loads, .has-photo is added
+   so the placeholder / caption / mono get hidden.
+   ============================================================ */
+
+/* card photo overlays the placeholder */
+.costume-card__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    display: block;
+}
+
+/* hide the GA placeholder when the real image loaded */
+.costume-card__image.has-photo .costume-card__placeholder {
+    display: none;
+}
+
+/* status badge must sit above the photo */
+.costume-card__badge {
+    z-index: 2;
+}
+
+/* details modal photo */
+.details-image__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    border-radius: var(--radius);
+    display: block;
+}
+
+/* when the image loaded, hide the monogram and caption */
+.details-image.has-photo .details-image__mono,
+.details-image.has-photo .details-image__caption {
+    display: none;
+}
+
+/* keep the decorative gold corners on top of the photo */
+.details-image__corner {
+    z-index: 2;
+}
+
+/* ============================================================
+   COSTUME CARD POLISH (post Task #15)
+   Fixes: equal heights, button pinned to bottom, portrait image
+   area so photos fit without heavy crop, readable status badge,
+   gold inset frame kept visible on top of the photo.
+   ============================================================ */
+
+/* equal card heights: make the card a column flex container */
+.costume-card {
+    display: flex;
+    flex-direction: column;
+}
+
+/* body grows to fill, button anchors to the bottom */
+.costume-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.costume-card__view {
+    margin-top: auto; /* push the button to the bottom of the card */
+}
+
+/* image area: portrait aspect so the dress photos fit naturally */
+.costume-card__image {
+    aspect-ratio: 3 / 4;
+    height: auto; /* overrides the old fixed 240px */
+}
+
+/* photo scales properly inside the portrait area */
+.costume-card__photo {
+    z-index: 1;
+}
+
+/* keep the thin gold inset frame visible on top of the photo */
+.costume-card__image::before {
+    z-index: 2;
+}
+
+/* badge sits above both the photo and the gold frame */
+.costume-card__badge {
+    z-index: 3;
+}
+
+    /* readable status badge: solid ivory pill with a strong gold border
+   and a soft shadow so it reads cleanly on any photo */
+    .costume-card__badge .badge {
+        background: var(--ivory);
+        border: 1px solid rgba(201, 165, 106, 0.6);
+        box-shadow: 0 2px 6px rgba(7, 27, 23, 0.35);
+        font-weight: 600;
+        padding: 0.3rem 0.75rem;
+    }
+
+    /* keep the status colour as the text colour, now readable on ivory */
+    .costume-card__badge .badge--available {
+        color: var(--ok);
+    }
+
+    .costume-card__badge .badge--overdue {
+        color: var(--danger);
+    }
+
+    .costume-card__badge .badge--onhire {
+        color: var(--gold-deep);
+    }
+
+/* details modal photo keeps the double gold frame on top */
+.details-image.has-photo::before,
+.details-image.has-photo::after {
+    z-index: 2;
+}
+
+.details-image__photo {
+    z-index: 1;
+}
