@@ -8,7 +8,8 @@ using FancyDressHireSystem.Core.Services;
 namespace FancyDressHireSystem.Api.Agent;
 
 ///<summary>
-///Read-only tools the AI assistant can call to look up rentals</summary>
+///Read-only tools the AI assistant can call to look up rentals and costumes
+/// </summary>
 public class RentalTools
 {
     private readonly RentalRepository _rentals;
@@ -47,5 +48,12 @@ public class RentalTools
         if (costume == null) return null;
 
         return LateFeeCalculator.Calculate(costume.DailyHirePrice, rental.DueDate, DateTime.Today);
+    }
+    
+    [KernelFunction("get_available_costumes")]
+    [Description("Gets every costume that has at least one copy free to hire right now, with its daily price in Rs")]
+    public Costume[] GetAvailableCostumes()
+    {
+        return _costumeTable.FindAll(c => c.IsAvailable);
     }
 }
