@@ -1,3 +1,4 @@
+SET QUOTED_IDENTIFIER ON;
 -- Fancy dress hire system sql server database
 
 --Drop tables
@@ -9,6 +10,7 @@ DROP TABLE IF EXISTS Costumes;
 DROP TABLE IF EXISTS StorageEdge;
 DROP TABLE IF EXISTS StorageNode;
 
+GO
 
 --Create Users table for admin and customers who will log in
 CREATE TABLE Users (
@@ -20,7 +22,7 @@ CREATE TABLE Users (
 	CustomerId NVARCHAR(10) NULL,
     CONSTRAINT check_userName_length CHECK (LEN(UserName) BETWEEN 3 and 20),
 	CONSTRAINT check_userRole CHECK (UserRole IN ('Admin', 'Customer')),
-    CONSTRAINT check_user_customer_link CHECK ( (UserRole = "Admin" AND CustomerId IS NULL ) OR (UserRole = "Customer" AND CustomerId IS NOT NULL))
+    CONSTRAINT check_user_customer_link CHECK ( (UserRole = 'Admin' AND CustomerId IS NULL ) OR (UserRole = 'Customer' AND CustomerId IS NOT NULL))
 );
 
 --Storeroom map for the shortest route (Dijkstra)
@@ -74,7 +76,7 @@ CREATE TABLE Customers(
 
 --Each customer login points to a real customer
 ALTER TABLE Users ADD CONSTRAINT fk_users_customer
-FOREIGN KEY (CustomerId) REFERENCES Customers(CustomerId);
+    FOREIGN KEY (CustomerId) REFERENCES Customers(CustomerId);
 -- One login per customer
 CREATE UNIQUE INDEX ux_users_customer ON Users(CustomerId) WHERE CustomerId IS NOT NULL;
 
