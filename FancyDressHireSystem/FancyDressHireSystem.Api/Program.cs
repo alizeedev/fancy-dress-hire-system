@@ -102,7 +102,7 @@ try
         rentalTable.Add(rentals[i].RentalId, rentals[i]);
     }
 
-    Console.WriteLine("Loaded " + costumeTable.Count + " costumes, " + customerTable.Count + " customers," + rentalTable.Count + " rentals");
+    Console.WriteLine("Loaded " + costumeTable.Count + " costumes, " + customerTable.Count + " customers, " + rentalTable.Count + " rentals");
 }
 catch (InvalidOperationException)
 {
