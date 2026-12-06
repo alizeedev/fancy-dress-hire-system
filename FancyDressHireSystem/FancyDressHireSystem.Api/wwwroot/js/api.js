@@ -1,4 +1,4 @@
-/* api.js — one shared helper that every page uses to get data.
+/* api.js - one shared helper that every page uses to get data.
 
    While USE_FAKE is true, the pages run on their own using the
    sample data below. Set it to false once the real API is ready,
@@ -85,7 +85,52 @@ async function apiPost(url, body) {
         } catch (e) { /* no JSON body */ }
         throw new Error(errorMsg);
     }
-    return res.json();
+    /* some endpoints return 201 with no body, be tolerant */
+    try { return await res.json(); } catch (e) { return { ok: true }; }
+}
+
+/* PUT: send the updated version of something to the server */
+async function apiPut(url, body) {
+    if (USE_FAKE) return { ok: true };
+
+    const res = await fetch(url, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(body)
+    });
+    if (res.status === 401) { window.location.href = "login.html"; throw new Error("Not logged in"); }
+    if (!res.ok) {
+        let errorMsg = "Request failed";
+        try {
+            const data = await res.json();
+            if (data.error) errorMsg = data.error;
+        } catch (e) { /* no JSON body */ }
+        throw new Error(errorMsg);
+    }
+    /* PUT often returns 204 with no body, be tolerant */
+    try { return await res.json(); } catch (e) { return { ok: true }; }
+}
+
+/* DELETE: ask the server to remove something */
+async function apiDelete(url) {
+    if (USE_FAKE) return { ok: true };
+
+    const res = await fetch(url, {
+        method: "DELETE",
+        credentials: "same-origin"
+    });
+    if (res.status === 401) { window.location.href = "login.html"; throw new Error("Not logged in"); }
+    if (!res.ok) {
+        let errorMsg = "Request failed";
+        try {
+            const data = await res.json();
+            if (data.error) errorMsg = data.error;
+        } catch (e) { /* no JSON body */ }
+        throw new Error(errorMsg);
+    }
+    /* DELETE often returns 204 with no body, be tolerant */
+    try { return await res.json(); } catch (e) { return { ok: true }; }
 }
 
 /* Fake router: returns sample data based on the URL */
