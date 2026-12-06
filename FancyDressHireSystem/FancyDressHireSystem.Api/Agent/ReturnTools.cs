@@ -8,7 +8,8 @@ using FancyDressHireSystem.Core.Services;
 namespace FancyDressHireSystem.Api.Agent;
 
 ///<summary>
-///Action tool: prepares a return but saves nothing. The user must click Confirm.</summary>
+///Action tools: prepare a return or a calendar reminder but save nothing. The user clicks Confirm / Add to calendar.
+/// </summary>
 public class ReturnTools
 {
     private readonly RentalRepository _rentals;
@@ -17,6 +18,7 @@ public class ReturnTools
     // The "note" ChatController reads after the AI finishes
     public string? ConfirmRentalId { get; private set; }
     public decimal ConfirmLateFee { get; private set; }
+    public string? ReminderRentalId { get; private set; }
 
     public ReturnTools(RentalRepository rentals, HashTable<Costume> costumeTable)
     {
@@ -50,10 +52,31 @@ public class ReturnTools
         
         ConfirmRentalId = rentalId; 
         ConfirmLateFee = lateFee; 
+        
 
         return "Ready to return " + rentalId + " (" + costume.CostumeName + "). Late fee: Rs " + lateFee +
                ". Tell the user to click Confirm to finish the return";
     }
+    
+    [KernelFunction("add_return_reminder")]
+    [Description("Prepares a calendar reminder (.ics file) for a rental's due date. Does NOT change the rental: the user clicks Add to calendar")]
+    public async Task<string> AddReturnReminderAsync(
+        [Description("The rental ID, for example R010")]
+        string rentalId)
+    {
+        Rental? rental = await _rentals.GetByIdAsync(rentalId);
+        if (rental == null)
+            return "Rental " + rentalId + " was not found";
+
+        if (rental.IsReturned)
+            return "Rental " + rentalId + " has already been returned, so no reminder is needed";
+
+        ReminderRentalId = rental.RentalId;
+
+        return "Reminder ready for " + rental.RentalId + ", due back on " + rental.DueDate.ToString("d MMMM yyyy") +
+               ". Tell the user to click Add to calendar";
+    }
+    
 }
     
 
