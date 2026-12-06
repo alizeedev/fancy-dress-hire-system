@@ -3,21 +3,24 @@
 --Drop tables
 
 DROP TABLE IF EXISTS Rentals;
+DROP TABLE IF EXISTS Users;
 DROP TABLE IF EXISTS Customers;
 DROP TABLE IF EXISTS Costumes;
 DROP TABLE IF EXISTS StorageEdge;
 DROP TABLE IF EXISTS StorageNode;
-DROP TABLE IF EXISTS Users;
 
---Create Users table for staff who will log in
+
+--Create Users table for admin and customers who will log in
 CREATE TABLE Users (
 	UserId NVARCHAR(10) NOT NULL PRIMARY KEY,
 	UserName NVARCHAR(20) NOT NULL UNIQUE,
 	PasswordHash NVARCHAR(256) NOT NULL,
 	PasswordSalt NVARCHAR(64) NOT NULL,
 	UserRole NVARCHAR(15) NOT NULL,
-	CONSTRAINT check_userName_length CHECK (LEN(UserName) BETWEEN 3 and 20),
-	CONSTRAINT check_userRole CHECK (UserRole IN ('Admin', 'Staff'))
+	CustomerId NVARCHAR(10) NULL,
+    CONSTRAINT check_userName_length CHECK (LEN(UserName) BETWEEN 3 and 20),
+	CONSTRAINT check_userRole CHECK (UserRole IN ('Admin', 'Customer')),
+    CONSTRAINT check_user_customer_link CHECK ( (UserRole = "Admin" AND CustomerId IS NULL ) OR (UserRole = "Customer" AND CustomerId IS NOT NULL))
 );
 
 --Storeroom map for the shortest route (Dijkstra)
@@ -69,6 +72,13 @@ CREATE TABLE Customers(
 	CONSTRAINT check_customer_phone CHECK (LEN(Phone) BETWEEN 7 AND 15 AND Phone NOT LIKE '%[^0-9]%')
 );
 
+--Each customer login points to a real customer
+ALTER TABLE Users ADD CONSTRAINT fk_users_customer
+FOREIGN KEY (CustomerId) REFERENCES Customers(CustomerId);
+-- One login per customer
+CREATE UNIQUE INDEX ux_users_customer ON Users(CustomerId) WHERE CustomerId IS NOT NULL;
+
+
 --Rental Table
 CREATE TABLE Rentals(
 	RentalId NVARCHAR(10) NOT NULL PRIMARY KEY,
@@ -89,11 +99,6 @@ CREATE TABLE Rentals(
 );
 
 GO
-
---inserting sample data
-INSERT INTO Users (UserId, UserName, PasswordHash, PasswordSalt, UserRole) VALUES
-(N'U001', N'admin', N'l/27WJmxfpxD5I9MhGh7B4xGCUbHsxZIL718+O/Q2Ig=', N'iiMtPlVQRUjSmv1tcFJQsg==', N'Admin'),
-(N'U002', N'staff', N'B4xf4jRm4S4xhs1cAsG1rrh0vBgT9SQAVaDRT2+x6/c=', N'Ci2/btgInoCRpNdzDNVs0A==', N'Staff');
 
 --Storeroom places (12).Every route starts at the counter(N01)
 INSERT INTO StorageNode (NodeId, Name) VALUES
@@ -191,6 +196,11 @@ INSERT INTO Customers (CustomerId, FullName, Email, Phone) VALUES
 	(N'C008', N'Lisa Taylor', N'lisa.taylor@email.com', N'51236581'),
 	(N'C009', N'James Anderson', N'james.anderson@email.com', N'51236582'),
 	(N'C010', N'Jennifer Thomas', N'jennifer.thomas@email.com', N'51236583')
+
+-- Sample logins: admin / Admin123!  and  john / Customer123! (customer C001)
+INSERT INTO Users (UserId, UserName, PasswordHash, PasswordSalt, UserRole, CustomerId) VALUES
+(N'U001', N'admin', N'l/27WJmxfpxD5I9MhGh7B4xGCUbHsxZIL718+O/Q2Ig=', N'iiMtPlVQRUjSmv1tcFJQsg==', N'Admin', NULL),
+(N'U002', N'john', N'YTHr8l3aR+JTTdahnaLt3L+1eoxoT5NAOuSi6B/gSUk=', N'UZk6jNJZ4Q6e/kcerzqjIQ==', N'Customer', N'C001');
 
 	-- sample rentals (15 rentals); 6 returned, 3 overdue, 6 active
 	--Days: DueDate - StartDate
