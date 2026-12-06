@@ -15,12 +15,14 @@ public class RentalTools
     private readonly RentalRepository _rentals;
     private readonly HashTable<Costume> _costumeTable;
     private readonly HashTable<Customer> _customerTable;
+    private readonly RouteFinder _routes;
     
-    public RentalTools(RentalRepository rentals , HashTable<Costume> costumeTable, HashTable<Customer> customerTable)
+    public RentalTools(RentalRepository rentals , HashTable<Costume> costumeTable, HashTable<Customer> customerTable, RouteFinder routes)
     {
         _rentals = rentals;
         _costumeTable = costumeTable;
         _customerTable = customerTable;
+        _routes = routes;
     }
 
     [KernelFunction("get_rental")]
@@ -71,5 +73,24 @@ public class RentalTools
     public Costume[] GetAvailableCostumes()
     {
         return _costumeTable.FindAll(c => c.IsAvailable);
+    }
+    
+    [KernelFunction("find_costume_route")]
+    [Description("Finds which rack a costume is kept on and the shortest walking route from the counter to it, in metres")]
+    public async Task<string> FindCostumeRouteAsync(
+        [Description("The costume ID, for example GA015")] string costumeId)
+    {
+        RouteResult? route = await _routes.FindRouteAsync(costumeId);
+        if (route == null)
+            return "Costume " + costumeId + " was not found";
+        if (route.Path.Length == 0)
+            return "There is no walkable route to costume " + costumeId;
+
+        Costume? costume = _costumeTable.Search(costumeId);
+        string name = costume?.CostumeName ?? costumeId;
+
+        return costumeId + " (" + name + ") is on " + route.Location +
+               ". Shortest route: " + string.Join(" → ", route.Path) +
+               ", " + route.Metres + " metres";
     }
 }
