@@ -3,7 +3,7 @@ using System;
 namespace FancyDressHireSystem.Core.Models
 {
     /// <summary>
-    /// A system where a staff can log in as Admin or Staff.
+    /// A system where a staff can log in as Admin or Customer.
     /// </summary>
     public class User
     {
@@ -90,7 +90,7 @@ namespace FancyDressHireSystem.Core.Models
             }
         }
         /// <summary>
-        /// User's role: Admin or Staff.
+        /// User's role: Admin or Customer.
         /// </summary>
         public string UserRole
         {
@@ -100,8 +100,8 @@ namespace FancyDressHireSystem.Core.Models
                 if (string.IsNullOrWhiteSpace(value))
                     throw new ArgumentException("Role cannot be empty.");
                 string role = value.Trim();
-                if (role != "Admin"  && role != "Staff")
-                    throw new ArgumentException("Role must be Admin or Staff.");
+                if (role != "Admin"  && role != "Customer")
+                    throw new ArgumentException("Role must be Admin or Customer.");
                 _role = role;
                     
                 

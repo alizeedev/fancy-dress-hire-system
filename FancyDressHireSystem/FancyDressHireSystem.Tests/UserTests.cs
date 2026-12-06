@@ -16,7 +16,7 @@ namespace FancyDressHireSystem.Tests
                 "sakshee",     // userName (3-20 characters)
                 "hashedpw",    // passwordHash
                 "somesalt",    // passwordSalt
-                "Admin"        // role (must be Admin or Staff)
+                "Admin"        // role (must be Admin or Customer)
             );
 
             Assert.AreEqual("U001", user.UserId);
@@ -42,7 +42,7 @@ namespace FancyDressHireSystem.Tests
         {
             Assert.ThrowsExactly<ArgumentException>(() =>
             {
-                // "Manager" is not allowed (only Admin or Staff).
+                // "Manager" is not allowed (only Admin or Customer).
                 User user = new User(
                     "U003", "sakshee", "hashedpw", "somesalt", "Manager"
                 );
@@ -57,7 +57,19 @@ namespace FancyDressHireSystem.Tests
             {
                 // Password hash is "" — not allowed.
                 User user = new User(
-                    "U004", "sakshee", "", "somesalt", "Staff"
+                    "U004", "sakshee", "", "somesalt", "Admin"
+                );
+            });
+        }
+        
+        // TEST 5: the old Staff role is no longer allowed
+        [TestMethod]
+        public void User_WithStaffRole_ThrowsError()
+        {
+            Assert.ThrowsExactly<ArgumentException>(() =>
+            {
+                User user = new User(
+                    "U005", "sakshee", "hashedpw", "somesalt", "Staff"
                 );
             });
         }
