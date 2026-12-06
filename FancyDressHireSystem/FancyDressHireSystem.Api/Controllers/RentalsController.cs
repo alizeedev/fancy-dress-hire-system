@@ -19,16 +19,18 @@ public class RentalsController : ControllerBase
     private readonly CostumeRepository _costumes;
     private readonly HashTable<Costume> _costumeTable;
     private readonly HashTable<Customer> _customerTable;
+    private readonly HashTable <Rental> _rentalTable;
 
     ///<summary>
     ///Creates the controller with the repositories and HashTables it needs.</summary>
     
-    public RentalsController(RentalRepository rentals, CostumeRepository costumes, HashTable<Costume> costumeTable, HashTable<Customer> customerTable)
+    public RentalsController(RentalRepository rentals, CostumeRepository costumes, HashTable<Costume> costumeTable, HashTable<Customer> customerTable,  HashTable <Rental> rentalTable)
     {
         _rentals = rentals;
         _costumes = costumes;
         _costumeTable = costumeTable;
         _customerTable = customerTable;
+        _rentalTable = rentalTable;
     }
 
     ///<summary>
@@ -80,24 +82,30 @@ public class RentalsController : ControllerBase
 
         DateTime startDate = request.StartDate.Value.Date;
         DateTime dueDate = request.DueDate.Value.Date;
+        
         if (startDate < DateTime.Today)
             return BadRequest(new { error = "Start date cannot be in the past"});
+        
         if (dueDate < startDate)
             return BadRequest(new { error = "Due date cannot be before the start date" });
+        
         // find the costume and customer in the hash table(fast lookup)
         Costume? costume = _costumeTable.Search(request.CostumeId.Trim());
         if (costume == null)
             return NotFound(new { error = $"Costume {request.CostumeId} not found " });
+        
         Customer? customer = _customerTable.Search(request.CustomerId.Trim());
         if (customer == null)
             return NotFound(new { error = $"Customer {request.CustomerId} not found " });
         if (!costume.IsAvailable)
             return Conflict(new {error = $"{costume.CostumeName} is fully hired and not available" });
+        
         //work out the cost: days * daily hire price
         int days = (dueDate - startDate).Days;
         if (days < 1)
             days = 1;
         decimal totalCost = days * costume.DailyHirePrice;
+        
         try
         {
             //save it: stock -1, new rental , all in one transaction
@@ -107,6 +115,7 @@ public class RentalsController : ControllerBase
             bool hired = await _rentals.HireRentalAsync(rental);
             if (!hired)
                 return Conflict(new { error = $"{costume.CostumeName} is fully hired and not available" });
+            _rentalTable.Add(rentalId, rental);
 
             //keep the hash table in step with the database
             if (costume.AvailableQuantity > 0)
@@ -180,6 +189,13 @@ public class RentalsController : ControllerBase
             Costume? cached = _costumeTable.Search(rental.CostumeId);
             if (cached!= null && cached.AvailableQuantity < cached.TotalQuantity)
                 cached.AvailableQuantity = cached.AvailableQuantity + 1;
+            
+            Rental? cachedRental = _rentalTable.Search(id);
+            if (cachedRental != null)
+            {
+                cachedRental.ReturnDate = today;
+                cachedRental.LateFee = lateFee;
+            }
 
             return Ok(new { rentalId = id, lateFee });
         }
