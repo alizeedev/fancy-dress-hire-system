@@ -111,8 +111,12 @@ function drawGrid(costumes) {
         const card = document.createElement("div");
         card.className = "costume-card";
         /* NOTE: the favourite heart button has been removed. */
+        /* costume photo loads from images/costumes/GA001.png etc.
+           onerror removes the broken img, so the gold GA monogram
+           placeholder behind it shows through automatically. */
         card.innerHTML =
             "<div class='costume-card__image'>" +
+            "<img src='images/costumes/" + c.costumeId + ".png' alt='" + escapeHtml(c.costumeName) + "' class='costume-card__photo' loading='lazy' onerror=\"this.remove()\" onload=\"this.parentElement.classList.add('has-photo')\">" +
             "<span class='costume-card__badge'>" + statusBadge(status) + "</span>" +
             "<span class='costume-card__placeholder'>GA</span>" +
             "</div>" +
@@ -142,8 +146,11 @@ function openDetails(costumeId) {
 
     const status = isCostumeAvailable(c) ? "Available" : "On Hire";
     const body = document.getElementById("detailsBody");
+    /* same image pattern as the card: if the PNG loads, the gold
+       monogram + caption get hidden; if it fails, they stay. */
     body.innerHTML =
         "<div class='details-image'>" +
+        "<img src='images/costumes/" + c.costumeId + ".png' alt='" + escapeHtml(c.costumeName) + "' class='details-image__photo' loading='lazy' onerror=\"this.remove()\" onload=\"this.parentElement.classList.add('has-photo')\">" +
         "<span class='details-image__corner details-image__corner--tl'></span>" +
         "<span class='details-image__corner details-image__corner--tr'></span>" +
         "<span class='details-image__corner details-image__corner--bl'></span>" +
