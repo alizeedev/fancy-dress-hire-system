@@ -289,6 +289,31 @@ function addTyping() {
     return wrap;
 }
 
+/* ---- reminder button: lets the user download an .ics file ----
+   Triggered when the backend sends `reminder: { rentalId, url }`.
+   Anju's endpoint generates the calendar file; we just link to it. */
+function addReminderButton(botMessageEl, reminder) {
+    const body = botMessageEl.querySelector(".chat-msg__body");
+    const row = document.createElement("div");
+    row.className = "chat-confirm"; /* reuse the same wrapper styling */
+
+    /* build the link via DOM, not innerHTML, so the URL is safe */
+    const link = document.createElement("a");
+    link.href = reminder.url;
+    link.setAttribute("download", ""); /* tells the browser to download, not navigate */
+    link.className = "btn btn--primary";
+    link.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-right:0.4rem">' +
+        '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>' +
+        '<line x1="16" y1="2" x2="16" y2="6"></line>' +
+        '<line x1="8" y1="2" x2="8" y2="6"></line>' +
+        '<line x1="3" y1="10" x2="21" y2="10"></line>' +
+        '</svg>' +
+        'Add to calendar';
+    row.appendChild(link);
+    body.appendChild(row);
+}
+
 /* ---- confirm button (for when the backend starts sending confirm blocks) ---- */
 function addConfirmButton(botMessageEl, confirm) {
     const body = botMessageEl.querySelector(".chat-msg__body");
@@ -380,6 +405,9 @@ async function sendMessage(text) {
             const botMsg = addMessage("bot", data.reply || "(no reply)");
             if (data.confirm && data.confirm.rentalId) {
                 addConfirmButton(botMsg, data.confirm);
+            }
+            if (data.reminder && data.reminder.url) {
+                addReminderButton(botMsg, data.reminder);
             }
         } else {
             let errorMsg = "The assistant can't be reached right now.";
