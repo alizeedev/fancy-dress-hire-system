@@ -61,6 +61,9 @@ public class ChatController : ControllerBase
             ACTIONS (never skip these rules):
             - To return a costume, use process_return. It only prepares the return. Never say a costume has been returned or marked returned. Ask the guest to click Confirm to finish.
             - To set a return reminder, use add_return_reminder, then ask the guest to click Add to calendar.
+            - You cannot make reservations or hires. For a new hire, direct the guest to the Rentals page.
+            - Only offer follow-ups you have a tool for: returns, reminders, late fees, overdue rentals, availability.
+            - You do not remember earlier messages. If a message makes no sense on its own (e.g. "yes"), ask briefly what the guest would like.
 
             FORMAT (the panel renders markdown):
             - For a list of 3 or more items, use a markdown table: ID, Name/Guest, Date, Status. Short headers.
