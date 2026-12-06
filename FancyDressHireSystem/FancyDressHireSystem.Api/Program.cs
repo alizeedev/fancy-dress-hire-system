@@ -24,6 +24,7 @@ builder.Services.AddSingleton<CustomerRepository>();
 // One shared HashTable each, loaded once at startup (see below)
 builder.Services.AddSingleton<HashTable<Costume>>();
 builder.Services.AddSingleton<HashTable<Customer>>();
+builder.Services.AddSingleton<HashTable<Rental>>();
 
 // AI agent: Semantic Kernel talking to Groq (OpenAI-compatible endpoint)
 string groqKey = builder.Configuration["Groq:ApiKey"] ?? "";
@@ -76,8 +77,10 @@ var app = builder.Build();
 // Load the database into the HashTables once, at startup
 CostumeRepository costumeRepository = app.Services.GetRequiredService<CostumeRepository>();
 CustomerRepository customerRepository = app.Services.GetRequiredService<CustomerRepository>();
+RentalRepository rentalRepository = app.Services.GetRequiredService<RentalRepository>();
 HashTable<Costume> costumeTable = app.Services.GetRequiredService<HashTable<Costume>>();
 HashTable<Customer> customerTable = app.Services.GetRequiredService<HashTable<Customer>>();
+HashTable<Rental> rentalTable = app.Services.GetRequiredService<HashTable<Rental>>();
 
 try
 {
@@ -92,8 +95,14 @@ try
     {
         customerTable.Add(customers[i].CustomerId, customers[i]);
     }
+    
+    Rental[] rentals = await rentalRepository.GetAllAsync();
+    for (int i = 0; i < rentals.Length; i++)
+    {
+        rentalTable.Add(rentals[i].RentalId, rentals[i]);
+    }
 
-    Console.WriteLine("Loaded " + costumeTable.Count + " costumes, " + customerTable.Count + " customers");
+    Console.WriteLine("Loaded " + costumeTable.Count + " costumes, " + customerTable.Count + " customers," + rentalTable.Count + " rentals");
 }
 catch (InvalidOperationException)
 {
