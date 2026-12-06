@@ -36,35 +36,38 @@ public class RentalsController : ControllerBase
     ///<summary>
     ///GET/api/rentals - every rental not returned yet, with customer and costume names
     ///</summary>
-    ///<returns> 200 with list of rentals or 500 is database is down.</returns>
+    ///<returns>200 with the list; if the database is down, the HashTable copy is used.</returns>
     [HttpGet("active")]
     public async Task<IActionResult> GetActive()
     {
+        Rental[] active;
         try
         {
-            Rental[] active = await _rentals.GetActiveAsync();
-
-            object[] rows = new object[active.Length];
-            for (int i=0; i < active.Length; i++)
-            {
-                Rental rental = active[i];
-                rows[i] = new
-                {
-                    rentalId = rental.RentalId,
-                    customerName = FindCustomerName(rental.CustomerId),
-                    costumeName = FindCostumeName(rental.CostumeId),
-                    dueDate = rental.DueDate.ToString("yyyy-MM-dd"),
-                    status = rental.IsOverdue ? "Overdue" : "On Hire"
-
-                };
-            }
-
-            return Ok(rows);
+            active = await _rentals.GetActiveAsync();
         }
         catch (InvalidOperationException)
         {
-            return StatusCode(500, new { error = "Database is not available" });
+            // DB down: use the copy loaded at startup
+            active = _rentalTable.FindAll(r => !r.IsReturned);
         }
+
+        object[] rows = new object[active.Length];
+        for (int i=0; i < active.Length; i++)
+        {
+            Rental rental = active[i];
+            rows[i] = new
+            {
+                rentalId = rental.RentalId,
+                customerName = FindCustomerName(rental.CustomerId),
+                costumeName = FindCostumeName(rental.CostumeId),
+                dueDate = rental.DueDate.ToString("yyyy-MM-dd"),
+                status = rental.IsOverdue ? "Overdue" : "On Hire"
+
+            };
+        }
+
+        return Ok(rows);
+        
     }
 
     ///<summary>
