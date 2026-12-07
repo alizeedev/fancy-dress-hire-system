@@ -134,7 +134,7 @@ namespace FancyDressHireSystem.Core.Data
             }
 
         }
-        // <summary>
+        /// <summary>
         /// Runs a "highest ID number" query inside the current transaction.
         /// </summary>
         private static async Task<int> GetHighestNumberAsync(SqlConnection connection, SqlTransaction transaction, string sql)
