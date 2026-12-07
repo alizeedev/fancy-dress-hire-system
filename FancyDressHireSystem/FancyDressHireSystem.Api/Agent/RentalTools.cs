@@ -70,10 +70,25 @@ public class RentalTools
     
     [KernelFunction("get_available_costumes")]
     [Description("Gets every costume that has at least one copy free to hire right now, with its daily price in Rs")]
-    public Costume[] GetAvailableCostumes()
+    public object[] GetAvailableCostumes()
     {
-        return _costumeTable.FindAll(c => c.IsAvailable);
+        Costume[] available = _costumeTable.FindAll(c => c.IsAvailable);
+
+        object[] rows = new object[available.Length];
+        for (int i = 0; i < available.Length; i++)
+        {
+            Costume costume = available[i];
+            rows[i] = new
+            {
+                id = costume.CostumeId,
+                name = costume.CostumeName,
+                available = costume.AvailableQuantity,
+                price = costume.DailyHirePrice
+            };
+        }
+        return rows;
     }
+ 
     
     [KernelFunction("find_costume_route")]
     [Description("Finds which rack a costume is kept on and the shortest walking route from the counter to it, in metres")]
@@ -93,4 +108,7 @@ public class RentalTools
                ". Shortest route: " + string.Join(" → ", route.Path) +
                ", " + route.Metres + " metres";
     }
+    
+    
+
 }
