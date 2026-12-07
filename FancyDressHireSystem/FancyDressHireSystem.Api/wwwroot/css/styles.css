@@ -3833,3 +3833,72 @@ input::-ms-clear {
     font-style: italic;
     font-family: var(--serif);
 }
+
+/* ============================================================
+   ROLE-BASED VISIBILITY (Task #16)
+   The body gets role-admin or role-customer from applyRole(me)
+   in api.js. Elements marked data-admin-only are hidden for
+   customers, data-customer-only are hidden for admins.
+   The "no role yet" guard hides both until the class lands,
+   so admin buttons do not flash to customers on page load.
+   We never override "display" to a specific value: each element
+   keeps its natural display (grid, flex, block, etc.).
+   ============================================================ */
+
+/* before role lands: hide both to prevent flash of admin UI */
+body:not(.role-admin):not(.role-customer) [data-admin-only],
+body:not(.role-admin):not(.role-customer) [data-customer-only] {
+    display: none !important;
+}
+
+/* after role lands: hide the wrong one, let the right one use its own display */
+body.role-customer [data-admin-only] {
+    display: none !important;
+}
+
+body.role-admin [data-customer-only] {
+    display: none !important;
+}
+
+/* ============================================================
+   RESERVATIONS CALENDAR: month navigation + available shading
+   ============================================================ */
+
+/* ‹ month › arrows flanking the month name */
+.calendar-month-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.1rem;
+}
+
+.calendar-nav__btn {
+    background: none;
+    border: 1px solid rgba(201, 165, 106, 0.4);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    color: var(--gold-deep);
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+    .calendar-nav__btn:hover {
+        background: var(--emerald);
+        color: var(--gold-light);
+        border-color: var(--gold);
+    }
+
+/* soft green tint for available days so the "Available" legend makes sense */
+.cal2-cell--available {
+    background: rgba(47, 107, 79, 0.08);
+}
+
+    .cal2-cell--available .cal2-num {
+        color: var(--ok);
+    }

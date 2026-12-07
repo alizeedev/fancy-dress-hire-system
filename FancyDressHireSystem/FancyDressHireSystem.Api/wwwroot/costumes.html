@@ -70,7 +70,8 @@
                     </select>
                     <button class="filter-btn" id="filtersBtn">⚟ More</button>
                     <span class="toolbar__count" id="resultCount"></span>
-                    <button class="btn btn--primary" id="addCostumeBtn">+ Add Costume</button>
+                    <!-- data-admin-only: hidden for Customer users (see styles.css) -->
+                    <button class="btn btn--primary" id="addCostumeBtn" data-admin-only>+ Add Costume</button>
                 </div>
 
                 <!-- COSTUME CARD GRID (filled by costumes.js) -->

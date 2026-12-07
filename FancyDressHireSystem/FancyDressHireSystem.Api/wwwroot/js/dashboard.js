@@ -8,10 +8,13 @@ document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
 
-    /* 1. Who is logged in? Fill the sidebar chip and the hero. */
+    /* 1. Who is logged in? Fill the sidebar chip and the hero.
+       applyRole tags the body with role-admin / role-customer so CSS
+       can hide admin-only sections for customers. */
     try {
         const me = await apiGet("/api/auth/me");
         fillSidebar(me);
+        applyRole(me);
         document.getElementById("welcomeName").textContent = me.userName;
     } catch (e) {
         return;   /* not logged in: api.js already sent us to login */

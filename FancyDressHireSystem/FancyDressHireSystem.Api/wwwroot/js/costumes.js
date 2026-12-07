@@ -15,10 +15,12 @@ document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
 
-    /* Show who is logged in, in the sidebar chip. Today's date in the topbar. */
+    /* Show who is logged in, in the sidebar chip. Today's date in the topbar.
+       applyRole tags the body so admin-only buttons hide for customers. */
     try {
         const me = await apiGet("/api/auth/me");
         fillSidebar(me);
+        applyRole(me);
     } catch (e) { return; }
 
     const dateEl = document.getElementById("todayDate");
@@ -198,6 +200,8 @@ function openDetails(costumeId) {
 
     const status = isCostumeAvailable(c) ? "Available" : "On Hire";
     const body = document.getElementById("detailsBody");
+    /* only admins see Edit/Delete; customers see details read-only */
+    const isAdmin = document.body.classList.contains("role-admin");
     /* same image pattern as the card: if the PNG loads, the gold
        monogram + caption get hidden; if it fails, they stay. */
     body.innerHTML =
@@ -221,20 +225,25 @@ function openDetails(costumeId) {
         detailRow("In Collection", c.totalQuantity) +
         detailRow("Available", c.availableQuantity) +
         "</dl>" +
-        "<div class='details-actions'>" +
-        "<button class='btn btn--outline' data-edit='" + c.costumeId + "'>Edit</button>" +
-        "<button class='btn btn--danger-outline' data-delete='" + c.costumeId + "'>Delete</button>" +
-        "</div>" +
+        (isAdmin
+            ? "<div class='details-actions'>" +
+            "<button class='btn btn--outline' data-edit='" + c.costumeId + "'>Edit</button>" +
+            "<button class='btn btn--danger-outline' data-delete='" + c.costumeId + "'>Delete</button>" +
+            "</div>"
+            : "") +
         "</div>";
 
-    body.querySelector("[data-edit]").addEventListener("click", function () {
-        closeModal("detailsModal");
-        openCostumeForm(c);
-    });
-    body.querySelector("[data-delete]").addEventListener("click", function () {
-        closeModal("detailsModal");
-        openDeleteConfirm(c);
-    });
+    /* only wire the edit/delete handlers when the buttons exist */
+    if (isAdmin) {
+        body.querySelector("[data-edit]").addEventListener("click", function () {
+            closeModal("detailsModal");
+            openCostumeForm(c);
+        });
+        body.querySelector("[data-delete]").addEventListener("click", function () {
+            closeModal("detailsModal");
+            openDeleteConfirm(c);
+        });
+    }
 
     openModal("detailsModal");
 }

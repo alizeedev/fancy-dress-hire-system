@@ -56,7 +56,12 @@
                     <div class="panel__head">
                         <div>
                             <h2>Availability Calendar</h2>
-                            <p class="calendar-month" id="calendarMonth">November 2026</p>
+                            <!-- arrows flank the month name so staff can browse months -->
+                            <div class="calendar-month-nav">
+                                <button type="button" class="calendar-nav__btn" id="calPrev" aria-label="Previous month">&#8249;</button>
+                                <p class="calendar-month" id="calendarMonth">November 2026</p>
+                                <button type="button" class="calendar-nav__btn" id="calNext" aria-label="Next month">&#8250;</button>
+                            </div>
                         </div>
                         <div class="calendar-legend">
                             <span class="legend-item"><span class="legend-dot legend-dot--ok"></span> Available</span>
@@ -68,8 +73,19 @@
                     <div class="calendar-grid" id="calendarGrid"></div>
                 </section>
 
-                <!-- ===== HIRE FORM + ACTIVE RENTALS (two columns) ===== -->
-                <div class="reservations__grid">
+                <!-- ===== CUSTOMER PLACEHOLDER (data-customer-only) =====
+                     Shows for Customer users only. Will be replaced with
+                     their own rentals once Preyashi ships GET /api/me/rentals (Tue 8). -->
+                <section class="panel" data-customer-only>
+                    <div class="panel__head"><h2>My Reservations</h2></div>
+                    <div class="empty-state">
+                        Your reservations will appear here.<br>
+                        For now, browse the Collection or ask the Atelier Concierge about availability.
+                    </div>
+                </section>
+
+                <!-- ===== HIRE FORM + ACTIVE RENTALS (two columns, ADMIN ONLY) ===== -->
+                <div class="reservations__grid" data-admin-only>
 
                     <!-- LEFT: New hire form -->
                     <section class="panel">
