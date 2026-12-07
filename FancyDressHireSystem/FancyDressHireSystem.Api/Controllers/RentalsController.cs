@@ -151,6 +151,12 @@ public class RentalsController : ControllerBase
             Rental? rental = await _rentals.GetByIdAsync(id);
             if (rental == null)
                 return NotFound(new { error = $"Rental {id} not found" });
+
+            //A customer may only get reminders for their own rentals
+            if (User.IsInRole("Customer") &&
+                rental.CustomerId != User.FindFirst(AuthController.CustomerIdClaim)?.Value)
+                return NotFound(new { error = $"Rental {id} not found" });
+
             if (rental.IsReturned)
                 return BadRequest(new { error = $"Rental {id} has already been returned." });
 
