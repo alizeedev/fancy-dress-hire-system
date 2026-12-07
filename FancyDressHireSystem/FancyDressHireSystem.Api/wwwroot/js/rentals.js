@@ -1,15 +1,52 @@
-/* rentals.js — the Reservations page.
+/* rentals.js - the Reservations page.
    Three jobs:
-     1. Draw a simple availability calendar strip (visual).
-     2. Let staff create a new hire (with live cost + validation).
+     1. Draw the availability calendar (now reads real due dates).
+     2. Let staff OR customers create a new hire. Admin picks the
+        customer from a dropdown; customers book for themselves.
      3. Show active rentals and let staff return a costume.
    Field names match the backend model classes. */
 
 let availableCostumes = [];   /* costumes we can hire out */
+let activeRentals = [];       /* live rentals from GET /api/rentals/active */
 
 /* calendar state: which month we are showing */
 let calendarYear;
 let calendarMonth;   /* 0 = January, 11 = December */
+
+/* preview state: the dates the user is currently typing into the hire form.
+   Highlighted as dashed gold on the calendar so you see your booking land. */
+let previewStart = null;
+let previewDue = null;
+
+/* role state for this session */
+let currentUser = null;
+let isAdmin = false;
+let currentCustomerId = null;
+let currentCustomerName = null;
+
+/* ========================================================
+   TEMPORARY: demo mapping from username to customer record.
+   Needed because /api/auth/me does not yet return customerId
+   or fullName. When Preyashi ships that change, delete this
+   block and getCustomerId / getCustomerName both become:
+     return me.customerId;  /  return me.fullName;
+   ======================================================== */
+const DEMO_USERS = {
+    "john": { customerId: "C001", fullName: "John Doe" },
+    "jane": { customerId: "C002", fullName: "Jane Smith" },
+    "robert": { customerId: "C003", fullName: "Robert Johnson" }
+};
+
+function getCustomerId(me) {
+    if (me && me.customerId) return me.customerId;  /* when backend ships it */
+    const demo = DEMO_USERS[(me.userName || "").toLowerCase()];
+    return demo ? demo.customerId : null;
+}
+function getCustomerName(me) {
+    if (me && me.fullName) return me.fullName;      /* when backend ships it */
+    const demo = DEMO_USERS[(me.userName || "").toLowerCase()];
+    return demo ? demo.fullName : me.userName;
+}
 
 document.addEventListener("DOMContentLoaded", init);
 
@@ -25,66 +62,69 @@ function fillSidebar(me) {
 
 async function init() {
 
-    /* Show who is logged in, in the sidebar chip.
-       applyRole tags the body so the admin-only panel hides for customers. */
-    let isAdmin = false;
+    /* 1. Who are we? Sidebar + role class on body. */
     try {
         const me = await apiGet("/api/auth/me");
+        currentUser = me;
         fillSidebar(me);
         applyRole(me);
         isAdmin = (me.userRole === "Admin");
+        if (!isAdmin) {
+            currentCustomerId = getCustomerId(me);
+            currentCustomerName = getCustomerName(me);
+            /* show "Booking as John Doe" inside the form */
+            const who = document.getElementById("hireWhoisName");
+            if (who) who.textContent = currentCustomerName || "(unknown)";
+        }
     } catch (e) { return; }
 
-    /* Today's date in the topbar. */
+    /* 2. Today's date in the topbar. */
     const dateEl = document.getElementById("todayDate");
     if (dateEl) dateEl.textContent =
         new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
-    /* set the calendar to today's month on first load, then wire the arrows */
+    /* 3. Calendar (everyone) */
     const today = new Date();
     calendarYear = today.getFullYear();
     calendarMonth = today.getMonth();
-    drawCalendar();           /* the visual availability calendar (everyone) */
+    drawCalendar();
     document.getElementById("calPrev").addEventListener("click", function () { changeMonth(-1); });
     document.getElementById("calNext").addEventListener("click", function () { changeMonth(1); });
 
-    /* Customers do not see the hire form or active rentals table yet,
-       so there is nothing to load for them until Preyashi ships
-       GET /api/me/rentals. Admins get the full admin view. */
+    /* 4. Load dropdowns + table based on role. */
+    await loadCostumes();     /* both roles need the costume dropdown */
+
     if (isAdmin) {
-        await loadCostumes();     /* fill the costume dropdown */
-        await loadCustomers();    /* fill the customer dropdown */
-        await loadRentals();      /* fill the active-rentals table */
-
-        /* When dates or costume change, recalculate the cost. */
-        document.getElementById("startDate").addEventListener("change", updateCost);
-        document.getElementById("dueDate").addEventListener("change", updateCost);
-        document.getElementById("costumeSelect").addEventListener("change", updateCost);
-
-        /* Handle the hire form submit. */
-        document.getElementById("hireForm").addEventListener("submit", submitHire);
-
-        /* Add Customer modal wiring. */
-        wireCustomerModal();
+        await loadCustomers();    /* admin picks the customer */
+        await loadRentals();      /* admin sees the active-rentals table */
+        drawCalendar();           /* redraw now we have real due dates */
+        wireCustomerModal();      /* admin can add a new customer */
     }
 
-    /* Logout is handled by logout.js (shows a confirmation modal). */
+    /* 5. Cost + submit wiring (both roles use the hire form). */
+    document.getElementById("startDate").addEventListener("change", updateCost);
+    document.getElementById("dueDate").addEventListener("change", updateCost);
+    document.getElementById("costumeSelect").addEventListener("change", updateCost);
+    document.getElementById("hireForm").addEventListener("submit", submitHire);
+
+    /* 6. Receipt modal: Close + Print + click-outside + Escape */
+    wireReceiptModal();
+
+    /* Logout is handled by logout.js. */
 }
 
 /* ============================================================
-   ADD CUSTOMER MODAL
+   ADD CUSTOMER MODAL (admin only)
    ============================================================ */
 function wireCustomerModal() {
     const overlay = document.getElementById("customerModal");
 
-    /* Open when the "+ New" button is clicked. */
     document.getElementById("newCustomerBtn").addEventListener("click", function () {
         document.getElementById("customerForm").reset();
         document.getElementById("customerMessage").textContent = "";
         overlay.classList.add("is-open");
     });
 
-    /* Close via the X, Cancel, or clicking the backdrop. */
     overlay.querySelectorAll("[data-close-customer]").forEach(function (btn) {
         btn.addEventListener("click", function () { overlay.classList.remove("is-open"); });
     });
@@ -92,7 +132,6 @@ function wireCustomerModal() {
         if (e.target === overlay) overlay.classList.remove("is-open");
     });
 
-    /* Validate and save the new customer. */
     document.getElementById("customerForm").addEventListener("submit", submitCustomer);
 }
 
@@ -107,7 +146,6 @@ async function submitCustomer(event) {
     const email = document.getElementById("c_email").value.trim();
     const phone = document.getElementById("c_phone").value.trim();
 
-    /* --- Validation (matches the backend Customer rules) --- */
     if (id === "") { msg.textContent = "Please enter a customer ID."; return; }
     if (name === "") { msg.textContent = "Please enter the full name."; return; }
     if (!email.includes("@")) { msg.textContent = "Email must contain an @ sign."; return; }
@@ -122,7 +160,6 @@ async function submitCustomer(event) {
         await apiPost("/api/customers", {
             customerId: id, fullName: name, email: email, phone: phone
         });
-        /* Add to the dropdown and select the new customer. */
         const select = document.getElementById("customerSelect");
         const opt = document.createElement("option");
         opt.value = id;
@@ -137,7 +174,9 @@ async function submitCustomer(event) {
     }
 }
 
-/* step the calendar forward or back one month and redraw */
+/* ============================================================
+   AVAILABILITY CALENDAR
+   ============================================================ */
 function changeMonth(delta) {
     calendarMonth += delta;
     if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
@@ -145,27 +184,17 @@ function changeMonth(delta) {
     drawCalendar();
 }
 
-/* ---- 1. Availability calendar (visual only) ----
-   Draws a month grid using calendarYear + calendarMonth. Days
-   not booked show a soft green (available) so the legend matches.
-   Reserved and overdue samples are demo data until Task Cal wires
-   it to real data. */
 function drawCalendar() {
     const grid = document.getElementById("calendarGrid");
     const title = document.getElementById("calendarMonth");
     const today = new Date();
-
     const year = calendarYear;
     const month = calendarMonth;
     const monthStart = new Date(year, month, 1);
 
-    /* Show the month name and year as the heading. */
     title.textContent = monthStart.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-
-    /* Wipe any previous cells before redrawing. */
     grid.innerHTML = "";
 
-    /* Weekday header row (Mon..Sun). */
     const dows = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     dows.forEach(function (d) {
         const cell = document.createElement("div");
@@ -174,50 +203,63 @@ function drawCalendar() {
         grid.appendChild(cell);
     });
 
-    /* Work out which weekday the 1st falls on (Mon = 0). */
-    let startOffset = monthStart.getDay() - 1;        /* JS: Sun=0, so shift */
-    if (startOffset < 0) startOffset = 6;             /* Sunday wraps to end */
-
-    /* Blank cells before the 1st so dates line up under weekdays. */
+    let startOffset = monthStart.getDay() - 1;
+    if (startOffset < 0) startOffset = 6;
     for (let i = 0; i < startOffset; i++) {
         const blank = document.createElement("div");
         blank.className = "cal2-cell cal2-cell--empty";
         grid.appendChild(blank);
     }
 
-    /* Demo sample statuses so the view looks alive.
-       These are only shown on the current real month to avoid
-       nonsense marks on November 2027 etc. Task Cal replaces this. */
-    const showDemo = (year === today.getFullYear() && month === today.getMonth());
-    const reserved = showDemo ? [8, 14, 21, 27] : [];
-    const overdue = showDemo ? [5, 16] : [];
+    /* mark due dates from real rentals this month */
+    const reserved = [];
+    const overdue = [];
+    activeRentals.forEach(function (r) {
+        if (!r.dueDate) return;
+        const d = new Date(r.dueDate);
+        if (d.getFullYear() !== year || d.getMonth() !== month) return;
+        const day = d.getDate();
+        if (r.status === "Overdue") overdue.push(day);
+        else reserved.push(day);
+    });
 
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     for (let day = 1; day <= daysInMonth; day++) {
         const cell = document.createElement("div");
         cell.className = "cal2-cell";
-
         const isToday = (year === today.getFullYear() && month === today.getMonth() && day === today.getDate());
         if (isToday) cell.classList.add("cal2-cell--today");
+
+        /* is this day inside the preview range the user is picking? */
+        const cellDate = new Date(year, month, day);
+        const inPreview = previewStart && previewDue
+            && cellDate >= stripTime(previewStart) && cellDate <= stripTime(previewDue);
 
         if (reserved.includes(day)) {
             cell.classList.add("cal2-cell--reserved");
         } else if (overdue.includes(day)) {
             cell.classList.add("cal2-cell--overdue");
+        } else if (inPreview) {
+            cell.classList.add("cal2-cell--preview");
         } else {
-            /* every other day is available: soft green tint matches the legend */
             cell.classList.add("cal2-cell--available");
         }
-
         cell.innerHTML = "<span class='cal2-num'>" + day + "</span>";
         grid.appendChild(cell);
     }
 }
 
-/* ---- 2a. Fill the costume dropdown with available costumes ---- */
+/* helper: strip HH:MM from a Date so range comparisons work by day */
+function stripTime(d) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+/* ============================================================
+   DROPDOWNS
+   ============================================================ */
 async function loadCostumes() {
     const all = await apiGet("/api/costumes");
-    availableCostumes = all.filter(isCostumeAvailable);   /* only ones with stock free */
+    availableCostumes = all.filter(isCostumeAvailable);
 
     const select = document.getElementById("costumeSelect");
     select.innerHTML = "<option value=''>— Choose a costume —</option>";
@@ -229,10 +271,8 @@ async function loadCostumes() {
     });
 }
 
-/* ---- Fill the customer dropdown (GET /api/customers) ---- */
 async function loadCustomers() {
     const customers = await apiGet("/api/customers");
-
     const select = document.getElementById("customerSelect");
     select.innerHTML = "<option value=''>— Choose a customer —</option>";
     customers.forEach(function (cust) {
@@ -243,52 +283,68 @@ async function loadCustomers() {
     });
 }
 
-/* ---- 2b. Work out the cost from the chosen costume + dates ---- */
+/* ============================================================
+   COST SUMMARY
+   ============================================================ */
 function updateCost() {
     const start = document.getElementById("startDate").value;
     const due = document.getElementById("dueDate").value;
     const id = document.getElementById("costumeSelect").value;
 
-    const costume = availableCostumes.find(c => String(c.costumeId) === id);
+    /* Live-preview the picked range on the calendar.
+       Also update the cost summary below. */
+    previewStart = start ? new Date(start) : null;
+    previewDue = due ? new Date(due) : null;
+    drawCalendar();
 
-    /* Need all three to calculate. */
+    const costume = availableCostumes.find(c => String(c.costumeId) === id);
     if (!costume || start === "" || due === "") {
         document.getElementById("costDays").textContent = "0 days";
         document.getElementById("costTotal").textContent = "Rs 0";
         return;
     }
-
-    /* Days between the two dates (at least 1). */
     const days = daysBetween(start, due);
     const total = days * costume.dailyHirePrice;
-
     document.getElementById("costDays").textContent = days + (days === 1 ? " day" : " days");
     document.getElementById("costTotal").textContent = "Rs " + total;
 }
 
-/* Count whole days between two date strings (minimum 1 day). */
 function daysBetween(start, due) {
     const ms = new Date(due) - new Date(start);
     const days = Math.ceil(ms / (1000 * 60 * 60 * 24));
     return days < 1 ? 1 : days;
 }
 
-/* ---- 2c. Validate and submit a new hire ---- */
+/* ============================================================
+   SUBMIT A NEW HIRE (admin or customer self-book)
+   ============================================================ */
 async function submitHire(event) {
     event.preventDefault();
     const msg = document.getElementById("hireMessage");
     msg.className = "message message--error";
     msg.textContent = "";
 
-    const customerId = document.getElementById("customerSelect").value;
-    const id = document.getElementById("costumeSelect").value;
+    /* admin picks from the dropdown; customer uses their own id */
+    const customerId = isAdmin
+        ? document.getElementById("customerSelect").value
+        : currentCustomerId;
+    const customerName = isAdmin
+        ? document.getElementById("customerSelect").selectedOptions[0]?.textContent
+        : currentCustomerName;
+
+    const costumeId = document.getElementById("costumeSelect").value;
     const start = document.getElementById("startDate").value;
     const due = document.getElementById("dueDate").value;
 
-    /* --- Validation (this earns code-quality marks) --- */
-    if (customerId === "") { msg.textContent = "Please choose a customer."; return; }
-    if (id === "") { msg.textContent = "Please choose a costume."; return; }
-
+    /* --- Validation --- */
+    if (isAdmin && (!customerId || customerId === "")) {
+        msg.textContent = "Please choose a customer."; return;
+    }
+    if (!isAdmin && !customerId) {
+        msg.textContent = "We could not find your customer record. Please contact support.";
+        return;
+    }
+    if (costumeId === "") { msg.textContent = "Please choose a costume."; return; }
     if (start === "") { msg.textContent = "Please choose a start date."; return; }
     if (due === "") { msg.textContent = "Please choose a due date."; return; }
     if (new Date(due) < new Date(start)) {
@@ -296,36 +352,66 @@ async function submitHire(event) {
         return;
     }
 
-    /* Send it (fake for now, real API later).
-       costumeId is a string code like "GA001" in the backend. */
     try {
-        await apiPost("/api/rentals", {
+        const response = await apiPost("/api/rentals", {
             customerId: customerId,
-            costumeId: id,
+            costumeId: costumeId,
             startDate: start,
             dueDate: due
         });
 
-        /* Success message in green, then refresh the table.
-           Clear the inline message after 3.5s so it does not linger. */
+        /* Success */
         msg.className = "message message--ok";
         msg.textContent = "Reservation confirmed.";
         toast("Reservation confirmed", "ok");
-        setTimeout(function () {
-            msg.textContent = "";
-            msg.className = "message";
-        }, 3500);
+        setTimeout(function () { msg.textContent = ""; msg.className = "message"; }, 3500);
+
+        /* Build the receipt from form data + backend response.
+           Backend returns { rentalId, totalCost }. */
+        const costume = availableCostumes.find(c => c.costumeId === costumeId);
+        const days = daysBetween(start, due);
+        showReceipt({
+            rentalId: response.rentalId || "(pending)",
+            totalCost: response.totalCost != null ? response.totalCost : (days * (costume ? costume.dailyHirePrice : 0)),
+            customerName: customerName || "(unknown)",
+            costume: costume,
+            startDate: start,
+            dueDate: due,
+            days: days
+        });
+
+        /* remember the new booking so the calendar keeps showing it,
+           even for a customer who otherwise has no rental data loaded */
+        activeRentals.push({
+            rentalId: response.rentalId,
+            customerName: customerName,
+            costumeName: costume ? costume.costumeName : "",
+            dueDate: due,
+            status: "On Hire"
+        });
+
         document.getElementById("hireForm").reset();
+        previewStart = null;
+        previewDue = null;
         updateCost();
-        await loadRentals();
+
+        /* refresh the admin side (overwrites our local push with server truth) */
+        if (isAdmin) {
+            await loadRentals();
+        }
+        await loadCostumes();   /* availability changed */
+        drawCalendar();          /* repaint so new booking shows gold */
     } catch (e) {
         msg.textContent = e.message || "Could not save the reservation. Please try again.";
     }
 }
 
-/* ---- 3. Load active rentals and draw the table ---- */
+/* ============================================================
+   ACTIVE RENTALS (admin only)
+   ============================================================ */
 async function loadRentals() {
     const rentals = await apiGet("/api/rentals/active");
+    activeRentals = rentals;
     const body = document.getElementById("rentalsBody");
     body.innerHTML = "";
 
@@ -347,7 +433,6 @@ async function loadRentals() {
         body.appendChild(row);
     });
 
-    /* Wire up every Return button. */
     document.querySelectorAll(".return-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
             returnCostume(btn.dataset.id);
@@ -355,16 +440,87 @@ async function loadRentals() {
     });
 }
 
-/* Return a costume: tell the server, then refresh the table.
-   rentalId is a string code like "R001" in the backend. */
 async function returnCostume(rentalId) {
     try {
         await apiPost("/api/rentals/" + rentalId + "/return", {});
         toast("Costume returned", "ok");
-        await loadRentals();      /* refresh so the returned one disappears */
-        await loadCostumes();     /* it's available again now */
+        await loadRentals();
+        await loadCostumes();
+        drawCalendar();
     } catch (e) {
-        /* In the fake version there's nothing to refresh to, so just reload. */
         await loadRentals();
     }
+}
+
+/* ============================================================
+   RECEIPT MODAL
+   ============================================================ */
+
+/* nicely formats "5 December 2026" from a yyyy-mm-dd input */
+function formatLongDate(iso) {
+    try {
+        return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    } catch (e) {
+        return iso;
+    }
+}
+
+/* nicely formats "Rs 1,200" */
+function formatRs(amount) {
+    const n = Number(amount) || 0;
+    return "Rs " + n.toLocaleString("en-GB");
+}
+
+function showReceipt(data) {
+    document.getElementById("receiptId").textContent = data.rentalId;
+    document.getElementById("receiptGuest").textContent = data.customerName;
+
+    if (data.costume) {
+        document.getElementById("receiptCategory").textContent =
+            data.costume.category + " · " + data.costume.era;
+        document.getElementById("receiptName").textContent = data.costume.costumeName;
+        document.getElementById("receiptDaily").textContent = formatRs(data.costume.dailyHirePrice) + " per day";
+        const img = document.getElementById("receiptPhoto");
+        img.src = "images/costumes/" + data.costume.costumeId + ".png";
+        img.alt = data.costume.costumeName;
+        img.style.display = "";    /* reset in case onerror hid it last time */
+        const fb = document.querySelector(".receipt__photo-fallback");
+        if (fb) fb.style.display = "none";
+    }
+
+    document.getElementById("receiptPeriod").textContent =
+        formatLongDate(data.startDate) + " to " + formatLongDate(data.dueDate);
+    document.getElementById("receiptDays").textContent = data.days + (data.days === 1 ? " day" : " days");
+    document.getElementById("receiptTotal").textContent = formatRs(data.totalCost);
+
+    document.getElementById("receiptModal").classList.add("is-open");
+}
+
+function wireReceiptModal() {
+    const overlay = document.getElementById("receiptModal");
+
+    /* X button + Close button both carry data-close */
+    overlay.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () { overlay.classList.remove("is-open"); });
+    });
+    /* click on the dark area closes */
+    overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) overlay.classList.remove("is-open");
+    });
+    /* Escape closes */
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && overlay.classList.contains("is-open")) {
+            overlay.classList.remove("is-open");
+        }
+    });
+
+    /* Print: tag the body so the print stylesheet hides everything else */
+    document.getElementById("receiptPrint").addEventListener("click", function () {
+        document.body.classList.add("is-printing-receipt");
+        window.print();
+        /* clean up after print dialog closes (both paths) */
+        setTimeout(function () {
+            document.body.classList.remove("is-printing-receipt");
+        }, 500);
+    });
 }
