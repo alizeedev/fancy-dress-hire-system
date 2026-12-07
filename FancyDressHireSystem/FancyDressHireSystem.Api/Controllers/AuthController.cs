@@ -1,13 +1,14 @@
-using Microsoft.AspNetCore.Mvc;
 using FancyDressHireSystem.Api.Models;
+using FancyDressHireSystem.Core.Data;
+using FancyDressHireSystem.Core.DataStructures;
+using FancyDressHireSystem.Core.Models;
+using FancyDressHireSystem.Core.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using FancyDressHireSystem.Core.Data;
-using FancyDressHireSystem.Core.Models;
-using FancyDressHireSystem.Core.Services;
-using FancyDressHireSystem.Core.DataStructures;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FancyDressHireSystem.Api.Controllers;
 
@@ -18,6 +19,9 @@ public class AuthController : ControllerBase
     
     private readonly UserRepository _users;
     private readonly HashTable<Customer> _customerTable;
+
+    ///<summary>Name of the cookie claim that holds the logged in customer's ID</summary>
+    public const string CustomerIdClaim = "CustomerId";
 
     public AuthController(UserRepository users, HashTable<Customer> customerTable)
     {
@@ -52,20 +56,31 @@ public class AuthController : ControllerBase
         {
             return Unauthorized(new { error = "Invalid username or password" });
         }
-        
-        
-        Claim[] claims =
-        {
-            new Claim(ClaimTypes.Name, user.UserName),
-            new Claim(ClaimTypes.Role, user.UserRole)
-        };
+
+
+        //Admins have no CustomerId, customers get it stored in their login cookie
+        Claim[] claims = user.CustomerId == null
+            ? new[]
+            {
+                new Claim(ClaimTypes.Name, user.UserName),
+                new Claim(ClaimTypes.Role, user.UserRole)
+            }
+            : new[]
+            {
+                new Claim(ClaimTypes.Name, user.UserName),
+                new Claim(ClaimTypes.Role, user.UserRole),
+                new Claim(CustomerIdClaim, user.CustomerId)
+
+            };
+
         
         ClaimsIdentity identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         ClaimsPrincipal principal = new ClaimsPrincipal(identity);
         
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
 
-        return Ok(new { userName = user.UserName, userRole = user.UserRole });
+        string? fullName = user.CustomerId == null ? null : _customerTable.Search(user.CustomerId)?.FullName;
+        return Ok(new { userName = user.UserName, userRole = user.UserRole, customerId = user.CustomerId, fullName });
     }
 
     ///<summary>
@@ -121,7 +136,9 @@ public class AuthController : ControllerBase
     {
         string? username = User.Identity?.Name;
         string? role = User.FindFirst(ClaimTypes.Role)?.Value;
+        string? customerId = User.FindFirst(CustomerIdClaim)?.Value;
+        string? fullName = customerId == null ? null : _customerTable.Search(customerId)?.FullName;
 
-        return Ok(new { userName = username, userRole = role });
+        return Ok(new { userName = username, userRole = role, customerId, fullName });
     }
 }

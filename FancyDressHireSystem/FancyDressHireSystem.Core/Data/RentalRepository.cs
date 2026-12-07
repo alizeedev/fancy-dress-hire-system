@@ -319,6 +319,45 @@ namespace FancyDressHireSystem.Core.Data
         }
 
         ///<summary>
+        ///Gets every rental (past and current) for one customer, newest first
+        ///</summary>
+        ///<param name="customerId">The customer eg "C001". </param>
+        ///<returns>An array of the customer's rentals</returns>
+        public async Task<Rental[]> GetByCustomerAsync(string customerId)
+        {
+            using SqlConnection connection = await _database.GetConnectionAsync();
+            try
+            {
+                //Count this customer's rentals so we know the array size
+                using SqlCommand countCommand = new SqlCommand(
+                    "SELECT COUNT(*) FROM Rentals WHERE CustomerId = @CustomerId;", connection);
+                countCommand.Parameters.Add("@CustomerId", SqlDbType.NVarChar, 10).Value = customerId;
+                int count = (int)(await countCommand.ExecuteScalarAsync() ?? 0);
+                Rental[] rentals = new Rental[count];
+
+                //read them into the array
+                using SqlCommand command = new SqlCommand(
+                    "SELECT " + RentalColumns + " FROM Rentals WHERE CustomerId = @CustomerId " +
+                    "ORDER BY StartDate DESC, RentalId DESC;", connection);
+                command.Parameters.Add("@CustomerId", SqlDbType.NVarChar, 10).Value = customerId;
+                using SqlDataReader reader = await command.ExecuteReaderAsync();
+
+                int index = 0;
+                while (index < count && await reader.ReadAsync())
+                {
+                    rentals[index] = ReadRental(reader);
+                    index++;
+                }
+                return rentals;
+
+            }
+            catch (SqlException)
+            {
+                throw new InvalidOperationException("Database is not available");
+            }
+        }
+
+        ///<summary>
         ///Turns the current database row into a Rental object.
         ///</summary>
         private static Rental ReadRental(SqlDataReader reader)
