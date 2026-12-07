@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using FancyDressHireSystem.Core.DataStructures;
 using FancyDressHireSystem.Core.Models;
@@ -12,14 +13,14 @@ namespace FancyDressHireSystem.Tests
         private static Costume MakeCostume(string id)
         {
             return new Costume(
-                id,              
-                "Test Gown",     
-                "Royal",         
-                "Tudor",         
-                "M",             
-                100m,            
-                1,               
-                1                
+                id,
+                "Test Gown",
+                "Royal",
+                "Tudor",
+                "M",
+                100m,
+                1,
+                1
             );
         }
 
@@ -41,7 +42,7 @@ namespace FancyDressHireSystem.Tests
         {
             //ARRANGE+ACT : make an empty hash table.
             HashTable<Costume> table = new HashTable<Costume>();
-            
+
             //ASSERT: no items yet so count must be 0.
             Assert.AreEqual(0, table.Count);
         }
@@ -347,6 +348,73 @@ namespace FancyDressHireSystem.Tests
             });
 
             Assert.AreEqual(1000, table.Count);
+        }
+
+        // ---- TEST 20: Stopwatch timing at 100 / 1k / 10k / 100k items (Task #21)
+        // This test MEASURES, it does not enforce a fixed speed.
+        // The point is to prove Add and Search per item stay roughly
+        // constant as the table grows (O(1) average case). The output
+        // table is printed to the test's output pane in Test Explorer
+        // and goes straight into the Testing section of the report.
+        [TestMethod]
+        [Timeout(60000)]
+        public void HashTable_TimingAtGrowingSizes_StaysNearConstantPerItem()
+        {
+            int[] sizes = { 100, 1_000, 10_000, 100_000 };
+
+            Console.WriteLine();
+            Console.WriteLine("HashTable Stopwatch timing (Task #21)");
+            Console.WriteLine("Size     | Add total (ms) | Add us/item | Search total (ms) | Search us/item");
+            Console.WriteLine("---------+----------------+-------------+-------------------+---------------");
+
+            foreach (int size in sizes)
+            {
+                // Build the keys and values first so we are not timing object creation.
+                string[] keys = new string[size];
+                Costume[] values = new Costume[size];
+                for (int i = 0; i < size; i++)
+                {
+                    keys[i] = "K" + i.ToString("D7");
+                    values[i] = MakeCostume(keys[i]);
+                }
+
+                HashTable<Costume> table = new HashTable<Costume>();
+
+                // ACT 1: time Add for every item
+                Stopwatch addWatch = Stopwatch.StartNew();
+                for (int i = 0; i < size; i++)
+                {
+                    table.Add(keys[i], values[i]);
+                }
+                addWatch.Stop();
+
+                // ACT 2: time Search for every key we just added
+                Stopwatch searchWatch = Stopwatch.StartNew();
+                for (int i = 0; i < size; i++)
+                {
+                    table.Search(keys[i]);
+                }
+                searchWatch.Stop();
+
+                // us/item = (elapsed ms / size) * 1000  (1 ms = 1000 us)
+                double addMs = addWatch.Elapsed.TotalMilliseconds;
+                double searchMs = searchWatch.Elapsed.TotalMilliseconds;
+                double addPerItemUs = addMs / size * 1000.0;
+                double searchPerItemUs = searchMs / size * 1000.0;
+
+                Console.WriteLine(
+                    size.ToString("N0").PadLeft(8) + " | " +
+                    addMs.ToString("F2").PadLeft(14) + " | " +
+                    addPerItemUs.ToString("F3").PadLeft(11) + " | " +
+                    searchMs.ToString("F2").PadLeft(17) + " | " +
+                    searchPerItemUs.ToString("F3").PadLeft(14)
+                );
+
+                // ASSERT: nothing got lost on the way in
+                Assert.AreEqual(size, table.Count);
+            }
+
+            Console.WriteLine();
         }
 
     }
