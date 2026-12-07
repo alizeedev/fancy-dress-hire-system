@@ -8,6 +8,7 @@ using FancyDressHireSystem.Core.Data;
 using FancyDressHireSystem.Core.DataStructures;
 using FancyDressHireSystem.Core.Models;
 
+
 namespace FancyDressHireSystem.Api.Controllers;
 
 ///<summary>
@@ -20,12 +21,14 @@ public class ChatController : ControllerBase
     private readonly Kernel _kernel;
     private readonly RentalRepository _rentals;
     private readonly HashTable<Costume> _costumeTable;
+    private readonly HashTable<ChatMemory> _chatMemoryTable;
 
-    public ChatController(Kernel kernel, RentalRepository rentals, HashTable<Costume> costumeTable)
+    public ChatController(Kernel kernel, RentalRepository rentals, HashTable<Costume> costumeTable, HashTable<ChatMemory> chatMemoryTable)
     {
         _kernel = kernel;
         _rentals = rentals;
         _costumeTable = costumeTable;
+        _chatMemoryTable = chatMemoryTable;
     }
     // What the page sends: { "message": "..." }
     public class ChatRequest
@@ -64,7 +67,7 @@ public class ChatController : ControllerBase
             - To say where a costume is kept or how to walk to it, use rentals-find_costume_route. Give the route with arrows and the metres.
             - You cannot make reservations or hires. For a new hire, direct the guest to the Rentals page.
             - Only offer follow-ups you have a tool for: returns, reminders, late fees, overdue rentals, availability.
-            - You do not remember earlier messages. If a message makes no sense on its own (e.g. "yes"), ask briefly what the guest would like.
+            - You remember the last few messages of this conversation. If the guest says "yes" or "that one", use them to understand what they mean.
 
             FORMAT (the panel renders markdown):
             - For a list of 3 or more items, use a markdown table: ID, Name/Guest, Date, Status. Short headers.
@@ -99,6 +102,24 @@ public class ChatController : ControllerBase
             User: return R007
             You: Rental R007, the Versailles Duchess Gown for Robert Johnson, is six days overdue. The late fee stands at **Rs 10,800**. Please click Confirm once the garment is back at the counter.
             """);
+        // this user's memory, found by their login name
+        string userName = User.Identity?.Name ?? "";
+        ChatMemory? memory = _chatMemoryTable.Search(userName);
+        if (memory == null)
+        {
+            memory = new ChatMemory();
+            _chatMemoryTable.Add(userName, memory);
+        }
+
+        // replay remembered messages, oldest first
+        for (int i = 0; i < memory.Count; i++)
+        {
+            if (memory.GetRole(i) == "user")
+                history.AddUserMessage(memory.GetText(i));
+            else
+                history.AddAssistantMessage(memory.GetText(i));
+        }
+        
         history.AddUserMessage(request.Message);
 
         try
@@ -128,6 +149,9 @@ public class ChatController : ControllerBase
                     url = "/api/rentals/" + returnTools.ReminderRentalId + "/calendar"
                 };
             }
+            // remember this exchange for next time (plain text only).
+            memory.Add("user", request.Message);
+            memory.Add("assistant", answer.Content ?? "");
             return Ok(new { reply = answer.Content, confirm , reminder });  
         }
         catch (Exception ex)

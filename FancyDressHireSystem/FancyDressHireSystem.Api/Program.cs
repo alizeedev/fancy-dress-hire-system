@@ -24,9 +24,11 @@ builder.Services.AddSingleton<StorageRepository>();
 builder.Services.AddSingleton<CustomerRepository>();
 builder.Services.AddSingleton<RouteFinder>();
 // One shared HashTable each, loaded once at startup (see below)
+// Chat memory: starts empty, one ChatMemory per username, lost on restart
 builder.Services.AddSingleton<HashTable<Costume>>();
 builder.Services.AddSingleton<HashTable<Customer>>();
 builder.Services.AddSingleton<HashTable<Rental>>();
+builder.Services.AddSingleton<HashTable<ChatMemory>>();
 
 // AI agent: Semantic Kernel talking to Groq (OpenAI-compatible endpoint)
 string groqKey = builder.Configuration["Groq:ApiKey"] ?? "";
