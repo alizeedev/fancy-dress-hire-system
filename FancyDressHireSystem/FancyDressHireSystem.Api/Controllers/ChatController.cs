@@ -106,6 +106,18 @@ public class ChatController : ControllerBase
             User: return R007
             You: Rental R007, the Versailles Duchess Gown for Robert Johnson, is six days overdue. The late fee stands at **Rs 10,800**. Please click Confirm once the garment is back at the counter.
             """);
+        
+        // customers get a different job description (the tools are limited in the try below)
+        if (!User.IsInRole("Admin"))
+        {
+            history.AddSystemMessage("You are talking to a customer, " +
+                                     "not staff. You can only show which costumes are available and their daily prices." +
+                                     " You cannot look up, return or set reminders for rentals, and you never mention other customers. " +
+                                     "For a new booking, tell them to open Rentals in the menu on the left and use the booking form. " +
+                                     "For their existing bookings, tell them to open My Reservations on the Rentals page. " +
+                                     "Never make up web addresses or links, and do not offer to show the way: just say where it is." +
+                                     "You cannot book, so never ask whether they would like to reserve or book. End your reply without a follow-up question.");
+        }
         // this user's memory, found by their login name
         string userName = User.Identity?.Name ?? "";
         ChatMemory? memory = _chatMemoryTable.Search(userName);
@@ -128,10 +140,23 @@ public class ChatController : ControllerBase
 
         try
         {
-            // a copy of the kernel with a fresh ReturnTools, so each message has its own note
+            // a copy of the kernel, so changing its tools never touches the shared one
             Kernel kernel = _kernel.Clone();
-            ReturnTools returnTools = new ReturnTools(_rentals, _costumeTable);    
-            kernel.Plugins.AddFromObject(returnTools, "returns");
+            ReturnTools returnTools = new ReturnTools(_rentals, _costumeTable);
+
+            if (User.IsInRole("Admin"))
+            {
+                // Admin: all rental tools + returns
+                kernel.Plugins.AddFromObject(returnTools, "returns");
+            }
+            else
+            {
+                // Customer: only browse available costumes, never other people's rentals
+                KernelFunction available = kernel.Plugins["rentals"]["get_available_costumes"];
+                kernel.Plugins.Remove(kernel.Plugins["rentals"]);
+                kernel.Plugins.AddFromFunctions("rentals", new[] { available });
+            }
+            
             IChatCompletionService chat = kernel.GetRequiredService<IChatCompletionService>();
             OpenAIPromptExecutionSettings settings = new OpenAIPromptExecutionSettings
             {
