@@ -95,5 +95,26 @@ namespace FancyDressHireSystem.Core.Data
                 throw new InvalidOperationException("Database is not available");
             }
         }
+        
+        ///<summary>
+        ///Gets the storeroom node a costume is kept at, e.g. "N11", or null if the costume doesn't exist.
+        ///</summary>
+        public async Task<string?> GetCostumeLocationAsync(string costumeId)
+        {
+            using SqlConnection connection = await _database.GetConnectionAsync();
+            try
+            {
+                using SqlCommand command = new SqlCommand(
+                    "SELECT StorageLocation FROM Costumes WHERE CostumeId = @CostumeId;", connection);
+                command.Parameters.AddWithValue("@CostumeId", costumeId);
+                object? result = await command.ExecuteScalarAsync();
+                return result as string;
+            }
+            catch (SqlException)
+            {
+                throw new InvalidOperationException("Database is not available");
+            }
+        }
+        
     }
 }

@@ -149,6 +149,16 @@ function fakeGet(url) {
     return Promise.resolve([]);
 }
 
+/* ---- Role helper: tag the body with the user's role so CSS can
+   hide admin-only chunks for customers. Call this after /api/auth/me
+   returns. Also used by the page scripts (e.g. costumes.js) via
+   document.body.classList.contains('role-admin'). ---- */
+function applyRole(me) {
+    if (!me || !me.userRole) return;
+    const role = me.userRole.toLowerCase();  // "admin" or "customer"
+    document.body.classList.add("role-" + role);
+}
+
 /* ---- Small helper: safely put text into HTML (stops broken layout
    if a name ever contains < or > characters). ---- */
 function escapeHtml(s) {

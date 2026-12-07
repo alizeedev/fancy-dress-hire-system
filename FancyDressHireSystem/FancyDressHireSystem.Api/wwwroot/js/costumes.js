@@ -15,10 +15,12 @@ document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
 
-    /* Show who is logged in, in the sidebar chip. Today's date in the topbar. */
+    /* Show who is logged in, in the sidebar chip. Today's date in the topbar.
+       applyRole tags the body so admin-only buttons hide for customers. */
     try {
         const me = await apiGet("/api/auth/me");
         fillSidebar(me);
+        applyRole(me);
     } catch (e) { return; }
 
     const dateEl = document.getElementById("todayDate");
@@ -118,6 +120,13 @@ function drawGrid(costumes) {
             "<div class='costume-card__image'>" +
             "<img src='images/costumes/" + c.costumeId + ".png' alt='" + escapeHtml(c.costumeName) + "' class='costume-card__photo' loading='lazy' onerror=\"this.remove()\" onload=\"this.parentElement.classList.add('has-photo')\">" +
             "<span class='costume-card__badge'>" + statusBadge(status) + "</span>" +
+            /* little gold pin in the top-right that opens the locate modal */
+            "<button type='button' class='costume-card__locate' data-locate='" + c.costumeId + "' title='Locate in storeroom' aria-label='Locate " + escapeHtml(c.costumeName) + " in the storeroom'>" +
+            "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>" +
+            "<path d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'></path>" +
+            "<circle cx='12' cy='10' r='3'></circle>" +
+            "</svg>" +
+            "</button>" +
             "<span class='costume-card__placeholder'>GA</span>" +
             "</div>" +
             "<div class='costume-card__body'>" +
@@ -135,6 +144,51 @@ function drawGrid(costumes) {
             openDetails(btn.dataset.id);
         });
     });
+
+    /* Each pin button opens the storeroom locate modal for that costume. */
+    document.querySelectorAll(".costume-card__locate").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            openLocationModal(btn.dataset.locate);
+        });
+    });
+}
+
+/* ============================================================
+   STOREROOM LOCATE MODAL (Task #18)
+   Calls GET /api/costumes/{id}/route, which runs Dijkstra from
+   the counter to the rack. Shows the shortest walking route and
+   the distance in metres.
+   ============================================================ */
+async function openLocationModal(costumeId) {
+    const c = allCostumes.find(x => x.costumeId === costumeId);
+    if (!c) return;
+
+    /* set the costume name, show loading state, open modal straight away */
+    document.getElementById("locationName").textContent = c.costumeName;
+    const body = document.getElementById("locationBody");
+    body.innerHTML = "<p class='location-loading'>Finding the shortest route…</p>";
+    openModal("locationModal");
+
+    try {
+        const r = await apiGet("/api/costumes/" + costumeId + "/route");
+        /* backend returns { costumeId, location, path, metres } */
+        body.innerHTML =
+            "<div class='location-row'>" +
+            "<p class='location-eyebrow'>Rack</p>" +
+            "<p class='location-place'>" + escapeHtml(r.location) + "</p>" +
+            "</div>" +
+            "<div class='location-row'>" +
+            "<p class='location-eyebrow'>Shortest walking route</p>" +
+            "<p class='location-path'>" + r.path.map(escapeHtml).join("<span class='location-arrow'>→</span>") + "</p>" +
+            "</div>" +
+            "<div class='location-row location-row--distance'>" +
+            "<span>Distance from the counter</span>" +
+            "<span class='location-distance'><b>" + r.metres + "</b> m</span>" +
+            "</div>";
+    } catch (e) {
+        body.innerHTML = "<p class='location-loading'>Location unavailable at the moment.</p>";
+    }
 }
 
 /* ============================================================
@@ -146,6 +200,8 @@ function openDetails(costumeId) {
 
     const status = isCostumeAvailable(c) ? "Available" : "On Hire";
     const body = document.getElementById("detailsBody");
+    /* only admins see Edit/Delete; customers see details read-only */
+    const isAdmin = document.body.classList.contains("role-admin");
     /* same image pattern as the card: if the PNG loads, the gold
        monogram + caption get hidden; if it fails, they stay. */
     body.innerHTML =
@@ -169,20 +225,25 @@ function openDetails(costumeId) {
         detailRow("In Collection", c.totalQuantity) +
         detailRow("Available", c.availableQuantity) +
         "</dl>" +
-        "<div class='details-actions'>" +
-        "<button class='btn btn--outline' data-edit='" + c.costumeId + "'>Edit</button>" +
-        "<button class='btn btn--danger-outline' data-delete='" + c.costumeId + "'>Delete</button>" +
-        "</div>" +
+        (isAdmin
+            ? "<div class='details-actions'>" +
+            "<button class='btn btn--outline' data-edit='" + c.costumeId + "'>Edit</button>" +
+            "<button class='btn btn--danger-outline' data-delete='" + c.costumeId + "'>Delete</button>" +
+            "</div>"
+            : "") +
         "</div>";
 
-    body.querySelector("[data-edit]").addEventListener("click", function () {
-        closeModal("detailsModal");
-        openCostumeForm(c);
-    });
-    body.querySelector("[data-delete]").addEventListener("click", function () {
-        closeModal("detailsModal");
-        openDeleteConfirm(c);
-    });
+    /* only wire the edit/delete handlers when the buttons exist */
+    if (isAdmin) {
+        body.querySelector("[data-edit]").addEventListener("click", function () {
+            closeModal("detailsModal");
+            openCostumeForm(c);
+        });
+        body.querySelector("[data-delete]").addEventListener("click", function () {
+            closeModal("detailsModal");
+            openDeleteConfirm(c);
+        });
+    }
 
     openModal("detailsModal");
 }
