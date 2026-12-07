@@ -44,6 +44,7 @@ public class CostumesController : ControllerBase
     ///POST/api/costumes (adds a new costume)
     ///</summary>
     ///<returns>201 with the costume, 400 for bad details, 409 is the ID already exists or  500 if database is down</returns>
+    [Authorize(Roles = "Admin")] //only admin can add
     [HttpPost]
     public async Task<IActionResult> Add([FromBody] CostumeRequest request)
     {
@@ -76,6 +77,7 @@ public class CostumesController : ControllerBase
     ///</summary>
     ///<returns>
     ///200 with the costume, 400 for bad details, 404 if not found, 500 if database is down.</returns>
+    [Authorize(Roles = "Admin")] //only admin can edit
     [HttpPut("{id}")]
     public async Task<IActionResult> Edit(string id, [FromBody] CostumeRequest request)
     {
@@ -107,6 +109,8 @@ public class CostumesController : ControllerBase
     ///DELETE/api/costume/{id} , deletes a costume that has no rentals
     ///</summary>
     ///<returns>200 if deleted, 404 if not found, 409 if it has rentals, 500 if database is down</returns>
+
+    [Authorize(Roles = "Admin")] //only admin can delete
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(string id)
     {

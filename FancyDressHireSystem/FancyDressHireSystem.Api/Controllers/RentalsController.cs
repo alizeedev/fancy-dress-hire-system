@@ -37,6 +37,7 @@ public class RentalsController : ControllerBase
     ///GET/api/rentals - every rental not returned yet, with customer and costume names
     ///</summary>
     ///<returns>200 with the list; if the database is down, the HashTable copy is used.</returns>
+    [Authorize(Roles = "Admin")] //only admin can view
     [HttpGet("active")]
     public async Task<IActionResult> GetActive()
     {
@@ -80,8 +81,14 @@ public class RentalsController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Hire([FromBody] HireRequest request)
     {
+        //who is the booking for?A customer always book for themselves(ID from login cookie)
+        //an Admin book for whichever customer they chose in the form
+        string? customerId = User.IsInRole("Customer")
+            ? User.FindFirst(AuthController.CustomerIdClaim)?.Value
+            : request.CustomerId;
+        
         //check the input
-        if (string.IsNullOrWhiteSpace(request.CostumeId) || string.IsNullOrWhiteSpace(request.CustomerId)
+        if (string.IsNullOrWhiteSpace(request.CostumeId) || string.IsNullOrWhiteSpace(customerId)
             || request.StartDate == null || request.DueDate == null)
             return BadRequest(new { error = "Costume, customer, start date and due date are all required" });
 
@@ -99,9 +106,9 @@ public class RentalsController : ControllerBase
         if (costume == null)
             return NotFound(new { error = $"Costume {request.CostumeId} not found " });
         
-        Customer? customer = _customerTable.Search(request.CustomerId.Trim());
+        Customer? customer = _customerTable.Search(customerId.Trim());
         if (customer == null)
-            return NotFound(new { error = $"Customer {request.CustomerId} not found " });
+            return NotFound(new { error = $"Customer {customerId} not found " });
         if (!costume.IsAvailable)
             return Conflict(new {error = $"{costume.CostumeName} is fully hired and not available" });
         
@@ -145,6 +152,12 @@ public class RentalsController : ControllerBase
             Rental? rental = await _rentals.GetByIdAsync(id);
             if (rental == null)
                 return NotFound(new { error = $"Rental {id} not found" });
+
+            //A customer may only get reminders for their own rentals
+            if (User.IsInRole("Customer") &&
+                rental.CustomerId != User.FindFirst(AuthController.CustomerIdClaim)?.Value)
+                return NotFound(new { error = $"Rental {id} not found" });
+
             if (rental.IsReturned)
                 return BadRequest(new { error = $"Rental {id} has already been returned." });
 
@@ -166,6 +179,7 @@ public class RentalsController : ControllerBase
     /// POST /api/rentals/{id}/return - returns a costume and works out any late fee.
     /// </summary>
     /// <returns>200 with the late fee, 400 if already returned, 404 if not found, or 500 if the database is down.</returns>
+    [Authorize(Roles = "Admin")] //only admin can view
     [HttpPost("{id}/return")]
     public async Task<IActionResult> Return(string id)
     {

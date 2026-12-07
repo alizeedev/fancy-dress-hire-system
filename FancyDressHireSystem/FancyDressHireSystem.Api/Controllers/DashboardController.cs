@@ -7,8 +7,8 @@ using FancyDressHireSystem.Core.Models;
 namespace FancyDressHireSystem.Api.Controllers;
 
 [ApiController]
-[Route("/api/dashboard")]                          
-[Authorize]
+[Route("/api/dashboard")]
+[Authorize(Roles = "Admin")] //only admin
 public class DashboardController : ControllerBase
 {
     

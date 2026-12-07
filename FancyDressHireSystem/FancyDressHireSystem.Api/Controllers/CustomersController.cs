@@ -10,7 +10,7 @@ namespace FancyDressHireSystem.Api.Controllers;
 ///API endpoints for customers</summary>
 [ApiController]
 [Route("/api/customers")]
-[Authorize]
+[Authorize(Roles = "Admin")]  //the whole controller is admin only
 public class CustomersController : ControllerBase
 {
     private readonly CustomerRepository _customers;
