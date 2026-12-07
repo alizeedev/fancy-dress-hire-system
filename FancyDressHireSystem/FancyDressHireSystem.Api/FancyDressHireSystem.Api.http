@@ -17,3 +17,9 @@ GET {{HostAddress}}/api/auth/me
 
 ###
 GET {{HostAddress}}/api/costumes
+
+###
+POST http://localhost:5022/api/auth/register
+Content-Type: application/json
+
+{ "fullName": "Test Person", "email": "test@example.com", "phone": "57111222", "userName": "tester", "password": "Password1!" }

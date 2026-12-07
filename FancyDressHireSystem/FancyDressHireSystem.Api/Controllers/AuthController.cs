@@ -7,6 +7,7 @@ using System.Security.Claims;
 using FancyDressHireSystem.Core.Data;
 using FancyDressHireSystem.Core.Models;
 using FancyDressHireSystem.Core.Services;
+using FancyDressHireSystem.Core.DataStructures;
 
 namespace FancyDressHireSystem.Api.Controllers;
 
@@ -16,10 +17,12 @@ public class AuthController : ControllerBase
 {
     
     private readonly UserRepository _users;
+    private readonly HashTable<Customer> _customerTable;
 
-    public AuthController(UserRepository users)
+    public AuthController(UserRepository users, HashTable<Customer> customerTable)
     {
         _users = users;
+        _customerTable = customerTable;
     }
     
     // Checks the username and password against the database
@@ -63,6 +66,44 @@ public class AuthController : ControllerBase
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
 
         return Ok(new { userName = user.UserName, userRole = user.UserRole });
+    }
+
+    ///<summary>
+    ///POST /api/auth/register, a new customer creates their account and login</summary>
+    ///<returns>201 with the username and customer ID, 400 for bad details or taken user or 500 if database is down</returns>
+    [HttpPost("register")]
+    public async Task<IActionResult> Register(RegisterRequest request)
+    {
+        ///Check the login details (the customer class checks name, email and phone)
+        string userName = (request.Username ?? "").Trim();
+        if (userName.Length < 3 || userName.Length > 20)
+            return BadRequest(new { error = "Username must be between 3 to 20 characters" });
+        if (string.IsNullOrEmpty(request.Password) || request.Password.Length < 8)
+            return BadRequest(new { error = "Password must be at least 8 characters long" });
+
+        //Hash the password: only hash and salt are saved
+        string salt= PasswordHasher.GenerateSalt();
+        string hash = PasswordHasher.Hash(request.Password, salt);
+        try
+        {
+            //save the customer and their login together
+            Customer customer = await _users.RegisterCustomerAsync(
+               request.FullName ?? "", request.Email ?? "", request.Phone ?? "", userName, hash, salt);
+            //Keep the ucstomer's HashTable in step with database
+            if (_customerTable.Search(customer.CustomerId) == null)
+                _customerTable.Add(customer.CustomerId, customer);
+            return StatusCode(201, new { userName, customerId = customer.CustomerId });
+        }
+
+        catch (ArgumentException ex)
+        {
+            //Bad name/email/phone or the username is already taken
+            return BadRequest(new { error = ex.Message });
+        }
+        catch (InvalidOperationException)
+        {
+            return StatusCode(500, new { error = "Database is not available" });
+        }
     }
     
     // Logs the user out by deleting their login cookie
