@@ -34,7 +34,7 @@ namespace FancyDressHireSystem.Core.Data
             if (string.IsNullOrWhiteSpace(userName))
                 return null;
 
-            string sql = "SELECT UserId, UserName, PasswordHash,PasswordSalt,UserRole" +
+            string sql = "SELECT UserId, UserName, PasswordHash,PasswordSalt,UserRole, CustomerId " +
                                     " FROM Users WHERE UserName = @UserName";
             using SqlConnection connection = await _database.GetConnectionAsync();
             try
@@ -46,12 +46,14 @@ namespace FancyDressHireSystem.Core.Data
                 if (!await reader.ReadAsync())
                     return null;
 
+                int customerIdColumn = reader.GetOrdinal("CustomerId");
                 return new User(
                     reader.GetString(reader.GetOrdinal("UserId")),
                     reader.GetString(reader.GetOrdinal("UserName")),
                     reader.GetString(reader.GetOrdinal("PasswordHash")),
                     reader.GetString(reader.GetOrdinal("PasswordSalt")),
-                    reader.GetString(reader.GetOrdinal("UserRole")));
+                    reader.GetString(reader.GetOrdinal("UserRole")),
+                    reader.IsDBNull(customerIdColumn) ? null : reader.GetString(customerIdColumn));
             }
 
             catch (SqlException)

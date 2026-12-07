@@ -18,13 +18,14 @@ namespace FancyDressHireSystem.Core.Models
         /// <summary>
         /// Creates a user
         /// </summary>
-        public User( string userId, string userName, string passwordHash, string passwordSalt, string role)
+        public User( string userId, string userName, string passwordHash, string passwordSalt, string role, string? customerId = null)
         {
             UserId = userId;
             UserName = userName;
             PasswordHash = passwordHash;
             PasswordSalt = passwordSalt;
             UserRole = role;
+            CustomerId = customerId;
             
         }
         /// <summary>
@@ -107,7 +108,11 @@ namespace FancyDressHireSystem.Core.Models
                 
             }
         }
-        
+
+        ///<summary>
+        ///The customer this login belongs to (eg C001) or null for Admin
+        ///</summary>
+        public string? CustomerId { get; }
         
         
     }
