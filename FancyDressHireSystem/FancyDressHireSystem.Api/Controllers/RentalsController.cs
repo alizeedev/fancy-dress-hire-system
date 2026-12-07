@@ -37,6 +37,7 @@ public class RentalsController : ControllerBase
     ///GET/api/rentals - every rental not returned yet, with customer and costume names
     ///</summary>
     ///<returns>200 with the list; if the database is down, the HashTable copy is used.</returns>
+    [Authorize(Roles = "Admin")] //only admin can view
     [HttpGet("active")]
     public async Task<IActionResult> GetActive()
     {
@@ -178,6 +179,7 @@ public class RentalsController : ControllerBase
     /// POST /api/rentals/{id}/return - returns a costume and works out any late fee.
     /// </summary>
     /// <returns>200 with the late fee, 400 if already returned, 404 if not found, or 500 if the database is down.</returns>
+    [Authorize(Roles = "Admin")] //only admin can view
     [HttpPost("{id}/return")]
     public async Task<IActionResult> Return(string id)
     {
