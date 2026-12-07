@@ -51,12 +51,11 @@
 
             <div class="content__body">
 
-                <!-- ===== AVAILABILITY CALENDAR (visual) ===== -->
+                <!-- ===== AVAILABILITY CALENDAR (visible to everyone) ===== -->
                 <section class="panel">
                     <div class="panel__head">
                         <div>
                             <h2>Availability Calendar</h2>
-                            <!-- arrows flank the month name so staff can browse months -->
                             <div class="calendar-month-nav">
                                 <button type="button" class="calendar-nav__btn" id="calPrev" aria-label="Previous month">&#8249;</button>
                                 <p class="calendar-month" id="calendarMonth">November 2026</p>
@@ -69,32 +68,27 @@
                             <span class="legend-item"><span class="legend-dot legend-dot--danger"></span> Overdue</span>
                         </div>
                     </div>
-                    <!-- The month grid is drawn by rentals.js -->
                     <div class="calendar-grid" id="calendarGrid"></div>
                 </section>
 
-                <!-- ===== CUSTOMER PLACEHOLDER (data-customer-only) =====
-                     Shows for Customer users only. Will be replaced with
-                     their own rentals once Preyashi ships GET /api/me/rentals (Tue 8). -->
-                <section class="panel" data-customer-only>
-                    <div class="panel__head"><h2>My Reservations</h2></div>
-                    <div class="empty-state">
-                        Your reservations will appear here.<br>
-                        For now, browse the Collection or ask the Atelier Concierge about availability.
-                    </div>
-                </section>
-
-                <!-- ===== HIRE FORM + ACTIVE RENTALS (two columns, ADMIN ONLY) ===== -->
-                <div class="reservations__grid" data-admin-only>
+                <!-- ===== HIRE FORM + ACTIVE RENTALS (two columns) =====
+                     Hire form is visible to BOTH roles now (customer self-book).
+                     Customer dropdown + Active Rentals table stay admin-only. -->
+                <div class="reservations__grid">
 
                     <!-- LEFT: New hire form -->
                     <section class="panel">
                         <div class="panel__head"><h2>New Reservation</h2></div>
 
+                        <!-- Shows the logged-in customer (customer self-book only) -->
+                        <div class="hire-whois" data-customer-only>
+                            <span class="hire-whois__label">Booking as</span>
+                            <span class="hire-whois__name" id="hireWhoisName">—</span>
+                        </div>
+
                         <form id="hireForm" novalidate>
-                            <!-- Customer dropdown (filled from GET /api/customers)
-                                 with a "+ New" button to add a customer on the fly -->
-                            <div class="field">
+                            <!-- Admins choose the customer; customers book for themselves. -->
+                            <div class="field" data-admin-only>
                                 <label for="customerSelect">Customer</label>
                                 <div class="field-with-btn">
                                     <select id="customerSelect"></select>
@@ -133,8 +127,8 @@
                         </form>
                     </section>
 
-                    <!-- RIGHT: Active rentals table -->
-                    <section class="panel">
+                    <!-- RIGHT: Active rentals table (admin only) -->
+                    <section class="panel" data-admin-only>
                         <div class="panel__head">
                             <h2>Active Rentals</h2>
                             <span class="panel__hint">Overdue shown in red</span>
@@ -186,6 +180,58 @@
                     <button type="submit" class="btn btn--primary">Save Customer</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ===== RECEIPT MODAL =====
+         Shown after a successful reservation (admin or customer).
+         Populated by rentals.js showReceipt(). -->
+    <div class="modal-overlay" id="receiptModal">
+        <div class="modal receipt" id="receiptCard">
+            <button class="modal__close" data-close aria-label="Close">×</button>
+
+            <div class="receipt__header">
+                <div class="receipt__sparkle">&#10022;</div>
+                <p class="receipt__eyebrow">The Grand Atelier</p>
+                <h2 class="receipt__title">Reservation Confirmed</h2>
+                <p class="receipt__ref">Reservation <span class="chat-id chat-id--rental" id="receiptId">—</span></p>
+            </div>
+
+            <div class="receipt__piece">
+                <div class="receipt__photo-wrap">
+                    <img id="receiptPhoto" src="" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="receipt__photo-fallback"><span>G<i>A</i></span></div>
+                </div>
+                <div class="receipt__piece-info">
+                    <p class="receipt__eyebrow" id="receiptCategory">—</p>
+                    <h3 class="receipt__piece-name" id="receiptName">—</h3>
+                    <p class="receipt__guest">Hired by <strong id="receiptGuest">—</strong></p>
+                </div>
+            </div>
+
+            <div class="receipt__rule"></div>
+
+            <dl class="receipt__grid">
+                <div><dt>Period</dt><dd id="receiptPeriod">—</dd></div>
+                <div><dt>Duration</dt><dd id="receiptDays">—</dd></div>
+                <div><dt>Daily rate</dt><dd id="receiptDaily">—</dd></div>
+            </dl>
+
+            <div class="receipt__rule"></div>
+
+            <div class="receipt__total">
+                <span>Total</span>
+                <span class="receipt__total-amount" id="receiptTotal">—</span>
+            </div>
+
+            <p class="receipt__note">
+                Garments are expected back by 6pm on the due date. A late fee of 1.5x the daily rate applies per additional day.
+            </p>
+
+            <div class="modal__actions receipt__actions">
+                <button type="button" class="btn btn--outline" data-close>Close</button>
+                <button type="button" class="btn btn--primary" id="receiptPrint">Print</button>
+            </div>
         </div>
     </div>
 

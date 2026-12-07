@@ -3902,3 +3902,259 @@ body.role-admin [data-customer-only] {
     .cal2-cell--available .cal2-num {
         color: var(--ok);
     }
+
+/* ============================================================
+   HIRE FORM: "Booking as" line for customer self-book
+   ============================================================ */
+.hire-whois {
+    background: rgba(201, 165, 106, 0.1);
+    border: 1px solid rgba(201, 165, 106, 0.3);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.hire-whois__label {
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+}
+
+.hire-whois__name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--emerald);
+}
+
+/* ============================================================
+   RECEIPT MODAL (bougie, printable)
+   ============================================================ */
+
+.modal.receipt {
+    max-width: 440px;
+    text-align: left;
+    padding: 2rem 2rem 1.6rem;
+}
+
+/* --- header: sparkle, eyebrow, serif title, rental chip --- */
+.receipt__header {
+    text-align: center;
+    margin-bottom: 1.4rem;
+}
+
+.receipt__sparkle {
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.receipt__eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 0.3rem;
+}
+
+.receipt__title {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    color: var(--emerald);
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+}
+
+.receipt__ref {
+    font-size: 0.85rem;
+    color: #7a756b;
+}
+
+    .receipt__ref .chat-id {
+        margin-left: 0.3rem;
+    }
+
+/* --- the piece block: little photo + name + guest --- */
+.receipt__piece {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.4rem 0;
+}
+
+.receipt__photo-wrap {
+    width: 72px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(160deg, var(--emerald-light), var(--emerald-deep));
+    border: 1px solid var(--gold);
+}
+
+    .receipt__photo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.receipt__photo-fallback {
+    position: absolute;
+    inset: 0;
+    display: none; /* only shows when the img onerror hides it */
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 1.4rem;
+}
+
+    .receipt__photo-fallback i {
+        font-style: italic;
+        color: var(--gold);
+    }
+
+.receipt__piece-info {
+    min-width: 0;
+}
+
+.receipt__piece-name {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--emerald);
+    line-height: 1.2;
+    margin: 0.1rem 0 0.4rem;
+    font-weight: 500;
+}
+
+.receipt__guest {
+    font-size: 0.88rem;
+    color: #7a756b;
+}
+
+    .receipt__guest strong {
+        color: var(--charcoal);
+        font-weight: 500;
+    }
+
+/* --- gold hair rule between sections --- */
+.receipt__rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.6;
+    margin: 1.2rem 0;
+}
+
+/* --- grid of period / duration / daily rate --- */
+.receipt__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0.2rem 0;
+}
+
+    .receipt__grid > div {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+    }
+
+    .receipt__grid dt {
+        color: #7a756b;
+        letter-spacing: 0.4px;
+    }
+
+    .receipt__grid dd {
+        color: var(--charcoal);
+        font-family: var(--serif);
+        font-size: 1rem;
+    }
+
+/* --- total line --- */
+.receipt__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.4rem 0;
+    font-size: 0.95rem;
+    color: #7a756b;
+    letter-spacing: 0.4px;
+}
+
+.receipt__total-amount {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--emerald);
+    font-weight: 500;
+}
+
+/* --- small italic note about late fees --- */
+.receipt__note {
+    margin-top: 0.8rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.82rem;
+    color: #9a948a;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.receipt__actions {
+    margin-top: 1.4rem;
+}
+
+/* ============================================================
+   PRINT: only the receipt prints, rest of the page hides
+   ============================================================ */
+@media print {
+    body.is-printing-receipt * {
+        visibility: hidden;
+    }
+
+    body.is-printing-receipt #receiptModal,
+    body.is-printing-receipt #receiptModal * {
+        visibility: visible;
+    }
+
+    body.is-printing-receipt #receiptModal {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        display: block;
+        padding: 0;
+    }
+
+    body.is-printing-receipt .modal.receipt {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+        margin: 2rem auto;
+    }
+
+    body.is-printing-receipt .receipt__actions,
+    body.is-printing-receipt .modal__close {
+        display: none;
+    }
+}
+
+/* ============================================================
+   CALENDAR: live preview of the dates the user is picking
+   Dashed gold outline + soft gold fill, sits on top of the
+   "available" green but below a real reservation gold.
+   ============================================================ */
+.cal2-cell--preview {
+    background: rgba(201, 165, 106, 0.18);
+    outline: 2px dashed var(--gold);
+    outline-offset: -3px;
+}
+
+    .cal2-cell--preview .cal2-num {
+        color: var(--gold-deep);
+        font-weight: 600;
+    }
