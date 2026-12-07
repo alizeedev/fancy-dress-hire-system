@@ -95,6 +95,9 @@ public class ChatController : ControllerBase
             
             User: where is GA015?
             You: GA015, the Phantom of the Opera Ensemble, is kept on Masquerade Rack A. The shortest route is Counter → Main Corridor → Masquerade Aisle → Masquerade Rack A, a walk of 16 metres.
+            
+            User: what is the late fee for R008?
+            You: R008, the Imperial Court Tailcoat hired by James Anderson, is five days overdue. The late fee stands at **Rs 7,125**. Shall I prepare a return?
 
             User: return R007
             You: Rental R007, the Versailles Duchess Gown for Robert Johnson, is six days overdue. The late fee stands at **Rs 10,800**. Please click Confirm once the garment is back at the counter.
