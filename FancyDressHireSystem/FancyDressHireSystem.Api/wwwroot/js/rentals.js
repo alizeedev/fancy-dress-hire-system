@@ -7,6 +7,10 @@
 
 let availableCostumes = [];   /* costumes we can hire out */
 
+/* calendar state: which month we are showing */
+let calendarYear;
+let calendarMonth;   /* 0 = January, 11 = December */
+
 document.addEventListener("DOMContentLoaded", init);
 
 /* Shared helper: fill the sidebar profile chip. */
@@ -21,10 +25,14 @@ function fillSidebar(me) {
 
 async function init() {
 
-    /* Show who is logged in, in the sidebar chip. */
+    /* Show who is logged in, in the sidebar chip.
+       applyRole tags the body so the admin-only panel hides for customers. */
+    let isAdmin = false;
     try {
         const me = await apiGet("/api/auth/me");
         fillSidebar(me);
+        applyRole(me);
+        isAdmin = (me.userRole === "Admin");
     } catch (e) { return; }
 
     /* Today's date in the topbar. */
@@ -32,21 +40,33 @@ async function init() {
     if (dateEl) dateEl.textContent =
         new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
-    drawCalendar();           /* the visual availability calendar */
-    await loadCostumes();     /* fill the costume dropdown */
-    await loadCustomers();    /* fill the customer dropdown */
-    await loadRentals();      /* fill the active-rentals table */
+    /* set the calendar to today's month on first load, then wire the arrows */
+    const today = new Date();
+    calendarYear = today.getFullYear();
+    calendarMonth = today.getMonth();
+    drawCalendar();           /* the visual availability calendar (everyone) */
+    document.getElementById("calPrev").addEventListener("click", function () { changeMonth(-1); });
+    document.getElementById("calNext").addEventListener("click", function () { changeMonth(1); });
 
-    /* When dates or costume change, recalculate the cost. */
-    document.getElementById("startDate").addEventListener("change", updateCost);
-    document.getElementById("dueDate").addEventListener("change", updateCost);
-    document.getElementById("costumeSelect").addEventListener("change", updateCost);
+    /* Customers do not see the hire form or active rentals table yet,
+       so there is nothing to load for them until Preyashi ships
+       GET /api/me/rentals. Admins get the full admin view. */
+    if (isAdmin) {
+        await loadCostumes();     /* fill the costume dropdown */
+        await loadCustomers();    /* fill the customer dropdown */
+        await loadRentals();      /* fill the active-rentals table */
 
-    /* Handle the hire form submit. */
-    document.getElementById("hireForm").addEventListener("submit", submitHire);
+        /* When dates or costume change, recalculate the cost. */
+        document.getElementById("startDate").addEventListener("change", updateCost);
+        document.getElementById("dueDate").addEventListener("change", updateCost);
+        document.getElementById("costumeSelect").addEventListener("change", updateCost);
 
-    /* Add Customer modal wiring. */
-    wireCustomerModal();
+        /* Handle the hire form submit. */
+        document.getElementById("hireForm").addEventListener("submit", submitHire);
+
+        /* Add Customer modal wiring. */
+        wireCustomerModal();
+    }
 
     /* Logout is handled by logout.js (shows a confirmation modal). */
 }
@@ -117,18 +137,33 @@ async function submitCustomer(event) {
     }
 }
 
+/* step the calendar forward or back one month and redraw */
+function changeMonth(delta) {
+    calendarMonth += delta;
+    if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
+    else if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
+    drawCalendar();
+}
+
 /* ---- 1. Availability calendar (visual only) ----
-   Draws a proper month grid for the current month, with a few
-   days marked as reserved or overdue so the view looks real. */
+   Draws a month grid using calendarYear + calendarMonth. Days
+   not booked show a soft green (available) so the legend matches.
+   Reserved and overdue samples are demo data until Task Cal wires
+   it to real data. */
 function drawCalendar() {
     const grid = document.getElementById("calendarGrid");
     const title = document.getElementById("calendarMonth");
     const today = new Date();
-    const year = today.getFullYear();
-    const month = today.getMonth();   /* 0 = January */
+
+    const year = calendarYear;
+    const month = calendarMonth;
+    const monthStart = new Date(year, month, 1);
 
     /* Show the month name and year as the heading. */
-    title.textContent = today.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    title.textContent = monthStart.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+
+    /* Wipe any previous cells before redrawing. */
+    grid.innerHTML = "";
 
     /* Weekday header row (Mon..Sun). */
     const dows = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -140,9 +175,8 @@ function drawCalendar() {
     });
 
     /* Work out which weekday the 1st falls on (Mon = 0). */
-    const firstDay = new Date(year, month, 1);
-    let startOffset = firstDay.getDay() - 1;        /* JS: Sun=0, so shift */
-    if (startOffset < 0) startOffset = 6;           /* Sunday wraps to end */
+    let startOffset = monthStart.getDay() - 1;        /* JS: Sun=0, so shift */
+    if (startOffset < 0) startOffset = 6;             /* Sunday wraps to end */
 
     /* Blank cells before the 1st so dates line up under weekdays. */
     for (let i = 0; i < startOffset; i++) {
@@ -151,17 +185,30 @@ function drawCalendar() {
         grid.appendChild(blank);
     }
 
-    /* A few sample statuses so the month looks alive (demo data). */
-    const reserved = [8, 14, 21, 27];
-    const overdue = [5, 16];
+    /* Demo sample statuses so the view looks alive.
+       These are only shown on the current real month to avoid
+       nonsense marks on November 2027 etc. Task Cal replaces this. */
+    const showDemo = (year === today.getFullYear() && month === today.getMonth());
+    const reserved = showDemo ? [8, 14, 21, 27] : [];
+    const overdue = showDemo ? [5, 16] : [];
 
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     for (let day = 1; day <= daysInMonth; day++) {
         const cell = document.createElement("div");
         cell.className = "cal2-cell";
-        if (day === today.getDate()) cell.classList.add("cal2-cell--today");
-        if (reserved.includes(day)) cell.classList.add("cal2-cell--reserved");
-        if (overdue.includes(day)) cell.classList.add("cal2-cell--overdue");
+
+        const isToday = (year === today.getFullYear() && month === today.getMonth() && day === today.getDate());
+        if (isToday) cell.classList.add("cal2-cell--today");
+
+        if (reserved.includes(day)) {
+            cell.classList.add("cal2-cell--reserved");
+        } else if (overdue.includes(day)) {
+            cell.classList.add("cal2-cell--overdue");
+        } else {
+            /* every other day is available: soft green tint matches the legend */
+            cell.classList.add("cal2-cell--available");
+        }
+
         cell.innerHTML = "<span class='cal2-num'>" + day + "</span>";
         grid.appendChild(cell);
     }
@@ -259,10 +306,15 @@ async function submitHire(event) {
             dueDate: due
         });
 
-        /* Success message in green, then refresh the table. */
+        /* Success message in green, then refresh the table.
+           Clear the inline message after 3.5s so it does not linger. */
         msg.className = "message message--ok";
         msg.textContent = "Reservation confirmed.";
         toast("Reservation confirmed", "ok");
+        setTimeout(function () {
+            msg.textContent = "";
+            msg.className = "message";
+        }, 3500);
         document.getElementById("hireForm").reset();
         updateCost();
         await loadRentals();
