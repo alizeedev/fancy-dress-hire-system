@@ -3663,3 +3663,173 @@ input::-ms-clear {
 .details-image__photo {
     z-index: 1;
 }
+
+/* ============================================================
+   FORM & MODAL FIXES
+   - Modal buttons never wrap text (keeps "Save Costume" on one line)
+   - Side-by-side form fields keep their inputs aligned at the
+     bottom, even if one label wraps to 2 lines
+   ============================================================ */
+
+.modal__actions .btn {
+    white-space: nowrap;
+}
+
+.field-row-h .field {
+    display: flex;
+    flex-direction: column;
+}
+
+    /* label at the top, input anchored to the bottom so all inputs in
+       the row line up regardless of label height */
+    .field-row-h .field input,
+    .field-row-h .field select {
+        margin-top: auto;
+    }
+
+/* ============================================================
+   COSTUME CARD: STOREROOM LOCATE PIN (Task #18)
+   Small ivory pin in the top-right of each card image. Click to
+   open the Storeroom Location modal with the Dijkstra route.
+   ============================================================ */
+.costume-card__locate {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ivory);
+    border: 1px solid rgba(201, 165, 106, 0.6);
+    color: var(--gold-deep);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    box-shadow: 0 2px 8px rgba(7, 27, 23, 0.25);
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+    .costume-card__locate:hover {
+        background: var(--emerald);
+        color: var(--gold-light);
+        border-color: var(--gold);
+        transform: translateY(-1px);
+    }
+
+    .costume-card__locate svg {
+        width: 16px;
+        height: 16px;
+    }
+
+/* ============================================================
+   STOREROOM LOCATION MODAL (Task #18)
+   Shows the rack name, the walking path with gold arrows and
+   the distance in metres.
+   ============================================================ */
+#locationModal .modal {
+    text-align: left;
+    max-width: 460px;
+}
+
+.location-head {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.4rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ivory-warm);
+}
+
+.location-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(201, 165, 106, 0.14);
+    color: var(--gold-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(201, 165, 106, 0.3);
+}
+
+    .location-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+.location-head__text {
+    text-align: left;
+    min-width: 0;
+}
+
+.location-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 0.3rem;
+}
+
+#locationModal .modal__title {
+    font-size: 1.4rem;
+    color: var(--emerald);
+    text-align: left;
+    line-height: 1.15;
+}
+
+.location-row {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--ivory-warm);
+}
+
+    .location-row:last-child {
+        border-bottom: none;
+    }
+
+.location-place {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--emerald);
+    margin-top: 0.2rem;
+}
+
+.location-path {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--charcoal);
+    margin-top: 0.3rem;
+    word-wrap: break-word;
+}
+
+.location-arrow {
+    color: var(--gold);
+    margin: 0 0.5rem;
+    font-weight: 600;
+}
+
+.location-row--distance {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: #7a756b;
+    letter-spacing: 0.3px;
+}
+
+.location-distance b {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--emerald);
+    font-weight: 500;
+}
+
+.location-loading {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #9a948a;
+    font-style: italic;
+    font-family: var(--serif);
+}
