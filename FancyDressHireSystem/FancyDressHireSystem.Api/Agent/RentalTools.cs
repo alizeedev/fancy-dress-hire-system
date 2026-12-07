@@ -54,19 +54,34 @@ public class RentalTools
         }
         return rows;
     }
+    
     [KernelFunction("calculate_late_fee")]
-    [Description("Works out the late fee in Mauritian rupees (Rs) for a rental if it is returned today")]
-    public async Task<decimal?> CalculateLateFeeAsync(
+    [Description("Works out the late fee in Rs if a rental is returned today, with the garment, guest, due date and days late")]
+    public async Task<string> CalculateLateFeeAsync(
         [Description("The rental ID, for example R007")] string rentalId)
     {
         Rental? rental = await _rentals.GetByIdAsync(rentalId);
-        if (rental == null) return null;
+        if (rental == null)
+            return "Rental " + rentalId + " was not found";
+        if (rental.IsReturned)
+            return "Rental " + rentalId + " has already been returned, so no late fee is due";
 
         Costume? costume = _costumeTable.Search(rental.CostumeId);
-        if (costume == null) return null;
+        if (costume == null)
+            return "Costume " + rental.CostumeId + " was not found";
+        Customer? customer = _customerTable.Search(rental.CustomerId);
+        string guest = customer?.FullName ?? "Unknown";
 
-        return LateFeeCalculator.Calculate(costume.DailyHirePrice, rental.DueDate, DateTime.Today);
+        int daysLate = (DateTime.Today - rental.DueDate).Days;
+        if (daysLate < 0)
+            daysLate = 0;
+
+        decimal lateFee = LateFeeCalculator.Calculate(costume.DailyHirePrice, rental.DueDate, DateTime.Today);
+
+        return rentalId + " (" + costume.CostumeName + ", " + guest + ") was due " +
+               rental.DueDate.ToString("d MMM") + ", " + daysLate + " days late. Late fee: Rs " + lateFee;
     }
+    
     
     [KernelFunction("get_available_costumes")]
     [Description("Gets every costume that has at least one copy free to hire right now, with its daily price in Rs")]
