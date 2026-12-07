@@ -80,8 +80,14 @@ public class RentalsController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Hire([FromBody] HireRequest request)
     {
+        //who is the booking for?A customer always book for themselves(ID from login cookie)
+        //an Admin book for whichever customer they chose in the form
+        string? customerId = User.IsInRole("Customer")
+            ? User.FindFirst(AuthController.CustomerIdClaim)?.Value
+            : request.CustomerId;
+        
         //check the input
-        if (string.IsNullOrWhiteSpace(request.CostumeId) || string.IsNullOrWhiteSpace(request.CustomerId)
+        if (string.IsNullOrWhiteSpace(request.CostumeId) || string.IsNullOrWhiteSpace(customerId)
             || request.StartDate == null || request.DueDate == null)
             return BadRequest(new { error = "Costume, customer, start date and due date are all required" });
 
@@ -99,9 +105,9 @@ public class RentalsController : ControllerBase
         if (costume == null)
             return NotFound(new { error = $"Costume {request.CostumeId} not found " });
         
-        Customer? customer = _customerTable.Search(request.CustomerId.Trim());
+        Customer? customer = _customerTable.Search(customerId.Trim());
         if (customer == null)
-            return NotFound(new { error = $"Customer {request.CustomerId} not found " });
+            return NotFound(new { error = $"Customer {customerId} not found " });
         if (!costume.IsAvailable)
             return Conflict(new {error = $"{costume.CostumeName} is fully hired and not available" });
         
