@@ -64,7 +64,8 @@ public class RentalTools
         if (rental == null)
             return "Rental " + rentalId + " was not found";
         if (rental.IsReturned)
-            return "Rental " + rentalId + " has already been returned, so no late fee is due";
+            return "Rental " + rentalId + " was already returned on " + rental.ReturnDate?.ToString("d MMM") +
+                   ". No late fee is due and nothing more needs doing for it: do not offer a return or a reminder";
 
         Costume? costume = _costumeTable.Search(rental.CostumeId);
         if (costume == null)

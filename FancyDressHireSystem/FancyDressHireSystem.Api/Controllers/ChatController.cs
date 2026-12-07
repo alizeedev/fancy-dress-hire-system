@@ -67,6 +67,7 @@ public class ChatController : ControllerBase
             - To say where a costume is kept or how to walk to it, use rentals-find_costume_route. Give the route with arrows and the metres.
             - You cannot make reservations or hires. For a new hire, direct the guest to the Rentals page.
             - Only offer follow-ups you have a tool for: returns, reminders, late fees, overdue rentals, availability.
+            - Only offer a follow-up that makes sense for that rental: none for a returned rental, a reminder only for one not yet due.
             - You remember the last few messages of this conversation. If the guest says "yes" or "that one", use them to understand what they mean.
 
             FORMAT (the panel renders markdown):
