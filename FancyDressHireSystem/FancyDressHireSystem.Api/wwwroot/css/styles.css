@@ -4186,30 +4186,47 @@ body.role-admin [data-customer-only] {
 
 /* ============================================================
    Selected Costume preview (customer view, right of hire form)
+   One panel with two states: empty (no pick) / filled (costume).
+   The outer .costume-preview is a flex column so the state content
+   centres vertically against the hire form's height on its left.
    ============================================================ */
 .costume-preview {
     display: flex;
     flex-direction: column;
 }
 
-/* Empty state: no costume picked yet */
+/* Override <h-attribute>hidden</h-attribute> over our display:flex.
+   Without this, both states show at once. */
+.costume-preview__card[hidden],
+.costume-preview__empty[hidden] {
+    display: none !important;
+}
+
+/* The content area below .panel__head grows and centres its state. */
+.costume-preview__card,
 .costume-preview__empty {
-    text-align: center;
-    padding: 48px 24px;
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 14px;
+    padding: 28px;
+    max-width: 360px; /* keep the card from stretching too wide */
+    margin: 0 auto; /* centre it inside the panel */
+    width: 100%;
 }
 
+/* ----- Empty state ----- */
 .costume-preview__empty-icon {
-    font-size: 2.6rem;
+    font-size: 2rem;
     color: #C9A56A;
+    line-height: 1;
 }
 
 .costume-preview__empty-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     color: #0C241F;
     margin: 0;
 }
@@ -4220,22 +4237,17 @@ body.role-admin [data-customer-only] {
     color: #0C241F;
     opacity: 0.7;
     line-height: 1.5;
-    margin: 0 0 8px;
-    max-width: 320px;
+    margin: 0 0 4px;
+    max-width: 280px;
+    text-align: center;
 }
 
-/* Filled state: real costume picked */
-.costume-preview__card {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
+/* ----- Filled state ----- */
 .costume-preview__image {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    max-width: 220px; /* keep the image elegant, not dominant */
+    aspect-ratio: 3 / 4;
     background: linear-gradient(135deg, #FBF8F2 0%, #F6F1E7 100%);
     border: 2px solid #C9A56A;
     border-radius: 4px;
@@ -4260,7 +4272,7 @@ body.role-admin [data-customer-only] {
     justify-content: center;
     color: #C9A56A;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 4rem;
+    font-size: 3rem;
     letter-spacing: 2px;
 }
 
@@ -4270,33 +4282,37 @@ body.role-admin [data-customer-only] {
 
 .costume-preview__eyebrow {
     font-family: 'Jost', sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     letter-spacing: 2px;
     color: #C9A56A;
     text-transform: uppercase;
     margin: 0;
+    text-align: center;
 }
 
 .costume-preview__name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     color: #0C241F;
     margin: 0;
     line-height: 1.15;
+    text-align: center;
 }
 
 .costume-preview__meta {
     display: flex;
     flex-direction: column;
     font-family: 'Jost', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: #0C241F;
+    width: 100%;
+    max-width: 260px;
 }
 
 .costume-preview__meta-row {
     display: flex;
     justify-content: space-between;
-    padding: 8px 0;
+    padding: 6px 0;
     border-bottom: 1px solid rgba(201, 165, 106, 0.3);
 }
 
@@ -4314,10 +4330,12 @@ body.role-admin [data-customer-only] {
 
 .costume-preview__price {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     color: #0C241F;
     text-align: center;
-    padding: 12px 0;
+    padding: 10px 0;
     border-top: 2px solid #C9A56A;
     border-bottom: 2px solid #C9A56A;
+    width: 100%;
+    max-width: 260px;
 }
