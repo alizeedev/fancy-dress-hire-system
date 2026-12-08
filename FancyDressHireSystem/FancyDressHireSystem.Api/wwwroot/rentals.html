@@ -71,9 +71,12 @@
                     <div class="calendar-grid" id="calendarGrid"></div>
                 </section>
 
-                <!-- ===== HIRE FORM + ACTIVE RENTALS (two columns) =====
-                     Hire form is visible to BOTH roles now (customer self-book).
-                     Customer dropdown + Active Rentals table stay admin-only. -->
+                <!-- ===== HIRE FORM + (RIGHT COLUMN) =====
+                     Hire form is visible to both roles (customer self-book).
+                     Right column shows:
+                       - a Selected Costume preview for customers
+                       - the Active Rentals table for admins
+                     Admin-only and customer-only panels are swapped via CSS. -->
                 <div class="reservations__grid">
 
                     <!-- LEFT: New hire form -->
@@ -127,7 +130,46 @@
                         </form>
                     </section>
 
-                    <!-- RIGHT: Active rentals table (admin only) -->
+                    <!-- RIGHT (customer): Selected Costume preview.
+                         Fills in from the URL ?costumeId= param if present,
+                         otherwise from the dropdown. Empty state nudges the
+                         customer toward the Collection page. -->
+                    <section class="panel costume-preview" data-customer-only>
+                        <div class="panel__head"><h2>Selected Costume</h2></div>
+
+                        <!-- Empty state: no costume picked yet -->
+                        <div class="costume-preview__empty" id="previewEmpty">
+                            <div class="costume-preview__empty-icon">&#10022;</div>
+                            <h3 class="costume-preview__empty-title">Pick a costume</h3>
+                            <p class="costume-preview__empty-text">
+                                Browse the collection to find a piece you love, or choose one from the dropdown.
+                            </p>
+                            <a href="costumes.html" class="btn btn--outline">Browse Collection →</a>
+                        </div>
+
+                        <!-- Filled state: shown when a costume is picked -->
+                        <div class="costume-preview__card" id="previewCard" hidden>
+                            <div class="costume-preview__image" id="previewImageWrap">
+                                <img id="previewImage" src="" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="costume-preview__mono"><span>G<i>A</i></span></div>
+                            </div>
+                            <p class="costume-preview__eyebrow" id="previewEyebrow">— · —</p>
+                            <h3 class="costume-preview__name" id="previewName">—</h3>
+                            <div class="costume-preview__meta">
+                                <div class="costume-preview__meta-row">
+                                    <span class="costume-preview__meta-label">Archive No.</span>
+                                    <span class="costume-preview__meta-value" id="previewId">—</span>
+                                </div>
+                                <div class="costume-preview__meta-row">
+                                    <span class="costume-preview__meta-label">Size</span>
+                                    <span class="costume-preview__meta-value" id="previewSize">—</span>
+                                </div>
+                            </div>
+                            <div class="costume-preview__price" id="previewPrice">Rs 0 / day</div>
+                        </div>
+                    </section>
+
+                    <!-- RIGHT (admin): Active rentals table -->
                     <section class="panel" data-admin-only>
                         <div class="panel__head">
                             <h2>Active Rentals</h2>
@@ -291,9 +333,15 @@
                 <p class="chat-welcome__sub">Find a costume, check availability, or prepare a reservation.</p>
 
                 <div class="chat-chips">
-                    <button type="button" class="chat-chip" data-prompt="Which rentals are overdue?">Overdue rentals</button>
-                    <button type="button" class="chat-chip" data-prompt="What is the late fee for R007?">Late fee for R007</button>
-                    <button type="button" class="chat-chip" data-prompt="Where is GA015 kept in the storeroom?">Locate GA015</button>
+                    <!-- admin chips: management questions -->
+                    <button type="button" class="chat-chip" data-prompt="Which rentals are overdue?" data-admin-only>Overdue rentals</button>
+                    <button type="button" class="chat-chip" data-prompt="What is the late fee for R007?" data-admin-only>Late fee for R007</button>
+                    <button type="button" class="chat-chip" data-prompt="Where is GA015 kept in the storeroom?" data-admin-only>Locate GA015</button>
+
+                    <!-- customer chips: discovery questions -->
+                    <button type="button" class="chat-chip" data-prompt="What costumes are available right now?" data-customer-only>What's available?</button>
+                    <button type="button" class="chat-chip" data-prompt="Suggest a costume for a Great Gatsby party" data-customer-only>Costume for a Gatsby party</button>
+                    <button type="button" class="chat-chip" data-prompt="Show me Victorian era costumes" data-customer-only>Victorian era pieces</button>
                 </div>
             </div>
         </div>
