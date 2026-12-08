@@ -1,13 +1,13 @@
 /* rentals.js - the Reservations page.
    Three jobs:
      1. Draw the availability calendar (now reads real due dates).
-     2. Let staff OR customers create a new hire. Admin picks the
+     2. Let admin OR customers create a new hire. Admin picks the
         customer from a dropdown; customers book for themselves.
-     3. Show active rentals and let staff return a costume.
+     3. Show active rentals and let admin return a costume.
    Field names match the backend model classes. */
 
 let availableCostumes = [];   /* costumes we can hire out */
-let activeRentals = [];       /* live rentals from GET /api/rentals/active */
+let activeRentals = [];       /* admin: all active rentals. customer: their own. */
 
 /* calendar state: which month we are showing */
 let calendarYear;
@@ -24,39 +24,17 @@ let isAdmin = false;
 let currentCustomerId = null;
 let currentCustomerName = null;
 
-/* ========================================================
-   TEMPORARY: demo mapping from username to customer record.
-   Needed because /api/auth/me does not yet return customerId
-   or fullName. When Preyashi ships that change, delete this
-   block and getCustomerId / getCustomerName both become:
-     return me.customerId;  /  return me.fullName;
-   ======================================================== */
-const DEMO_USERS = {
-    "john": { customerId: "C001", fullName: "John Doe" },
-    "jane": { customerId: "C002", fullName: "Jane Smith" },
-    "robert": { customerId: "C003", fullName: "Robert Johnson" }
-};
-
-function getCustomerId(me) {
-    if (me && me.customerId) return me.customerId;  /* when backend ships it */
-    const demo = DEMO_USERS[(me.userName || "").toLowerCase()];
-    return demo ? demo.customerId : null;
-}
-function getCustomerName(me) {
-    if (me && me.fullName) return me.fullName;      /* when backend ships it */
-    const demo = DEMO_USERS[(me.userName || "").toLowerCase()];
-    return demo ? demo.fullName : me.userName;
-}
-
 document.addEventListener("DOMContentLoaded", init);
 
-/* Shared helper: fill the sidebar profile chip. */
+/* Shared helper: fill the sidebar profile chip.
+   Prefer the full name if the backend ships one, fall back to username. */
 function fillSidebar(me) {
     const user = document.getElementById("sideUser");
     const avatar = document.getElementById("sideAvatar");
     const role = document.getElementById("sideRole");
-    if (user) user.textContent = me.userName;
-    if (avatar) avatar.textContent = me.userName.charAt(0).toUpperCase();
+    const label = me.fullName || me.userName || "";
+    if (user) user.textContent = label;
+    if (avatar) avatar.textContent = (label || "A").charAt(0).toUpperCase();
     if (role && me.userRole) role.textContent = me.userRole;
 }
 
@@ -70,8 +48,10 @@ async function init() {
         applyRole(me);
         isAdmin = (me.userRole === "Admin");
         if (!isAdmin) {
-            currentCustomerId = getCustomerId(me);
-            currentCustomerName = getCustomerName(me);
+            /* /api/auth/me now returns customerId + fullName for customers,
+               so we can read them straight off. */
+            currentCustomerId = me.customerId;
+            currentCustomerName = me.fullName || me.userName;
             /* show "Booking as John Doe" inside the form */
             const who = document.getElementById("hireWhoisName");
             if (who) who.textContent = currentCustomerName || "(unknown)";
@@ -97,9 +77,13 @@ async function init() {
     if (isAdmin) {
         await loadCustomers();    /* admin picks the customer */
         await loadRentals();      /* admin sees the active-rentals table */
-        drawCalendar();           /* redraw now we have real due dates */
         wireCustomerModal();      /* admin can add a new customer */
+    } else {
+        /* Customer: load their own rentals so the calendar can
+           show their own due dates on the right days. */
+        await loadMyRentals();
     }
+    drawCalendar();               /* redraw now we have real due dates */
 
     /* 5. Cost + submit wiring (both roles use the hire form). */
     document.getElementById("startDate").addEventListener("change", updateCost);
@@ -216,6 +200,7 @@ function drawCalendar() {
     const overdue = [];
     activeRentals.forEach(function (r) {
         if (!r.dueDate) return;
+        if (r.status === "Returned") return;   /* done, don't block the date */
         const d = new Date(r.dueDate);
         if (d.getFullYear() !== year || d.getMonth() !== month) return;
         const day = d.getDate();
@@ -380,8 +365,8 @@ async function submitHire(event) {
             days: days
         });
 
-        /* remember the new booking so the calendar keeps showing it,
-           even for a customer who otherwise has no rental data loaded */
+        /* push the new booking in locally so the calendar flashes
+           to the new state right away, before the server round-trip. */
         activeRentals.push({
             rentalId: response.rentalId,
             customerName: customerName,
@@ -395,9 +380,11 @@ async function submitHire(event) {
         previewDue = null;
         updateCost();
 
-        /* refresh the admin side (overwrites our local push with server truth) */
+        /* refresh with server truth (admin: all active, customer: own). */
         if (isAdmin) {
             await loadRentals();
+        } else {
+            await loadMyRentals();
         }
         await loadCostumes();   /* availability changed */
         drawCalendar();          /* repaint so new booking shows gold */
@@ -413,6 +400,7 @@ async function loadRentals() {
     const rentals = await apiGet("/api/rentals/active");
     activeRentals = rentals;
     const body = document.getElementById("rentalsBody");
+    if (!body) return;
     body.innerHTML = "";
 
     if (rentals.length === 0) {
@@ -449,6 +437,35 @@ async function returnCostume(rentalId) {
         drawCalendar();
     } catch (e) {
         await loadRentals();
+    }
+}
+
+/* ============================================================
+   MY RENTALS (customer only)
+   Feeds activeRentals so the calendar shows this customer's own
+   due dates. /api/me/rentals returns the shape:
+   { rentalId, costumeName, startDate, dueDate, status, totalCost }
+   ============================================================ */
+async function loadMyRentals() {
+    try {
+        const mine = await apiGet("/api/me/rentals");
+        /* Skip Returned ones so they don't block their old due dates
+           on the calendar. */
+        activeRentals = (mine || [])
+            .filter(function (r) { return r.status !== "Returned"; })
+            .map(function (r) {
+                return {
+                    rentalId: r.rentalId,
+                    customerName: currentCustomerName,
+                    costumeName: r.costumeName,
+                    startDate: r.startDate,
+                    dueDate: r.dueDate,
+                    status: r.status,
+                    totalCost: r.totalCost
+                };
+            });
+    } catch (e) {
+        activeRentals = [];
     }
 }
 
