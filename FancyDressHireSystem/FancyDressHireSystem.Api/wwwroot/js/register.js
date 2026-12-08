@@ -1,7 +1,8 @@
 ﻿/* register.js — handles the customer registration form.
-   Validates input on the frontend, then POSTs to the real API when
-   Preyashi's endpoint is ready. For now it only shows a placeholder
-   message so we can preview the form behaviour. */
+   Validates input on the frontend, then POSTs to /api/auth/register.
+   On success the API returns 201 with { userName, customerId } and
+   does NOT sign the user in, so we send them to the login page with
+   a flag that shows a success toast there. */
 
 const form = document.getElementById("registerForm");
 const message = document.getElementById("registerMessage");
@@ -94,23 +95,22 @@ form.addEventListener("submit", async function (event) {
         message.textContent = "Passwords must match."; return;
     }
 
-    /* Backend endpoint not ready yet (Preyashi, Tue 8). */
-    message.className = "message message--ok";
-    message.textContent = "Form validated. Registration endpoint ships Tue 8 — this will then create the account.";
-
-    /* When the endpoint lands, replace the block above with:
-
-       try {
-           await apiPost("/api/auth/register", {
-               fullName: fullName,
-               email: email,
-               phone: phone,
-               userName: username,
-               password: pass
-           });
-           window.location.href = "login.html?registered=1";
-       } catch (e) {
-           message.textContent = e.message || "Could not create the account. Please try again.";
-       }
-    */
+    /* Call the register endpoint. Disable the button while we wait
+       so the form can't be submitted twice. */
+    submitButton.disabled = true;
+    try {
+        await apiPost("/api/auth/register", {
+            fullName: fullName,
+            email: email,
+            phone: phone,
+            userName: username,
+            password: pass
+        });
+        window.location.href = "login.html?registered=1";
+    } catch (e) {
+        /* apiPost throws with the server's error message on 400,
+           for example "Username already taken" or "Email already in use". */
+        message.textContent = e.message || "Could not create the account. Please try again.";
+        submitButton.disabled = false;
+    }
 });

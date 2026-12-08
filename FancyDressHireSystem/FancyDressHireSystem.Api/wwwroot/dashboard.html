@@ -67,8 +67,8 @@
                     </div>
                 </header>
 
-                <!-- Four statistics as cards (filled by dashboard.js) -->
-                <section class="stat-row">
+                <!-- ADMIN stats: whole collection (filled by dashboard.js). -->
+                <section class="stat-row" data-admin-only>
                     <div class="stat-card">
                         <div class="stat-card__value" id="statTotal">—</div>
                         <div class="stat-card__label">Pieces in Collection</div>
@@ -87,19 +87,38 @@
                     </div>
                 </section>
 
+                <!-- CUSTOMER stats: only this customer's own rentals. -->
+                <section class="stat-row" data-customer-only>
+                    <div class="stat-card">
+                        <div class="stat-card__value" id="myOnHire">—</div>
+                        <div class="stat-card__label">My Costumes On Hire</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__value" id="myOverdue">—</div>
+                        <div class="stat-card__label">My Overdue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__value" id="myReturned">—</div>
+                        <div class="stat-card__label">Returned (All Time)</div>
+                    </div>
+                </section>
+
                 <!-- Two columns: recent reservations table | quick actions -->
                 <section class="section-grid">
 
                     <!-- Recent reservations -->
                     <div class="panel">
                         <div class="panel__head">
-                            <h2>Recent Reservations</h2>
+                            <h2 data-admin-only>Recent Reservations</h2>
+                            <h2 data-customer-only>My Recent Reservations</h2>
                             <a href="rentals.html" class="btn btn--link">View All →</a>
                         </div>
                         <table class="atelier">
                             <thead>
                                 <tr>
-                                    <th>Customer</th>
+                                    <!-- Customer column is admin-only; a customer's
+                                         table is always them, so we hide the column. -->
+                                    <th data-admin-only>Customer</th>
                                     <th>Costume</th>
                                     <th>Due Date</th>
                                     <th>Status</th>

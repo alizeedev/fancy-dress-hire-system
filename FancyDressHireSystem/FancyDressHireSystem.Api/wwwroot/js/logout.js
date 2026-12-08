@@ -3,9 +3,9 @@
 
 document.addEventListener("DOMContentLoaded", function () {
     const logoutBtn = document.getElementById("logoutBtn");
-    const overlay   = document.getElementById("logoutModal");
+    const overlay = document.getElementById("logoutModal");
     const cancelBtn = document.getElementById("logoutCancel");
-    const confirmBtn= document.getElementById("logoutConfirm");
+    const confirmBtn = document.getElementById("logoutConfirm");
 
     /* If this page has no logout button/modal, do nothing. */
     if (!logoutBtn || !overlay) return;
@@ -25,9 +25,12 @@ document.addEventListener("DOMContentLoaded", function () {
         if (e.target === overlay) overlay.classList.remove("is-open");
     });
 
-    /* Confirm: actually log out and go to the login page. */
+    /* Confirm: clear chat history, log out, go to the login page.
+       Wiping the Concierge history stops the next user from seeing
+       the previous user's chat on the same browser. */
     confirmBtn.addEventListener("click", async function () {
-        try { await apiPost("/api/auth/logout", {}); } catch (e) {}
+        sessionStorage.removeItem("atelier-chat-history");
+        try { await apiPost("/api/auth/logout", {}); } catch (e) { }
         window.location.href = "login.html";
     });
 });
