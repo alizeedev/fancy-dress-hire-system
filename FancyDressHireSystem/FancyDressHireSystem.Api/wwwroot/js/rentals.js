@@ -91,6 +91,22 @@ async function init() {
     document.getElementById("costumeSelect").addEventListener("change", updateCost);
     document.getElementById("hireForm").addEventListener("submit", submitHire);
 
+    /* 6. Pre-select a costume if the URL has ?costumeId=GA015.
+       This is how the "Reserve" button on the Collection page lands
+       users here with the piece already chosen. */
+    const params = new URLSearchParams(window.location.search);
+    const preselectId = params.get("costumeId");
+    if (preselectId) {
+        const select = document.getElementById("costumeSelect");
+        /* only set it if the option exists, so a stale link does not
+           break the form. */
+        if ([...select.options].some(o => o.value === preselectId)) {
+            select.value = preselectId;
+            updateCost();   /* repaint preview + cost summary */
+        }
+    }
+    updatePreview();   /* draw the empty state if nothing is picked */
+
     /* 6. Receipt modal: Close + Print + click-outside + Escape */
     wireReceiptModal();
 
@@ -277,10 +293,12 @@ function updateCost() {
     const id = document.getElementById("costumeSelect").value;
 
     /* Live-preview the picked range on the calendar.
-       Also update the cost summary below. */
+       Also update the cost summary below, and the selected-costume
+       preview panel on the right (customer view). */
     previewStart = start ? new Date(start) : null;
     previewDue = due ? new Date(due) : null;
     drawCalendar();
+    updatePreview();
 
     const costume = availableCostumes.find(c => String(c.costumeId) === id);
     if (!costume || start === "" || due === "") {
@@ -292,6 +310,45 @@ function updateCost() {
     const total = days * costume.dailyHirePrice;
     document.getElementById("costDays").textContent = days + (days === 1 ? " day" : " days");
     document.getElementById("costTotal").textContent = "Rs " + total;
+}
+
+/* ============================================================
+   SELECTED COSTUME PREVIEW (customer view, right column)
+   Reads the costume dropdown and fills the preview card with the
+   image + name + archive no + size + daily rate. Shows the empty
+   state when nothing is picked.
+   ============================================================ */
+function updatePreview() {
+    const card = document.getElementById("previewCard");
+    const empty = document.getElementById("previewEmpty");
+    /* preview panel is customer-only, so on admin pages these ids
+       are not in the DOM. Skip quietly then. */
+    if (!card || !empty) return;
+
+    const id = document.getElementById("costumeSelect").value;
+    const costume = availableCostumes.find(c => String(c.costumeId) === id);
+
+    if (!costume) {
+        card.hidden = true;
+        empty.hidden = false;
+        return;
+    }
+
+    /* Fill the card */
+    empty.hidden = true;
+    card.hidden = false;
+
+    const img = document.getElementById("previewImage");
+    img.src = "images/costumes/" + costume.costumeId + ".png";
+    img.alt = costume.costumeName;
+    img.style.display = "";   /* reset in case onerror hid it last time */
+
+    document.getElementById("previewEyebrow").textContent =
+        costume.category + " · " + (costume.era || "");
+    document.getElementById("previewName").textContent = costume.costumeName;
+    document.getElementById("previewId").textContent = costume.costumeId;
+    document.getElementById("previewSize").textContent = costume.size || "—";
+    document.getElementById("previewPrice").textContent = "Rs " + costume.dailyHirePrice + " / day";
 }
 
 function daysBetween(start, due) {

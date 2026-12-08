@@ -4158,3 +4158,184 @@ body.role-admin [data-customer-only] {
         color: var(--gold-deep);
         font-weight: 600;
     }
+/* ============================================================
+   Collection card: two buttons side by side (Details + Reserve)
+   ============================================================ */
+.costume-card__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto; /* stick to the bottom of the card */
+}
+
+    .costume-card__actions .btn {
+        flex: 1;
+        white-space: nowrap;
+        padding: 10px 12px;
+    }
+
+        .costume-card__actions .btn[disabled] {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+/* Details modal: Reserve button sits next to Edit/Delete */
+.details-actions .btn[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   Selected Costume preview (customer view, right of hire form)
+   One panel with two states: empty (no pick) / filled (costume).
+   The outer .costume-preview is a flex column so the state content
+   centres vertically against the hire form's height on its left.
+   ============================================================ */
+.costume-preview {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Override <h-attribute>hidden</h-attribute> over our display:flex.
+   Without this, both states show at once. */
+.costume-preview__card[hidden],
+.costume-preview__empty[hidden] {
+    display: none !important;
+}
+
+/* The content area below .panel__head grows and centres its state. */
+.costume-preview__card,
+.costume-preview__empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 28px;
+    max-width: 360px; /* keep the card from stretching too wide */
+    margin: 0 auto; /* centre it inside the panel */
+    width: 100%;
+}
+
+/* ----- Empty state ----- */
+.costume-preview__empty-icon {
+    font-size: 2rem;
+    color: #C9A56A;
+    line-height: 1;
+}
+
+.costume-preview__empty-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: #0C241F;
+    margin: 0;
+}
+
+.costume-preview__empty-text {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: #0C241F;
+    opacity: 0.7;
+    line-height: 1.5;
+    margin: 0 0 4px;
+    max-width: 280px;
+    text-align: center;
+}
+
+/* ----- Filled state ----- */
+.costume-preview__image {
+    position: relative;
+    width: 100%;
+    max-width: 220px; /* keep the image elegant, not dominant */
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(135deg, #FBF8F2 0%, #F6F1E7 100%);
+    border: 2px solid #C9A56A;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .costume-preview__image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+/* Monogram fallback shows when the image is missing / fails to load */
+.costume-preview__mono {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    color: #C9A56A;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    letter-spacing: 2px;
+}
+
+    .costume-preview__mono i {
+        font-style: italic;
+    }
+
+.costume-preview__eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #C9A56A;
+    text-transform: uppercase;
+    margin: 0;
+    text-align: center;
+}
+
+.costume-preview__name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: #0C241F;
+    margin: 0;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.costume-preview__meta {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    color: #0C241F;
+    width: 100%;
+    max-width: 260px;
+}
+
+.costume-preview__meta-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(201, 165, 106, 0.3);
+}
+
+    .costume-preview__meta-row:last-child {
+        border-bottom: none;
+    }
+
+.costume-preview__meta-label {
+    opacity: 0.7;
+}
+
+.costume-preview__meta-value {
+    font-weight: 500;
+}
+
+.costume-preview__price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    color: #0C241F;
+    text-align: center;
+    padding: 10px 0;
+    border-top: 2px solid #C9A56A;
+    border-bottom: 2px solid #C9A56A;
+    width: 100%;
+    max-width: 260px;
+}

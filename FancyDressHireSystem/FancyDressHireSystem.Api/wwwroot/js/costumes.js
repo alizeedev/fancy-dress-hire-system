@@ -59,13 +59,15 @@ async function init() {
     /* Logout is handled by logout.js (shows a confirmation modal). */
 }
 
-/* Shared helper: fill the sidebar profile chip. */
+/* Shared helper: fill the sidebar profile chip.
+   Prefer full name when backend ships it, fall back to username. */
 function fillSidebar(me) {
     const user = document.getElementById("sideUser");
     const avatar = document.getElementById("sideAvatar");
     const role = document.getElementById("sideRole");
-    if (user) user.textContent = me.userName;
-    if (avatar) avatar.textContent = me.userName.charAt(0).toUpperCase();
+    const label = me.fullName || me.userName || "";
+    if (user) user.textContent = label;
+    if (avatar) avatar.textContent = (label || "A").charAt(0).toUpperCase();
     if (role && me.userRole) role.textContent = me.userRole;
 }
 
@@ -107,7 +109,8 @@ function drawGrid(costumes) {
     }
 
     costumes.forEach(function (c) {
-        const status = isCostumeAvailable(c) ? "Available" : "On Hire";
+        const available = isCostumeAvailable(c);
+        const status = available ? "Available" : "On Hire";
         const subtitle = c.era ? c.era : c.category;
 
         const card = document.createElement("div");
@@ -116,6 +119,9 @@ function drawGrid(costumes) {
         /* costume photo loads from images/costumes/GA001.png etc.
            onerror removes the broken img, so the gold GA monogram
            placeholder behind it shows through automatically. */
+        /* Two action buttons at the bottom: View Details (outline) and
+           Reserve (primary). Reserve is disabled when the piece is on
+           hire so customers do not land on the form with a dead costume. */
         card.innerHTML =
             "<div class='costume-card__image'>" +
             "<img src='images/costumes/" + c.costumeId + ".png' alt='" + escapeHtml(c.costumeName) + "' class='costume-card__photo' loading='lazy' onerror=\"this.remove()\" onload=\"this.parentElement.classList.add('has-photo')\">" +
@@ -133,15 +139,27 @@ function drawGrid(costumes) {
             "<h3 class='costume-card__name'>" + escapeHtml(c.costumeName) + "</h3>" +
             "<p class='costume-card__era'>" + escapeHtml(subtitle) + "</p>" +
             "<p class='costume-card__price'>Rs " + c.dailyHirePrice + " / day</p>" +
-            "<button class='btn btn--primary costume-card__view' data-id='" + c.costumeId + "'>View Details →</button>" +
+            "<div class='costume-card__actions'>" +
+            "<button class='btn btn--outline costume-card__view' data-id='" + c.costumeId + "'>Details</button>" +
+            "<button class='btn btn--primary costume-card__reserve' data-id='" + c.costumeId + "'" + (available ? "" : " disabled title='Not available right now'") + ">Reserve</button>" +
+            "</div>" +
             "</div>";
         grid.appendChild(card);
     });
 
-    /* Each "View Details" button opens the details modal. */
+    /* Each "Details" button opens the details modal. */
     document.querySelectorAll(".costume-card__view").forEach(function (btn) {
         btn.addEventListener("click", function () {
             openDetails(btn.dataset.id);
+        });
+    });
+
+    /* Each "Reserve" button sends the user to the reservations page
+       with the costume pre-selected via a URL query param. */
+    document.querySelectorAll(".costume-card__reserve").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            if (btn.disabled) return;
+            window.location.href = "rentals.html?costumeId=" + encodeURIComponent(btn.dataset.id);
         });
     });
 
@@ -198,9 +216,12 @@ function openDetails(costumeId) {
     const c = allCostumes.find(x => x.costumeId === costumeId);
     if (!c) return;
 
-    const status = isCostumeAvailable(c) ? "Available" : "On Hire";
+    const available = isCostumeAvailable(c);
+    const status = available ? "Available" : "On Hire";
     const body = document.getElementById("detailsBody");
-    /* only admins see Edit/Delete; customers see details read-only */
+    /* only admins see Edit/Delete; customers see details read-only.
+       Reserve button appears for everyone, disabled when the piece
+       is on hire. */
     const isAdmin = document.body.classList.contains("role-admin");
     /* same image pattern as the card: if the PNG loads, the gold
        monogram + caption get hidden; if it fails, they stay. */
@@ -225,12 +246,13 @@ function openDetails(costumeId) {
         detailRow("In Collection", c.totalQuantity) +
         detailRow("Available", c.availableQuantity) +
         "</dl>" +
+        "<div class='details-actions'>" +
         (isAdmin
-            ? "<div class='details-actions'>" +
-            "<button class='btn btn--outline' data-edit='" + c.costumeId + "'>Edit</button>" +
-            "<button class='btn btn--danger-outline' data-delete='" + c.costumeId + "'>Delete</button>" +
-            "</div>"
+            ? "<button class='btn btn--outline' data-edit='" + c.costumeId + "'>Edit</button>" +
+            "<button class='btn btn--danger-outline' data-delete='" + c.costumeId + "'>Delete</button>"
             : "") +
+        "<button class='btn btn--primary' data-reserve='" + c.costumeId + "'" + (available ? "" : " disabled title='Not available right now'") + ">Reserve</button>" +
+        "</div>" +
         "</div>";
 
     /* only wire the edit/delete handlers when the buttons exist */
@@ -242,6 +264,15 @@ function openDetails(costumeId) {
         body.querySelector("[data-delete]").addEventListener("click", function () {
             closeModal("detailsModal");
             openDeleteConfirm(c);
+        });
+    }
+
+    /* Reserve: jump to the reservations page with this costume pre-picked */
+    const reserveBtn = body.querySelector("[data-reserve]");
+    if (reserveBtn) {
+        reserveBtn.addEventListener("click", function () {
+            if (reserveBtn.disabled) return;
+            window.location.href = "rentals.html?costumeId=" + encodeURIComponent(c.costumeId);
         });
     }
 
