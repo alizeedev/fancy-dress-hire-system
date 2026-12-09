@@ -157,7 +157,18 @@ public class CostumesController : ControllerBase
         if (file.ContentType != "image/png")             
             return BadRequest(new { error = "Only PNG images are allowed" });
 
-        return Ok();   // temporary, step 2b replaces this
+        // save into wwwroot/images/costumes as <id>.png (same name the pages load)
+        string folder = Path.Combine(_env.WebRootPath, "images", "costumes");   
+        Directory.CreateDirectory(folder);                                         
+
+        string path = Path.Combine(folder, id + ".png");              
+
+        await using (FileStream stream = new FileStream(path, FileMode.Create))   
+        {
+            await file.CopyToAsync(stream);                                    
+        }
+
+        return Ok(new { url = "/images/costumes/" + id + ".png" }); 
     }
 
     ///<summary>
