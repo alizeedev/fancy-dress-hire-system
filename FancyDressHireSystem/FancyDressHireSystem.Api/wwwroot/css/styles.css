@@ -4339,3 +4339,846 @@ body.role-admin [data-customer-only] {
     width: 100%;
     max-width: 260px;
 }
+
+
+
+/* ============================================================
+   PREVIEW THEME v2 (testing only, do not commit)
+   Editorial frame look on brand palette (emerald, gold, ivory),
+   arched costume frames, label plates, fleur-de-lis dividers.
+   Uses ONLY the class names already in the HTML.
+   Paste at the END of styles.css so these rules win.
+   ============================================================ */
+
+/* ---- 1. tokens: v2 only adds structural tokens.
+   emerald, gold, ivory, burgundy, charcoal stay as the top :root defines them. */
+:root {
+    --paper: #FFFFFF; /* cards and plates */
+    --ink-soft: #5A5A55;
+    --ink-faint: #9A948A;
+    --hairline: rgba(12, 36, 31, 0.12);
+    --radius-lg: 14px;
+    --shadow-card: 0 1px 2px rgba(7,27,23,0.05), 0 10px 30px rgba(7,27,23,0.08);
+    --gutter: clamp(1.5rem, 4vw, 4.5rem);
+    --fleur: "\269C";
+}
+
+body {
+    background: var(--ivory);
+    color: var(--charcoal);
+}
+
+    body::before {
+        display: none;
+    }
+
+/* ---- 2. layout: sidebar becomes a centred top nav ---- */
+.shell {
+    display: block;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.1rem var(--gutter);
+    background: var(--ivory);
+    color: var(--emerald);
+    border-right: none;
+    border-bottom: 3px double var(--gold); /* the double rule under the nav */
+}
+
+.sidebar__brand {
+    border-bottom: none;
+    padding: 0;
+    justify-self: start;
+}
+
+.sidebar__logo {
+    height: 40px;
+}
+
+.sidebar__name {
+    color: var(--emerald);
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+}
+
+.sidebar__nav {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2.4rem;
+    margin: 0;
+    flex: none;
+}
+
+/* serif, normal case links like the inspo */
+.sidebar__link {
+    padding: 0.3rem 0;
+    border-radius: 0;
+    background: none;
+    color: var(--emerald);
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    letter-spacing: 0.02em;
+}
+
+.sidebar__icon,
+.sidebar__note {
+    display: none;
+}
+
+.sidebar__link::before {
+    display: none;
+}
+
+.sidebar__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: 0;
+    height: 1px;
+    background: var(--emerald);
+    transition: right 320ms var(--ease);
+}
+
+.sidebar__link:hover,
+.sidebar__link.is-active {
+    background: none;
+    color: var(--emerald-deep);
+}
+
+    .sidebar__link:hover::after,
+    .sidebar__link.is-active::after {
+        right: 0;
+    }
+
+.sidebar__profile {
+    justify-self: end;
+    border-top: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar__avatar {
+    background: transparent;
+    color: var(--emerald);
+    border: 1px solid var(--emerald);
+    width: 34px;
+    height: 34px;
+}
+
+.sidebar__username {
+    color: var(--emerald);
+    font-family: var(--serif);
+    font-size: 1rem;
+}
+
+.sidebar__role {
+    color: var(--ink-faint);
+    opacity: 1;
+}
+
+.sidebar__logout {
+    color: var(--emerald);
+}
+
+/* ---- 3. page header: centred title between fleur rules ---- */
+.topbar {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    background: transparent;
+    border-bottom: none;
+    padding: 2.6rem var(--gutter) 0.6rem;
+    gap: 0.2rem;
+}
+
+/* ornament line above the title: ——— ⚜ ——— */
+.topbar__crumb {
+    order: -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--gold-deep);
+    font-size: 0; /* hide the word, keep only the ornament */
+}
+
+    .topbar__crumb::before,
+    .topbar__crumb::after {
+        content: "";
+        width: clamp(60px, 14vw, 180px);
+        height: 1px;
+        background: var(--gold);
+    }
+
+.topbar > div:first-child::before {
+    content: var(--fleur);
+    display: block;
+    color: var(--gold-deep);
+    font-size: 1.3rem;
+    line-height: 1;
+    margin-bottom: -1.25rem; /* sits on the middle of the rule */
+    position: relative;
+    z-index: 1;
+}
+
+.topbar__title {
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    color: var(--emerald);
+    margin-top: 1rem;
+}
+
+.topbar__date {
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+}
+
+.content__body {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.6rem var(--gutter) 5rem;
+    gap: 3.6rem;
+}
+
+/* ---- 4. hero: centred editorial copy with dark emerald scrim ---- */
+.hero-banner {
+    margin: 0 calc(-1 * var(--gutter));
+    order: -1; /* hero sits right under the nav */
+    min-height: clamp(460px, 66vh, 680px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 52% 4rem 4%;
+    border: none;
+    border-radius: 0;
+    background-image: linear-gradient(90deg, rgba(7,27,23,0.82) 0%, rgba(7,27,23,0.55) 48%, rgba(7,27,23,0.12) 85%), url("../images/dashboard-hero.jpg");
+}
+
+.hero-banner__eyebrow {
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    margin-bottom: 1.2rem;
+}
+
+.hero-banner__welcome {
+    font-weight: 400;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #FBF3EA;
+}
+
+    .hero-banner__welcome span {
+        color: var(--gold-light);
+        font-style: italic;
+    }
+
+    /* ——— ⚜ ——— under the welcome */
+    .hero-banner__welcome::after {
+        content: var(--fleur);
+        display: block;
+        width: min(320px, 80%);
+        margin: 1.4rem auto 0;
+        font-size: 1.4rem;
+        font-style: normal;
+        color: var(--gold-light);
+        background: linear-gradient(var(--gold-light), var(--gold-light)) left center / 40% 1px no-repeat, linear-gradient(var(--gold-light), var(--gold-light)) right center / 40% 1px no-repeat;
+    }
+
+.hero-banner__sub {
+    color: #F2E6DA;
+    margin: 1.4rem auto 0;
+    max-width: 44ch;
+    font-size: 11.5px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    line-height: 2;
+}
+
+.hero-banner__actions {
+    margin-top: 2.2rem;
+    justify-content: center;
+}
+
+.hero-banner .btn--primary,
+.hero-banner .btn--ghost {
+    background: transparent;
+    color: #FBF3EA;
+    border: 1px solid rgba(251,243,234,0.85);
+    outline-color: rgba(251,243,234,0.45);
+}
+
+    .hero-banner .btn--primary:hover,
+    .hero-banner .btn--ghost:hover {
+        background: rgba(251,243,234,0.12);
+        color: #fff;
+    }
+
+/* ---- 5. buttons: ornate double frame ---- */
+.btn {
+    border-radius: 12px;
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    padding: 0.85rem 2rem;
+    outline: 1px solid var(--gold);
+    outline-offset: 3px; /* second line around the button */
+}
+
+    .btn::after {
+        display: none;
+    }
+
+.btn--primary {
+    background: var(--emerald);
+    color: var(--paper);
+    border: 1px solid var(--emerald);
+}
+
+    .btn--primary:hover {
+        background: var(--emerald-deep);
+        color: #fff;
+        box-shadow: none;
+    }
+
+.btn--ghost,
+.btn--outline {
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    color: var(--emerald);
+}
+
+    .btn--ghost:hover,
+    .btn--outline:hover {
+        background: var(--ivory-warm);
+        color: var(--emerald-deep);
+        border-color: var(--emerald);
+    }
+
+/* link-style buttons stay plain */
+.btn--link {
+    outline: none;
+    border-radius: 0;
+    color: var(--emerald);
+    font-style: italic;
+    letter-spacing: 0.04em;
+    font-size: 1rem;
+}
+
+/* ---- 6. stat cards: framed paper plaques ---- */
+.stat-card {
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    border-left: 1px solid var(--gold);
+    border-radius: var(--radius-lg);
+    outline: 1px solid rgba(176,138,94,0.45);
+    outline-offset: -8px; /* inner frame line */
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    padding: 2rem 1.5rem;
+}
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+    }
+
+.stat-card__value {
+    font-weight: 400;
+    font-size: 3rem;
+    color: var(--emerald);
+}
+
+.stat-card__label {
+    font-family: var(--serif);
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+}
+
+/* ---- 7. panels + tables ---- */
+.panel {
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-lg);
+    outline: 1px solid rgba(176,138,94,0.4);
+    outline-offset: -10px;
+    box-shadow: var(--shadow-card);
+}
+
+    .panel::before {
+        display: none;
+    }
+
+.panel__head {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.4rem;
+    border-bottom: 1px solid var(--hairline);
+}
+
+    .panel__head h2 {
+        font-weight: 400;
+        font-size: 2rem;
+        color: var(--emerald);
+    }
+
+        .panel__head h2::before {
+            content: var(--fleur);
+            display: block;
+            font-size: 1.1rem;
+            color: var(--gold-deep);
+            margin-bottom: 0.2rem;
+        }
+
+table.atelier {
+    background: transparent;
+    box-shadow: none;
+}
+
+    table.atelier thead th {
+        background: var(--emerald);
+        color: var(--gold-light);
+        font-family: var(--serif);
+        font-size: 0.95rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: none;
+    }
+
+    table.atelier tbody td {
+        border-bottom: 1px solid var(--hairline);
+    }
+
+    table.atelier tbody tr:hover {
+        background: var(--ivory-warm);
+    }
+
+.badge {
+    border-radius: 999px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+}
+
+.action-card {
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+    .action-card:hover {
+        border-color: var(--emerald);
+    }
+
+.action-card__icon {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-deep);
+}
+
+/* ---- 8. collection: arched frames with a name plate ---- */
+.costume-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3.2rem 2rem;
+}
+
+.costume-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    text-align: center;
+}
+
+    .costume-card:hover {
+        transform: translateY(-4px);
+        box-shadow: none;
+    }
+
+/* the arch: round top corners, small bottom corners */
+.costume-card__image {
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-lg);
+    outline: 1px solid rgba(201,165,106,0.45);
+    outline-offset: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    background: linear-gradient(160deg, var(--emerald-light), var(--emerald-deep));
+}
+
+    .costume-card__image::before {
+        display: none;
+    }
+
+.costume-card__photo {
+    transition: transform 1.2s var(--ease);
+}
+
+.costume-card:hover .costume-card__photo {
+    transform: scale(1.05);
+}
+
+.costume-card__body {
+    padding: 0;
+    text-align: center;
+    position: relative;
+    z-index: 4;
+}
+
+/* status badge centred under the arch so the curve does not cut it */
+.costume-card__badge {
+    top: 1.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* the name plate overlapping the bottom of the arch */
+.costume-card__name {
+    display: block;
+    width: fit-content;
+    margin: 1rem auto 0;
+    padding: 0.45rem 1.6rem;
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 14px rgba(7,27,23,0.10);
+    max-width: 88%;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--emerald);
+}
+
+.costume-card__era {
+    margin: 0.8rem 0 0.2rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+}
+
+.costume-card__price {
+    font-style: italic;
+    color: var(--emerald);
+}
+
+/* smaller buttons inside the cards */
+.costume-card .btn {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    outline-offset: 2px;
+}
+
+/* collection toolbar */
+.toolbar {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--hairline);
+    box-shadow: none;
+    padding: 0 0 1.5rem;
+}
+
+/* ---- 9. forms ---- */
+.field input,
+.field select,
+.field textarea {
+    background: var(--paper);
+    border-color: rgba(176,138,94,0.55);
+}
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+        border-color: var(--emerald);
+        box-shadow: 0 0 0 3px rgba(176,138,94,0.18);
+    }
+
+.field label {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--ink-soft);
+}
+
+/* ---- 10. modals + chat ---- */
+.modal-overlay {
+    background: rgba(58, 36, 31, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.modal {
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    border-top: 1px solid var(--gold);
+    outline: 1px solid rgba(176,138,94,0.45);
+    outline-offset: -10px;
+}
+
+.modal__title {
+    font-weight: 400;
+    color: var(--emerald);
+}
+
+.chat-panel {
+    background: var(--paper);
+    border: 1px solid var(--gold);
+}
+
+/* ---- 11. smaller screens ---- */
+@media (max-width: 1100px) {
+    .costume-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-banner {
+        padding: 4rem 35% 4rem 4%;
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+    }
+
+    .sidebar__nav {
+        grid-column: 1 / -1;
+        order: 3;
+        gap: 1.5rem;
+        justify-content: center;
+        overflow-x: auto;
+    }
+
+    .hero-banner {
+        padding: 3.5rem 8%;
+    }
+}
+
+@media (max-width: 560px) {
+    .costume-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ============================================================
+   COSTUME CARD BADGE + BUTTON POLISH
+   Append at end of styles.css.
+   ============================================================ */
+
+/* ARCHIVE READY badge: smaller, hairline, top-left (not centered) */
+.costume-card__badge {
+    top: 0.75rem !important;
+    left: 0.75rem !important;
+    right: auto !important;
+    transform: none !important;
+    z-index: 3;
+}
+
+    .costume-card__badge .badge {
+        background: rgba(251, 248, 242, 0.95);
+        border: 1px solid rgba(201, 165, 106, 0.5);
+        box-shadow: 0 1px 3px rgba(7, 27, 23, 0.12);
+        font-family: var(--sans);
+        font-weight: 500;
+        font-size: 0.6rem;
+        letter-spacing: 0.22em;
+        padding: 0.25rem 0.6rem;
+        border-radius: 2px;
+        text-transform: uppercase;
+    }
+
+    .costume-card__badge .badge--available {
+        color: var(--ok);
+    }
+
+    .costume-card__badge .badge--onhire {
+        color: var(--gold-deep);
+    }
+
+    .costume-card__badge .badge--overdue {
+        color: var(--danger);
+    }
+
+/* Heart sits top-right, calmer background */
+.costume-card__heart {
+    top: 0.75rem !important;
+    right: 0.75rem !important;
+    width: 30px;
+    height: 30px;
+    background: rgba(251, 248, 242, 0.88);
+    border: 1px solid rgba(201, 165, 106, 0.3);
+    font-size: 0.85rem;
+    box-shadow: 0 1px 3px rgba(7, 27, 23, 0.1);
+}
+
+/* Buttons at the bottom of a card: tighter and clearer hierarchy */
+.costume-card__actions {
+    gap: 6px;
+    padding: 0 0.25rem;
+}
+
+    .costume-card__actions .btn {
+        padding: 0.55rem 0.5rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        outline-offset: 2px;
+    }
+
+    .costume-card__actions .btn--outline {
+        background: transparent;
+        border-color: rgba(12, 36, 31, 0.3);
+        color: var(--emerald);
+    }
+
+        .costume-card__actions .btn--outline:hover {
+            background: rgba(12, 36, 31, 0.05);
+            border-color: var(--emerald);
+        }
+
+    .costume-card__actions .btn--primary {
+        background: var(--emerald);
+        color: var(--gold-light);
+        border-color: var(--emerald);
+    }
+
+        .costume-card__actions .btn--primary:hover {
+            background: var(--emerald-deep);
+            color: #fff;
+        }
+
+/* ============================================================
+   HEADER TIGHTEN + BUTTONS REVERT TO ORIGINAL STYLE
+   Append at end of styles.css.
+   ============================================================ */
+
+/* ----- Header: pull the page title up, shrink it ----- */
+.topbar {
+    padding: 0.9rem var(--gutter) 0.4rem !important;
+    gap: 0 !important;
+}
+
+    .topbar > div:first-child::before {
+        margin-bottom: -0.9rem !important;
+        font-size: 0.95rem !important;
+    }
+
+.topbar__crumb::before,
+.topbar__crumb::after {
+    width: clamp(40px, 9vw, 110px) !important;
+}
+
+.topbar__title {
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem) !important;
+    margin-top: 0.6rem !important;
+    letter-spacing: 0.01em;
+}
+
+.topbar__date {
+    font-size: 0.85rem !important;
+    margin-top: 0.15rem !important;
+}
+
+.content__body {
+    padding-top: 1.6rem !important;
+}
+
+/* ----- Buttons: revert to the original sans + uppercase look ----- */
+/* Kill the serif + outline frame the v2 block added, keep the shine. */
+.btn {
+    font-family: var(--sans) !important;
+    font-size: 0.8rem !important;
+    font-weight: normal !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    padding: 0.9rem 1.9rem !important;
+    border-radius: var(--radius) !important;
+    outline: none !important;
+    outline-offset: 0 !important;
+}
+
+.btn--link {
+    font-family: var(--sans) !important;
+    font-style: normal !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    padding: 0.4rem 0 !important;
+}
+
+.btn--ghost,
+.btn--outline {
+    background: transparent !important;
+}
+
+.btn--ghost {
+    border: 1px solid var(--gold) !important;
+    color: var(--gold-light) !important;
+}
+
+.btn--outline {
+    border: 1px solid #d8d2c4 !important;
+    color: var(--charcoal) !important;
+}
+
+    .btn--outline:hover {
+        border-color: var(--gold) !important;
+        color: var(--gold-deep) !important;
+    }
+
+.btn--primary {
+    background: var(--emerald) !important;
+    color: var(--gold-light) !important;
+    border: 1px solid var(--gold) !important;
+}
+
+    .btn--primary:hover {
+        background: var(--emerald-deep) !important;
+        color: #fff !important;
+        box-shadow: inset 0 0 0 1px var(--gold-light) !important;
+    }
+
+/* Hero buttons on the dark dashboard hero stay outline on dark */
+.hero-banner .btn--primary,
+.hero-banner .btn--ghost {
+    background: transparent !important;
+    color: var(--ivory) !important;
+    border: 1px solid rgba(251, 248, 242, 0.7) !important;
+}
+
+    .hero-banner .btn--primary:hover,
+    .hero-banner .btn--ghost:hover {
+        background: rgba(201, 165, 106, 0.12) !important;
+        border-color: var(--gold) !important;
+        color: #fff !important;
+        box-shadow: none !important;
+    }
+
+/* Costume card actions: tighter sizing so they fit the card width */
+.costume-card__actions .btn {
+    padding: 0.55rem 0.5rem !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.12em !important;
+}
