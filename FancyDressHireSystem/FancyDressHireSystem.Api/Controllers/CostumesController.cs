@@ -13,11 +13,14 @@ public class CostumesController : ControllerBase
 {
     private readonly CostumeRepository _costumes; 
     private readonly HashTable<Costume> _costumeTable;
+    private readonly IWebHostEnvironment _env;
 
-    public CostumesController(CostumeRepository costumes,HashTable<Costume> costumeTable)
+    public CostumesController(CostumeRepository costumes,HashTable<Costume> costumeTable,IWebHostEnvironment env)
     {
         _costumes = costumes;
         _costumeTable = costumeTable;
+        _env = env;
+        
         
     }
 
