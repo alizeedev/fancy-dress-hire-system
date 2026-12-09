@@ -133,6 +133,32 @@ public class CostumesController : ControllerBase
             return Conflict(new { error = ex.Message }); //has rentals, cant delete
         }
     }
+    
+    private const long MaxImageBytes = 2 * 1024 * 1024;   // 2 MB
+
+    ///<summary>
+    ///POST /api/costumes/{id}/image uploads the costume's PNG photo
+    ///</summary>
+    ///<returns>200 with the url, 400 for a bad file, 404 if the costume does not exist</returns>
+    [Authorize(Roles = "Admin")]                 
+    [HttpPost("{id}/image")]                          
+    public async Task<IActionResult> UploadImage(string id, IFormFile? file)
+    {
+        // costume must exist (fast check in the hash table)
+        if (_costumeTable.Search(id) == null)
+            return NotFound(new { error = $"Costume {id} not found" });
+
+        if (file == null || file.Length == 0)          
+            return BadRequest(new { error = "No image was sent" });
+
+        if (file.Length > MaxImageBytes)
+            return BadRequest(new { error = "Image must be 2 MB or smaller" });
+
+        if (file.ContentType != "image/png")             
+            return BadRequest(new { error = "Only PNG images are allowed" });
+
+        return Ok();   // temporary, step 2b replaces this
+    }
 
     ///<summary>
     ///Builds a costume form the form data. The costume class checks every field
