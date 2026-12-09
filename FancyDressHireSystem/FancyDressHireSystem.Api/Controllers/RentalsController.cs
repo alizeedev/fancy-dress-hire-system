@@ -72,6 +72,47 @@ public class RentalsController : ControllerBase
         return Ok(rows);
         
     }
+    
+    ///<summary>
+    ///GET /api/rentals/receipts - every rental (returned or not) with what a receipt needs, newest first
+    ///</summary>
+    ///<returns>200 with the list; if the database is down, the HashTable copy is used.</returns>
+    [Authorize(Roles = "Admin")]
+    [HttpGet("receipts")]
+    public async Task<IActionResult> GetReceipts()
+    {
+        Rental[] all;
+        try
+        {
+            all = await _rentals.GetAllAsync();              
+        }
+        catch (InvalidOperationException)
+        {
+            // DB down: use the copy loaded at startup
+            all = _rentalTable.GetAll();                
+        }
+
+        object[] rows = new object[all.Length];
+        for (int i = 0; i < all.Length; i++)
+        {
+            Rental rental = all[i];                  
+            rows[i] = new
+            {
+                rentalId = rental.RentalId,
+                customerName = FindCustomerName(rental.CustomerId),
+                costumeName = FindCostumeName(rental.CostumeId),
+                dailyHirePrice = _costumeTable.Search(rental.CostumeId)?.DailyHirePrice,
+                startDate = rental.StartDate.ToString("yyyy-MM-dd"),
+                dueDate = rental.DueDate.ToString("yyyy-MM-dd"),
+                returnDate = rental.ReturnDate?.ToString("yyyy-MM-dd"),   
+                totalCost = rental.TotalCost,
+                lateFee = rental.LateFee,
+                status = rental.IsReturned ? "Returned" : rental.IsOverdue ? "Overdue" : "On Hire"
+            };
+        }
+
+        return Ok(rows);
+    }
 
     ///<summary>
     ///POST/api/rentals, hires a costume to a customer.
