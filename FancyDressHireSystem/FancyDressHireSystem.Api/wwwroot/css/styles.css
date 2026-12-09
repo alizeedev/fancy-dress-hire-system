@@ -125,10 +125,10 @@ a {
     cursor: pointer;
 }
 
-    .nav__brand:hover .nav__title {
-        color: var(--gold);
-        transition: color 0.25s var(--ease);
-    }
+.nav__brand:hover .nav__title {
+    color: var(--gold);
+    transition: color 0.25s var(--ease);
+}
 
 .nav__brand {
     display: flex;
@@ -174,41 +174,41 @@ a {
     letter-spacing: 1.5px; /* spread letters apart (elegant look) */
     text-transform: uppercase; /* ALL CAPS */
 }
-    /* Links get an animated gold underline that grows from the centre */
-    .nav__links a {
-        position: relative;
-        padding-bottom: 6px;
-        color: var(--ivory-warm);
-        transition: color 0.25s var(--ease);
-    }
+/* Links get an animated gold underline that grows from the centre */
+.nav__links a {
+    position: relative;
+    padding-bottom: 6px;
+    color: var(--ivory-warm);
+    transition: color 0.25s var(--ease);
+}
 
-        .nav__links a::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            bottom: 0;
-            width: 0;
-            height: 1px;
-            background: var(--gold);
-            transform: translateX(-50%);
-            transition: width 0.3s var(--ease);
-        }
+.nav__links a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: translateX(-50%);
+    transition: width 0.3s var(--ease);
+}
 
-        .nav__links a:hover {
-            color: var(--gold);
-        }
+.nav__links a:hover {
+    color: var(--gold);
+}
 
-            .nav__links a:hover::after {
-                width: 100%;
-            }
-        /* The current page's link keeps a full gold underline */
-        .nav__links a.is-active {
-            color: var(--gold);
-        }
+.nav__links a:hover::after {
+    width: 100%;
+}
+/* The current page's link keeps a full gold underline */
+.nav__links a.is-active {
+    color: var(--gold);
+}
 
-            .nav__links a.is-active::after {
-                width: 100%;
-            }
+.nav__links a.is-active::after {
+    width: 100%;
+}
 
 .nav__right {
     display: flex;
@@ -252,21 +252,21 @@ a {
     border: 1px solid transparent;
     transition: all 0.28s var(--ease);
 }
-    /* A soft gold sheen that sweeps across the button on hover */
-    .btn::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -120%;
-        width: 60%;
-        height: 100%;
-        background: linear-gradient(100deg, transparent, rgba(216,193,154,0.35), transparent);
-        transition: left 0.6s var(--ease);
-    }
+/* A soft gold sheen that sweeps across the button on hover */
+.btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(216,193,154,0.35), transparent);
+    transition: left 0.6s var(--ease);
+}
 
-    .btn:hover::after {
-        left: 130%;
-    }
+.btn:hover::after {
+    left: 130%;
+}
 /* Main button: deep green with a gold border */
 .btn--primary {
     background: var(--emerald);
@@ -274,11 +274,11 @@ a {
     border: 1px solid var(--gold);
 }
 
-    .btn--primary:hover {
-        background: var(--emerald-deep);
-        color: #fff;
-        box-shadow: inset 0 0 0 1px var(--gold-light); /* inner gold line */
-    }
+.btn--primary:hover {
+    background: var(--emerald-deep);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px var(--gold-light); /* inner gold line */
+}
 /* Outline-only button for dark backgrounds */
 .btn--ghost {
     background: transparent;
@@ -286,10 +286,10 @@ a {
     color: var(--gold-light);
 }
 
-    .btn--ghost:hover {
-        background: rgba(201,165,106,0.12);
-        color: #fff;
-    }
+.btn--ghost:hover {
+    background: rgba(201,165,106,0.12);
+    color: #fff;
+}
 /* Quiet text button with a gold underline on hover */
 .btn--link {
     background: none;
@@ -300,9 +300,9 @@ a {
     border-bottom: 1px solid transparent;
 }
 
-    .btn--link:hover {
-        border-bottom-color: var(--gold);
-    }
+.btn--link:hover {
+    border-bottom-color: var(--gold);
+}
 /* A quiet outline button for light backgrounds (e.g. modal cancel) */
 .btn--outline {
     background: transparent;
@@ -310,10 +310,10 @@ a {
     color: var(--charcoal);
 }
 
-    .btn--outline:hover {
-        border-color: var(--gold);
-        color: var(--gold-deep);
-    }
+.btn--outline:hover {
+    border-color: var(--gold);
+    color: var(--gold-deep);
+}
 
 .btn--block {
     width: 100%;
@@ -327,68 +327,68 @@ a {
     margin-bottom: 1.2rem;
 }
 
-    .field label {
-        display: block; /* label sits on its own line above the box */
-        font-size: 0.72rem;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        color: var(--gold-deep);
-        margin-bottom: 0.4rem;
-    }
-    /* The actual input boxes / dropdowns / text areas */
-    .field input, .field select, .field textarea {
-        width: 100%;
-        padding: 0.85rem 1rem;
-        border: 1px solid #e0d9cb;
-        border-radius: var(--radius);
-        font-family: var(--sans);
-        font-size: 0.95rem;
-        background: #fffdf9; /* a hair warmer than pure white */
-        color: var(--charcoal);
-        transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
-    }
+.field label {
+    display: block; /* label sits on its own line above the box */
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 0.4rem;
+}
+/* The actual input boxes / dropdowns / text areas */
+.field input, .field select, .field textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e0d9cb;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    background: #fffdf9; /* a hair warmer than pure white */
+    color: var(--charcoal);
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+}
 
-        .field input::placeholder {
-            color: #bdb6a8;
-        }
+.field input::placeholder {
+    color: #bdb6a8;
+}
 
-        .field input:hover, .field select:hover, .field textarea:hover {
-            border-color: var(--gold-deep);
-        }
-        /* When a box is clicked into (focused), give it a gold border + glow */
-        .field input:focus, .field select:focus, .field textarea:focus {
-            outline: none;
-            border-color: var(--gold);
-            background: #fff;
-            box-shadow: 0 0 0 3px rgba(201,165,106,0.18);
-        }
-        /* Make the date-picker calendar icon match our gold theme */
-        .field input[type="date"]::-webkit-calendar-picker-indicator {
-            opacity: 0.55;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
+.field input:hover, .field select:hover, .field textarea:hover {
+    border-color: var(--gold-deep);
+}
+/* When a box is clicked into (focused), give it a gold border + glow */
+.field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(201,165,106,0.18);
+}
+/* Make the date-picker calendar icon match our gold theme */
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
 
-        .field input[type="date"]:hover::-webkit-calendar-picker-indicator {
-            opacity: 0.9;
-        }
-    /* Custom dropdown arrow for selects */
-    .field select {
-        appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B88A44' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 1rem center;
-        padding-right: 2.5rem;
-    }
+.field input[type="date"]:hover::-webkit-calendar-picker-indicator {
+    opacity: 0.9;
+}
+/* Custom dropdown arrow for selects */
+.field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B88A44' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+}
 
 /* ---- Password field with a Show/Hide button inside it ---- */
 .password-wrap {
     position: relative;
 }
-    /* lets us place the icon inside */
-    .password-wrap input {
-        padding-right: 3rem;
-    }
+/* lets us place the icon inside */
+.password-wrap input {
+    padding-right: 3rem;
+}
 /* room for the eye icon */
 .password-toggle {
     position: absolute;
@@ -403,9 +403,9 @@ a {
     opacity: 0.7;
 }
 
-    .password-toggle:hover {
-        opacity: 1;
-    }
+.password-toggle:hover {
+    opacity: 1;
+}
 
 /* Validation / error messages under a form */
 .message {
@@ -652,10 +652,10 @@ a {
     letter-spacing: 1px;
 }
 
-    .dash-hero__welcome span {
-        color: var(--gold-light);
-        font-style: italic;
-    }
+.dash-hero__welcome span {
+    color: var(--gold-light);
+    font-style: italic;
+}
 /* Small decorative rule with a ✦ at the end */
 .dash-hero__rule {
     width: 90px;
@@ -665,14 +665,14 @@ a {
     position: relative;
 }
 
-    .dash-hero__rule::after {
-        content: "✦";
-        color: var(--gold);
-        font-size: 0.7rem;
-        position: absolute;
-        left: 100px;
-        top: -0.7rem;
-    }
+.dash-hero__rule::after {
+    content: "✦";
+    color: var(--gold);
+    font-size: 0.7rem;
+    position: absolute;
+    left: 100px;
+    top: -0.7rem;
+}
 
 .dash-hero__sub {
     color: var(--ivory-warm);
@@ -692,16 +692,16 @@ a {
     position: relative;
     padding-right: 2.5rem;
 }
-    /* A faint gold divider line after each stat except the last */
-    .hero-stat:not(:last-child)::after {
-        content: "";
-        position: absolute;
-        right: 0;
-        top: 10%;
-        width: 1px;
-        height: 80%;
-        background: rgba(216,193,154,0.3);
-    }
+/* A faint gold divider line after each stat except the last */
+.hero-stat:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 10%;
+    width: 1px;
+    height: 80%;
+    background: rgba(216,193,154,0.3);
+}
 
 .hero-stat__value {
     font-family: var(--serif);
@@ -763,28 +763,28 @@ a {
     overflow: hidden;
 }
 
-    .quick-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background: linear-gradient(90deg, var(--gold-light), var(--gold-deep));
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.35s var(--ease);
-    }
+.quick-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold-deep));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+}
 
-    .quick-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-lift);
-        border-color: var(--gold);
-    }
+.quick-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--gold);
+}
 
-        .quick-card:hover::before {
-            transform: scaleX(1);
-        }
+.quick-card:hover::before {
+    transform: scaleX(1);
+}
 
 .quick-card__icon {
     font-size: 1.6rem;
@@ -820,17 +820,17 @@ a {
     padding: 2.2rem 2.4rem;
     overflow: hidden;
 }
-    /* A whisper-thin gold line along the very top of each panel */
-    .panel::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(90deg, transparent, var(--gold), transparent);
-        opacity: 0.6;
-    }
+/* A whisper-thin gold line along the very top of each panel */
+.panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.6;
+}
 /* The heading row at the top of a panel */
 .panel__head {
     display: flex;
@@ -841,10 +841,10 @@ a {
     border-bottom: 1px solid var(--ivory-warm);
 }
 
-    .panel__head h2 {
-        font-size: 1.7rem;
-        color: var(--emerald);
-    }
+.panel__head h2 {
+    font-size: 1.7rem;
+    color: var(--emerald);
+}
 
 .panel__hint {
     font-size: 0.82rem;
@@ -857,9 +857,9 @@ a {
     gap: 0.8rem;
 }
 
-    .dash-search__row input {
-        flex: 1;
-    }
+.dash-search__row input {
+    flex: 1;
+}
 /* input grows, button stays its size */
 .dash-search__results {
     margin-top: 1.2rem;
@@ -903,45 +903,45 @@ table.atelier {
     border-radius: var(--radius);
     overflow: hidden;
 }
-    /* The header row: emerald background, gold text */
-    table.atelier thead th {
-        background: var(--emerald);
-        color: var(--gold-light);
-        font-family: var(--sans);
-        font-weight: 500;
-        font-size: 0.72rem;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        text-align: left;
-        padding: 1rem 1.2rem;
-    }
-    /* The body cells */
-    table.atelier tbody td {
-        padding: 1.1rem 1.3rem;
-        border-bottom: 1px solid var(--ivory-warm);
-        font-size: 0.92rem;
-        transition: background 0.2s var(--ease);
-    }
+/* The header row: emerald background, gold text */
+table.atelier thead th {
+    background: var(--emerald);
+    color: var(--gold-light);
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 1rem 1.2rem;
+}
+/* The body cells */
+table.atelier tbody td {
+    padding: 1.1rem 1.3rem;
+    border-bottom: 1px solid var(--ivory-warm);
+    font-size: 0.92rem;
+    transition: background 0.2s var(--ease);
+}
 
-    table.atelier tbody tr:last-child td {
-        border-bottom: none;
-    }
+table.atelier tbody tr:last-child td {
+    border-bottom: none;
+}
 
-    table.atelier tbody tr {
-        transition: background 0.2s var(--ease);
-    }
+table.atelier tbody tr {
+    transition: background 0.2s var(--ease);
+}
 
-        table.atelier tbody tr:hover {
-            background: var(--ivory-warm);
-        }
-        /* highlight row on hover */
-        table.atelier tbody tr.is-overdue {
-            background: rgba(122,45,53,0.06);
-        }
-            /* overdue rows tinted red */
-            table.atelier tbody tr.is-overdue:hover {
-                background: rgba(122,45,53,0.1);
-            }
+table.atelier tbody tr:hover {
+    background: var(--ivory-warm);
+}
+/* highlight row on hover */
+table.atelier tbody tr.is-overdue {
+    background: rgba(122,45,53,0.06);
+}
+/* overdue rows tinted red */
+table.atelier tbody tr.is-overdue:hover {
+    background: rgba(122,45,53,0.1);
+}
 
 /* ---- Page shell (title area used on costumes / rentals) ---- */
 .page {
@@ -992,9 +992,9 @@ table.atelier {
     padding: 1rem;
 }
 
-    .modal-overlay.is-open {
-        display: flex;
-    }
+.modal-overlay.is-open {
+    display: flex;
+}
 /* JS adds this class to show it */
 
 /* The white dialog box in the middle */
@@ -1016,11 +1016,11 @@ table.atelier {
     margin: 0 auto 1rem;
 }
 
-    .modal__icon img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
+.modal__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 
 .modal__title {
     font-family: var(--serif);
@@ -1040,9 +1040,9 @@ table.atelier {
     justify-content: center;
 }
 
-    .modal__actions .btn {
-        flex: 1;
-    }
+.modal__actions .btn {
+    flex: 1;
+}
 
 /* ---- Extra modal styles for costume management ---- */
 .modal--wide {
@@ -1063,9 +1063,9 @@ table.atelier {
     transition: color 0.2s;
 }
 
-    .modal__close:hover {
-        color: var(--emerald);
-    }
+.modal__close:hover {
+    color: var(--emerald);
+}
 
 #formModal .modal, #filtersModal .modal {
     text-align: left;
@@ -1081,9 +1081,9 @@ table.atelier {
     border: 1px solid var(--burgundy);
 }
 
-    .btn--danger:hover {
-        background: var(--burgundy-light);
-    }
+.btn--danger:hover {
+    background: var(--burgundy-light);
+}
 
 .btn--danger-outline {
     background: transparent;
@@ -1091,9 +1091,9 @@ table.atelier {
     border: 1px solid var(--burgundy);
 }
 
-    .btn--danger-outline:hover {
-        background: rgba(122,45,53,0.08);
-    }
+.btn--danger-outline:hover {
+    background: rgba(122,45,53,0.08);
+}
 
 /* A horizontal row of fields (for the add/edit form) */
 .field-row-h {
@@ -1101,10 +1101,10 @@ table.atelier {
     gap: 1rem;
 }
 
-    .field-row-h .field {
-        flex: 1 1 0;
-        min-width: 0;
-    }
+.field-row-h .field {
+    flex: 1 1 0;
+    min-width: 0;
+}
 
 /* Costume details modal layout (image + info side by side) */
 .details {
@@ -1127,22 +1127,22 @@ table.atelier {
     position: relative;
     overflow: hidden;
 }
-    /* A fine double gold frame inset inside the image */
-    .details-image::before {
-        content: "";
-        position: absolute;
-        inset: 0.9rem;
-        border: 1px solid rgba(216,193,154,0.45);
-        border-radius: 2px;
-    }
+/* A fine double gold frame inset inside the image */
+.details-image::before {
+    content: "";
+    position: absolute;
+    inset: 0.9rem;
+    border: 1px solid rgba(216,193,154,0.45);
+    border-radius: 2px;
+}
 
-    .details-image::after {
-        content: "";
-        position: absolute;
-        inset: 1.3rem;
-        border: 1px solid rgba(216,193,154,0.18);
-        border-radius: 2px;
-    }
+.details-image::after {
+    content: "";
+    position: absolute;
+    inset: 1.3rem;
+    border: 1px solid rgba(216,193,154,0.18);
+    border-radius: 2px;
+}
 /* Decorative gold corner ticks */
 .details-image__corner {
     position: absolute;
@@ -1193,10 +1193,10 @@ table.atelier {
     z-index: 1;
 }
 
-    .details-image__mono i {
-        font-style: italic;
-        color: var(--gold);
-    }
+.details-image__mono i {
+    font-style: italic;
+    color: var(--gold);
+}
 /* A small caption under the monogram */
 .details-image__caption {
     font-family: var(--serif);
@@ -1241,25 +1241,25 @@ table.atelier {
     font-size: 0.9rem;
 }
 
-    .details-row dt {
-        color: #9a948a;
-        letter-spacing: 0.5px;
-    }
+.details-row dt {
+    color: #9a948a;
+    letter-spacing: 0.5px;
+}
 
-    .details-row dd {
-        color: var(--charcoal);
-        font-family: var(--serif);
-        font-size: 1.05rem;
-    }
+.details-row dd {
+    color: var(--charcoal);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+}
 
 .details-actions {
     display: flex;
     gap: 0.8rem;
 }
 
-    .details-actions .btn {
-        flex: 1;
-    }
+.details-actions .btn {
+    flex: 1;
+}
 
 @media (max-width: 600px) {
     .details {
@@ -1277,9 +1277,9 @@ table.atelier {
     gap: 0.5rem;
 }
 
-    .field-with-btn select {
-        flex: 1;
-    }
+.field-with-btn select {
+    flex: 1;
+}
 
 .field-add-btn {
     white-space: nowrap;
@@ -1372,12 +1372,12 @@ table.atelier {
     align-items: center;
     justify-content: center;
 }
-    /* The GA monogram logo inside the footer flourish */
-    .wax-seal img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
+/* The GA monogram logo inside the footer flourish */
+.wax-seal img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 
 .atelier-foot__quote {
     font-family: var(--serif);
@@ -1399,9 +1399,9 @@ table.atelier {
     text-align: center;
 }
 
-    .catalogue-hero .page__eyebrow {
-        color: var(--gold-deep);
-    }
+.catalogue-hero .page__eyebrow {
+    color: var(--gold-deep);
+}
 
 .catalogue-hero__title {
     font-size: 3.2rem;
@@ -1461,14 +1461,14 @@ table.atelier {
     transition: all 0.2s;
 }
 
-    .filter-tab:hover {
-        color: var(--gold-deep);
-    }
-    /* The currently selected tab: filled emerald pill */
-    .filter-tab.is-active {
-        background: var(--emerald);
-        color: var(--gold-light);
-    }
+.filter-tab:hover {
+    color: var(--gold-deep);
+}
+/* The currently selected tab: filled emerald pill */
+.filter-tab.is-active {
+    background: var(--emerald);
+    color: var(--gold-light);
+}
 
 /* Right side of the filter bar: search + Filters button */
 .filter-right {
@@ -1501,11 +1501,11 @@ table.atelier {
     background: #fff;
 }
 
-    .filter-search input:focus {
-        outline: none;
-        border-color: var(--gold);
-        box-shadow: 0 0 0 3px rgba(201,165,106,0.15);
-    }
+.filter-search input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,165,106,0.15);
+}
 
 /* The "Filters" button */
 .filter-btn {
@@ -1520,10 +1520,10 @@ table.atelier {
     transition: all 0.2s;
 }
 
-    .filter-btn:hover {
-        border-color: var(--gold);
-        color: var(--gold-deep);
-    }
+.filter-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-deep);
+}
 
 /* The grid of costume cards: auto-fit as many as fit per row */
 .costume-grid {
@@ -1541,14 +1541,14 @@ table.atelier {
     transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 
-    .costume-card:hover {
-        transform: translateY(-6px); /* lift on hover */
-        box-shadow: var(--shadow-lift);
-    }
-        /* The faint "GA" placeholder drifts up gently as the card lifts */
-        .costume-card:hover .costume-card__placeholder {
-            transform: scale(1.08);
-        }
+.costume-card:hover {
+    transform: translateY(-6px); /* lift on hover */
+    box-shadow: var(--shadow-lift);
+}
+/* The faint "GA" placeholder drifts up gently as the card lifts */
+.costume-card:hover .costume-card__placeholder {
+    transform: scale(1.08);
+}
 
 .costume-card__placeholder {
     transition: transform 0.5s var(--ease);
@@ -1563,15 +1563,15 @@ table.atelier {
     justify-content: center;
     border-bottom: 1px solid var(--gold);
 }
-    /* A thin gold frame inset inside the image area (museum placard feel) */
-    .costume-card__image::before {
-        content: "";
-        position: absolute;
-        inset: 0.9rem;
-        border: 1px solid rgba(216,193,154,0.25);
-        border-radius: 2px;
-        pointer-events: none;
-    }
+/* A thin gold frame inset inside the image area (museum placard feel) */
+.costume-card__image::before {
+    content: "";
+    position: absolute;
+    inset: 0.9rem;
+    border: 1px solid rgba(216,193,154,0.25);
+    border-radius: 2px;
+    pointer-events: none;
+}
 /* The faint "GA" monogram standing in for a photo */
 .costume-card__placeholder {
     font-family: var(--serif);
@@ -1580,17 +1580,17 @@ table.atelier {
     letter-spacing: 3px;
     position: relative;
 }
-    /* A small decorative line under the monogram */
-    .costume-card__placeholder::after {
-        content: "";
-        position: absolute;
-        left: 50%;
-        bottom: -0.7rem;
-        width: 34px;
-        height: 1px;
-        background: rgba(216,193,154,0.4);
-        transform: translateX(-50%);
-    }
+/* A small decorative line under the monogram */
+.costume-card__placeholder::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.7rem;
+    width: 34px;
+    height: 1px;
+    background: rgba(216,193,154,0.4);
+    transform: translateX(-50%);
+}
 /* The status badge sits in the top-left corner of the image */
 .costume-card__badge {
     position: absolute;
@@ -1616,10 +1616,10 @@ table.atelier {
     transition: all 0.2s;
 }
 
-    .costume-card__heart:hover {
-        background: #fff;
-        transform: scale(1.1);
-    }
+.costume-card__heart:hover {
+    background: #fff;
+    transform: scale(1.1);
+}
 
 /* Card text area */
 .costume-card__body {
@@ -1733,9 +1733,9 @@ table.atelier {
     cursor: default;
 }
 
-    .cal2-cell:hover {
-        border-color: rgba(201,165,106,0.4);
-    }
+.cal2-cell:hover {
+    border-color: rgba(201,165,106,0.4);
+}
 
 .cal2-cell--empty {
     background: transparent;
@@ -1757,17 +1757,17 @@ table.atelier {
     background: rgba(184,138,68,0.14);
 }
 
-    .cal2-cell--reserved .cal2-num {
-        color: var(--gold-deep);
-    }
+.cal2-cell--reserved .cal2-num {
+    color: var(--gold-deep);
+}
 /* Overdue: soft burgundy fill */
 .cal2-cell--overdue {
     background: rgba(122,45,53,0.12);
 }
 
-    .cal2-cell--overdue .cal2-num {
-        color: var(--danger);
-    }
+.cal2-cell--overdue .cal2-num {
+    color: var(--danger);
+}
 
 /* ---- Two-column layout: hire form | rentals table ---- */
 .reservations__grid {
@@ -1786,13 +1786,13 @@ table.atelier {
     gap: 0;
 }
 
-    .field-row .field {
-        width: 100%;
-    }
+.field-row .field {
+    width: 100%;
+}
 
-        .field-row .field input {
-            width: 100%;
-        }
+.field-row .field input {
+    width: 100%;
+}
 /* ---- Cost summary box ---- */
 .cost-summary {
     background: var(--ivory);
@@ -1824,9 +1824,9 @@ table.atelier {
     color: var(--burgundy);
 }
 
-    .return-btn:hover {
-        border-bottom-color: var(--burgundy);
-    }
+.return-btn:hover {
+    border-bottom-color: var(--burgundy);
+}
 
 /* ============================================================
    RESPONSIVE: adjust for smaller screens
@@ -1933,26 +1933,26 @@ table.atelier {
     transition: background 0.22s var(--ease), color 0.22s var(--ease);
 }
 
-    .sidebar__link:hover {
-        background: rgba(201,165,106,0.10);
-        color: #fff;
-    }
-    /* The active page: a soft gold panel with a bright gold edge */
-    .sidebar__link.is-active {
-        background: rgba(201,165,106,0.16);
-        color: var(--gold-light);
-    }
+.sidebar__link:hover {
+    background: rgba(201,165,106,0.10);
+    color: #fff;
+}
+/* The active page: a soft gold panel with a bright gold edge */
+.sidebar__link.is-active {
+    background: rgba(201,165,106,0.16);
+    color: var(--gold-light);
+}
 
-        .sidebar__link.is-active::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 18%;
-            height: 64%;
-            width: 3px;
-            border-radius: 3px;
-            background: var(--gold);
-        }
+.sidebar__link.is-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    height: 64%;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--gold);
+}
 /* The little glyph in front of each link */
 .sidebar__icon {
     font-size: 1.05rem;
@@ -2032,10 +2032,10 @@ table.atelier {
     flex-shrink: 0;
 }
 
-    .sidebar__logout:hover {
-        opacity: 1;
-        color: #fff;
-    }
+.sidebar__logout:hover {
+    opacity: 1;
+    color: #fff;
+}
 
 /* ---- The content column on the right ---- */
 .content {
@@ -2115,10 +2115,10 @@ table.atelier {
     line-height: 1.08;
 }
 
-    .hero-banner__welcome span {
-        color: var(--gold-light);
-        font-style: italic;
-    }
+.hero-banner__welcome span {
+    color: var(--gold-light);
+    font-style: italic;
+}
 
 .hero-banner__sub {
     color: var(--ivory-warm);
@@ -2151,10 +2151,10 @@ table.atelier {
     transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
-    .stat-card:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow-lift);
-    }
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+}
 
 .stat-card__value {
     font-family: var(--serif);
@@ -2198,11 +2198,11 @@ table.atelier {
     transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
 }
 
-    .action-card:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow-lift);
-        border-color: var(--gold);
-    }
+.action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--gold);
+}
 
 .action-card__icon {
     width: 40px;
@@ -2251,30 +2251,30 @@ table.atelier {
     min-width: 220px;
 }
 
-    .toolbar__search span {
-        position: absolute;
-        left: 0.9rem;
-        top: 50%;
-        transform: translateY(-50%);
-        opacity: 0.5;
-        font-size: 0.9rem;
-    }
+.toolbar__search span {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+    font-size: 0.9rem;
+}
 
-    .toolbar__search input {
-        width: 100%;
-        padding: 0.7rem 1rem 0.7rem 2.4rem;
-        border: 1px solid #e0d9cb;
-        border-radius: 30px;
-        font-family: var(--sans);
-        font-size: 0.9rem;
-        background: #fffdf9;
-    }
+.toolbar__search input {
+    width: 100%;
+    padding: 0.7rem 1rem 0.7rem 2.4rem;
+    border: 1px solid #e0d9cb;
+    border-radius: 30px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    background: #fffdf9;
+}
 
-        .toolbar__search input:focus {
-            outline: none;
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(201,165,106,0.15);
-        }
+.toolbar__search input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,165,106,0.15);
+}
 
 .toolbar select {
     padding: 0.7rem 2.4rem 0.7rem 1rem;
@@ -2291,11 +2291,11 @@ table.atelier {
     cursor: pointer;
 }
 
-    .toolbar select:focus {
-        outline: none;
-        border-color: var(--gold);
-        box-shadow: 0 0 0 3px rgba(201,165,106,0.15);
-    }
+.toolbar select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,165,106,0.15);
+}
 
 .toolbar__count {
     margin-left: auto;
@@ -2305,10 +2305,10 @@ table.atelier {
     white-space: nowrap;
 }
 
-    .toolbar__count b {
-        color: var(--emerald);
-        font-weight: 600;
-    }
+.toolbar__count b {
+    color: var(--emerald);
+    font-weight: 600;
+}
 /* "+ Add Costume" sits at the far right of the toolbar */
 .toolbar .btn {
     padding: 0.7rem 1.3rem;
@@ -2340,14 +2340,14 @@ table.atelier {
     transition: all 0.2s;
 }
 
-    .res-tab:hover {
-        color: var(--gold-deep);
-    }
+.res-tab:hover {
+    color: var(--gold-deep);
+}
 
-    .res-tab.is-active {
-        background: var(--emerald);
-        color: var(--gold-light);
-    }
+.res-tab.is-active {
+    background: var(--emerald);
+    color: var(--gold-light);
+}
 
 /* ============================================================
    RESPONSIVE — the sidebar collapses to a top strip on narrow
@@ -2481,18 +2481,18 @@ table.atelier {
     background: var(--gold);
 }
 
-    .login-figure__neck::before {
-        content: "";
-        position: absolute;
-        top: -14px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 26px;
-        height: 26px;
-        border: 1.5px solid var(--gold);
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(201,165,106,0.18), transparent 70%);
-    }
+.login-figure__neck::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,165,106,0.18), transparent 70%);
+}
 /* A few vertical "seam" lines on the skirt */
 .login-figure__seam {
     position: absolute;
@@ -2571,28 +2571,28 @@ table.atelier th:nth-child(4) {
     position: relative;
     transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
-    /* The gold chevron on the right. */
-    .dd__button::after {
-        content: "";
-        position: absolute;
-        right: 1rem;
-        top: 50%;
-        width: 9px;
-        height: 9px;
-        border-right: 1.5px solid var(--gold-deep);
-        border-bottom: 1.5px solid var(--gold-deep);
-        transform: translateY(-65%) rotate(45deg);
-        transition: transform 0.2s var(--ease);
-    }
+/* The gold chevron on the right. */
+.dd__button::after {
+    content: "";
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-right: 1.5px solid var(--gold-deep);
+    border-bottom: 1.5px solid var(--gold-deep);
+    transform: translateY(-65%) rotate(45deg);
+    transition: transform 0.2s var(--ease);
+}
 
 .dd.is-open .dd__button {
     border-color: var(--gold);
     box-shadow: 0 0 0 3px rgba(201,165,106,0.15);
 }
 
-    .dd.is-open .dd__button::after {
-        transform: translateY(-35%) rotate(-135deg); /* flip the chevron up */
-    }
+.dd.is-open .dd__button::after {
+    transform: translateY(-35%) rotate(-135deg); /* flip the chevron up */
+}
 
 /* The dropdown menu panel. */
 .dd__menu {
@@ -2640,25 +2640,25 @@ table.atelier th:nth-child(4) {
     transition: background 0.15s var(--ease), color 0.15s var(--ease);
 }
 
-    .dd__option:hover {
-        background: var(--ivory-warm);
-        color: var(--gold-deep);
-    }
-    /* The currently chosen option: soft gold fill + a tick. */
-    .dd__option.is-selected {
-        background: rgba(201,165,106,0.14);
-        color: var(--gold-deep);
-        position: relative;
-        padding-right: 1.8rem;
-    }
+.dd__option:hover {
+    background: var(--ivory-warm);
+    color: var(--gold-deep);
+}
+/* The currently chosen option: soft gold fill + a tick. */
+.dd__option.is-selected {
+    background: rgba(201,165,106,0.14);
+    color: var(--gold-deep);
+    position: relative;
+    padding-right: 1.8rem;
+}
 
-        .dd__option.is-selected::after {
-            content: "✓";
-            position: absolute;
-            right: 0.7rem;
-            color: var(--gold-deep);
-            font-size: 0.8rem;
-        }
+.dd__option.is-selected::after {
+    content: "✓";
+    position: absolute;
+    right: 0.7rem;
+    color: var(--gold-deep);
+    font-size: 0.8rem;
+}
 
 /* Inside a form field, the button fills the width and squares off
    to match our other inputs (not a pill). */
@@ -2689,15 +2689,15 @@ table.atelier th:nth-child(4) {
     font-size: 0.85rem;
 }
 
-    .login-panel__links a {
-        color: var(--gold-deep);
-        border-bottom: 1px solid transparent;
-        transition: border-bottom-color 0.2s var(--ease);
-    }
+.login-panel__links a {
+    color: var(--gold-deep);
+    border-bottom: 1px solid transparent;
+    transition: border-bottom-color 0.2s var(--ease);
+}
 
-        .login-panel__links a:hover {
-            border-bottom-color: var(--gold);
-        }
+.login-panel__links a:hover {
+    border-bottom-color: var(--gold);
+}
 
 .login-panel__divider {
     color: #9a948a;
@@ -2717,32 +2717,32 @@ input::-ms-clear {
     font-size: 0;
 }
 
-    .password-toggle svg {
-        width: 20px;
-        height: 20px;
-        stroke: currentColor;
-    }
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+}
 
-    .password-toggle:hover {
-        color: var(--emerald);
-    }
+.password-toggle:hover {
+    color: var(--emerald);
+}
 
-    /* Show the correct icon based on state */
-    .password-toggle .icon-eye {
-        display: inline-block;
-    }
+/* Show the correct icon based on state */
+.password-toggle .icon-eye {
+    display: inline-block;
+}
 
-    .password-toggle .icon-eye-off {
-        display: none;
-    }
+.password-toggle .icon-eye-off {
+    display: none;
+}
 
-    .password-toggle.is-showing .icon-eye {
-        display: none;
-    }
+.password-toggle.is-showing .icon-eye {
+    display: none;
+}
 
-    .password-toggle.is-showing .icon-eye-off {
-        display: inline-block;
-    }
+.password-toggle.is-showing .icon-eye-off {
+    display: inline-block;
+}
 
 /* Register variant: footer sits tight under the sign-in link */
 .login-panel--top .login-panel__footer {
@@ -2763,18 +2763,18 @@ input::-ms-clear {
     padding-top: 2.2rem;
 }
 
-    .modal--form .modal__title,
-    .modal--form .modal__text {
-        text-align: center;
-    }
+.modal--form .modal__title,
+.modal--form .modal__text {
+    text-align: center;
+}
 
-    .modal--form .modal__text {
-        margin: 0.5rem 0 1.5rem;
-    }
+.modal--form .modal__text {
+    margin: 0.5rem 0 1.5rem;
+}
 
-    .modal--form form {
-        margin-top: 0.3rem;
-    }
+.modal--form form {
+    margin-top: 0.3rem;
+}
 
 .forgot-step[hidden] {
     display: none;
@@ -2822,20 +2822,20 @@ input::-ms-clear {
     transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease);
 }
 
-    .chat-bubble:hover {
-        transform: translateY(-2px);
-        color: #fff;
-        box-shadow: 0 14px 36px rgba(7, 27, 23, 0.45), 0 0 0 5px rgba(201, 165, 106, 0.14);
-    }
+.chat-bubble:hover {
+    transform: translateY(-2px);
+    color: #fff;
+    box-shadow: 0 14px 36px rgba(7, 27, 23, 0.45), 0 0 0 5px rgba(201, 165, 106, 0.14);
+}
 
-    .chat-bubble svg {
-        width: 26px;
-        height: 26px;
-    }
+.chat-bubble svg {
+    width: 26px;
+    height: 26px;
+}
 
-    .chat-bubble.is-hidden {
-        display: none;
-    }
+.chat-bubble.is-hidden {
+    display: none;
+}
 
 /* ---- the panel ---- */
 .chat-panel {
@@ -2856,10 +2856,10 @@ input::-ms-clear {
     overflow: hidden;
 }
 
-    .chat-panel.is-open {
-        display: flex;
-        animation: chat-in 0.28s var(--ease);
-    }
+.chat-panel.is-open {
+    display: flex;
+    animation: chat-in 0.28s var(--ease);
+}
 
 @keyframes chat-in {
     from {
@@ -2885,17 +2885,17 @@ input::-ms-clear {
     position: relative;
 }
 
-    /* a thin gold line along the top edge for the museum placard feel */
-    .chat-panel__head::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(90deg, transparent, var(--gold), transparent);
-        opacity: 0.8;
-    }
+/* a thin gold line along the top edge for the museum placard feel */
+.chat-panel__head::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.8;
+}
 
 .chat-panel__brand {
     display: flex;
@@ -2919,10 +2919,10 @@ input::-ms-clear {
     letter-spacing: 1px;
 }
 
-    .chat-panel__mark i {
-        font-style: italic;
-        color: var(--gold);
-    }
+.chat-panel__mark i {
+    font-style: italic;
+    color: var(--gold);
+}
 
 .chat-panel__title {
     font-family: var(--serif);
@@ -2952,9 +2952,9 @@ input::-ms-clear {
     transition: color 0.2s;
 }
 
-    .chat-panel__close:hover {
-        color: #fff;
-    }
+.chat-panel__close:hover {
+    color: #fff;
+}
 
 /* ---- the scrolling message area ---- */
 .chat-panel__messages {
@@ -2967,14 +2967,14 @@ input::-ms-clear {
     background: var(--ivory);
 }
 
-    /* a faint page texture on the messages area */
-    .chat-panel__messages::before {
-        content: "";
-        position: sticky;
-        top: 0;
-        height: 0;
-        pointer-events: none;
-    }
+/* a faint page texture on the messages area */
+.chat-panel__messages::before {
+    content: "";
+    position: sticky;
+    top: 0;
+    height: 0;
+    pointer-events: none;
+}
 
 /* ---- "Today" divider ---- */
 .chat-divider {
@@ -3004,9 +3004,9 @@ input::-ms-clear {
     padding: 0.4rem 0.6rem 1rem;
 }
 
-    .chat-welcome.is-hidden {
-        display: none;
-    }
+.chat-welcome.is-hidden {
+    display: none;
+}
 
 .chat-welcome__sparkle {
     color: var(--gold);
@@ -3023,10 +3023,10 @@ input::-ms-clear {
     margin-bottom: 0.4rem;
 }
 
-    .chat-welcome__title em {
-        font-style: italic;
-        color: var(--gold-deep);
-    }
+.chat-welcome__title em {
+    font-style: italic;
+    color: var(--gold-deep);
+}
 
 .chat-welcome__sub {
     font-size: 0.88rem;
@@ -3055,11 +3055,11 @@ input::-ms-clear {
     letter-spacing: 0.3px;
 }
 
-    .chat-chip:hover {
-        border-color: var(--gold);
-        background: rgba(201, 165, 106, 0.08);
-        color: var(--gold-deep);
-    }
+.chat-chip:hover {
+    border-color: var(--gold);
+    background: rgba(201, 165, 106, 0.08);
+    color: var(--gold-deep);
+}
 
 /* ---- one message (user or bot) ---- */
 .chat-msg {
@@ -3094,9 +3094,9 @@ input::-ms-clear {
     align-self: flex-end;
 }
 
-    .chat-msg__avatar i {
-        font-style: italic;
-    }
+.chat-msg__avatar i {
+    font-style: italic;
+}
 
 /* the bubble + timestamp stack */
 .chat-msg__body {
@@ -3171,13 +3171,13 @@ input::-ms-clear {
     animation: chat-dot 1.2s infinite;
 }
 
-    .chat-dot:nth-child(2) {
-        animation-delay: 0.2s;
-    }
+.chat-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
 
-    .chat-dot:nth-child(3) {
-        animation-delay: 0.4s;
-    }
+.chat-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
 
 @keyframes chat-dot {
     0%, 60%, 100% {
@@ -3196,10 +3196,10 @@ input::-ms-clear {
     margin-top: 0.5rem;
 }
 
-    .chat-confirm .btn {
-        padding: 0.55rem 1rem;
-        font-size: 0.7rem;
-    }
+.chat-confirm .btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.7rem;
+}
 
 /* ---- input footer ---- */
 .chat-panel__form {
@@ -3212,16 +3212,16 @@ input::-ms-clear {
     position: relative;
 }
 
-    /* thin gold line above the footer */
-    .chat-panel__form::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 1rem;
-        right: 1rem;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(201, 165, 106, 0.5), transparent);
-    }
+/* thin gold line above the footer */
+.chat-panel__form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    right: 1rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 165, 106, 0.5), transparent);
+}
 
 .chat-panel__attach {
     width: 36px;
@@ -3238,15 +3238,15 @@ input::-ms-clear {
     transition: color 0.2s, background 0.2s;
 }
 
-    .chat-panel__attach:hover {
-        color: var(--gold-deep);
-        background: rgba(201, 165, 106, 0.08);
-    }
+.chat-panel__attach:hover {
+    color: var(--gold-deep);
+    background: rgba(201, 165, 106, 0.08);
+}
 
-    .chat-panel__attach svg {
-        width: 18px;
-        height: 18px;
-    }
+.chat-panel__attach svg {
+    width: 18px;
+    height: 18px;
+}
 
 .chat-panel__form input {
     flex: 1;
@@ -3260,11 +3260,11 @@ input::-ms-clear {
     min-width: 0;
 }
 
-    .chat-panel__form input:focus {
-        outline: none;
-        border-color: var(--gold);
-        box-shadow: 0 0 0 3px rgba(201, 165, 106, 0.15);
-    }
+.chat-panel__form input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 165, 106, 0.15);
+}
 
 .chat-panel__send {
     width: 40px;
@@ -3281,21 +3281,21 @@ input::-ms-clear {
     transition: all 0.2s var(--ease);
 }
 
-    .chat-panel__send:hover:not(:disabled) {
-        background: var(--emerald-deep);
-        color: #fff;
-        transform: translateX(1px);
-    }
+.chat-panel__send:hover:not(:disabled) {
+    background: var(--emerald-deep);
+    color: #fff;
+    transform: translateX(1px);
+}
 
-    .chat-panel__send:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
+.chat-panel__send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
-    .chat-panel__send svg {
-        width: 16px;
-        height: 16px;
-    }
+.chat-panel__send svg {
+    width: 16px;
+    height: 16px;
+}
 
 /* ---- smaller screens: panel takes full width ---- */
 @media (max-width: 520px) {
@@ -3345,31 +3345,31 @@ input::-ms-clear {
     border: 1px solid rgba(201, 165, 106, 0.3);
 }
 
-    .chat-table thead th {
-        background: var(--emerald);
-        color: var(--gold-light);
-        font-family: var(--sans);
-        font-weight: 500;
-        font-size: 0.68rem;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        text-align: left;
-        padding: 0.5rem 0.65rem;
-    }
+.chat-table thead th {
+    background: var(--emerald);
+    color: var(--gold-light);
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.5rem 0.65rem;
+}
 
-    .chat-table tbody td {
-        padding: 0.5rem 0.65rem;
-        border-bottom: 1px solid rgba(201, 165, 106, 0.18);
-        color: var(--charcoal);
-    }
+.chat-table tbody td {
+    padding: 0.5rem 0.65rem;
+    border-bottom: 1px solid rgba(201, 165, 106, 0.18);
+    color: var(--charcoal);
+}
 
-    .chat-table tbody tr:last-child td {
-        border-bottom: none;
-    }
+.chat-table tbody tr:last-child td {
+    border-bottom: none;
+}
 
-    .chat-table tbody tr:nth-child(even) {
-        background: rgba(201, 165, 106, 0.04);
-    }
+.chat-table tbody tr:nth-child(even) {
+    background: rgba(201, 165, 106, 0.04);
+}
 
 /* lists rendered from the AI's markdown */
 .chat-list {
@@ -3378,21 +3378,21 @@ input::-ms-clear {
     list-style: none;
 }
 
-    .chat-list li {
-        position: relative;
-        padding-left: 0.9rem;
-        margin: 0.2rem 0;
-        line-height: 1.45;
-    }
+.chat-list li {
+    position: relative;
+    padding-left: 0.9rem;
+    margin: 0.2rem 0;
+    line-height: 1.45;
+}
 
-        /* gold bullet instead of the default disc */
-        .chat-list li::before {
-            content: "\2022"; /* • */
-            position: absolute;
-            left: 0;
-            color: var(--gold);
-            font-weight: 700;
-        }
+/* gold bullet instead of the default disc */
+.chat-list li::before {
+    content: "\2022"; /* • */
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+}
 
 /* bold + italic in the AI's replies */
 .chat-msg--bot .chat-msg__bubble strong {
@@ -3453,9 +3453,9 @@ input::-ms-clear {
     border-top-left-radius: var(--radius-lg);
 }
 
-    .chat-panel__resize:hover {
-        opacity: 1;
-    }
+.chat-panel__resize:hover {
+    opacity: 1;
+}
 
 /* hide the resize handle while maximized (nothing to resize) */
 .chat-panel.is-maximized .chat-panel__resize {
@@ -3488,20 +3488,20 @@ input::-ms-clear {
     transition: color 0.2s, background 0.2s;
 }
 
-    .chat-panel__icon-btn:hover {
-        color: #fff;
-        background: rgba(201, 165, 106, 0.12);
-    }
+.chat-panel__icon-btn:hover {
+    color: #fff;
+    background: rgba(201, 165, 106, 0.12);
+}
 
-    .chat-panel__icon-btn svg {
-        width: 16px;
-        height: 16px;
-    }
+.chat-panel__icon-btn svg {
+    width: 16px;
+    height: 16px;
+}
 
-    /* show the right icon based on current state */
-    .chat-panel__icon-btn .icon-restore {
-        display: none;
-    }
+/* show the right icon based on current state */
+.chat-panel__icon-btn .icon-restore {
+    display: none;
+}
 
 .chat-panel.is-maximized .chat-panel__icon-btn .icon-maximize {
     display: none;
@@ -3523,15 +3523,15 @@ input::-ms-clear {
     animation: none; /* no slide-in on maximize */
 }
 
-    /* when maximized, make the message area wider and the table
-       breathe more so there is no horizontal scroll */
-    .chat-panel.is-maximized .chat-panel__messages {
-        padding: 1.5rem 2rem;
-    }
+/* when maximized, make the message area wider and the table
+   breathe more so there is no horizontal scroll */
+.chat-panel.is-maximized .chat-panel__messages {
+    padding: 1.5rem 2rem;
+}
 
-    .chat-panel.is-maximized .chat-table {
-        font-size: 0.88rem;
-    }
+.chat-panel.is-maximized .chat-table {
+    font-size: 0.88rem;
+}
 
 /* ============================================================
    COSTUME PHOTOS (Task #15)
@@ -3631,28 +3631,28 @@ input::-ms-clear {
     z-index: 3;
 }
 
-    /* readable status badge: solid ivory pill with a strong gold border
-   and a soft shadow so it reads cleanly on any photo */
-    .costume-card__badge .badge {
-        background: var(--ivory);
-        border: 1px solid rgba(201, 165, 106, 0.6);
-        box-shadow: 0 2px 6px rgba(7, 27, 23, 0.35);
-        font-weight: 600;
-        padding: 0.3rem 0.75rem;
-    }
+/* readable status badge: solid ivory pill with a strong gold border
+and a soft shadow so it reads cleanly on any photo */
+.costume-card__badge .badge {
+    background: var(--ivory);
+    border: 1px solid rgba(201, 165, 106, 0.6);
+    box-shadow: 0 2px 6px rgba(7, 27, 23, 0.35);
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+}
 
-    /* keep the status colour as the text colour, now readable on ivory */
-    .costume-card__badge .badge--available {
-        color: var(--ok);
-    }
+/* keep the status colour as the text colour, now readable on ivory */
+.costume-card__badge .badge--available {
+    color: var(--ok);
+}
 
-    .costume-card__badge .badge--overdue {
-        color: var(--danger);
-    }
+.costume-card__badge .badge--overdue {
+    color: var(--danger);
+}
 
-    .costume-card__badge .badge--onhire {
-        color: var(--gold-deep);
-    }
+.costume-card__badge .badge--onhire {
+    color: var(--gold-deep);
+}
 
 /* details modal photo keeps the double gold frame on top */
 .details-image.has-photo::before,
@@ -3680,12 +3680,12 @@ input::-ms-clear {
     flex-direction: column;
 }
 
-    /* label at the top, input anchored to the bottom so all inputs in
-       the row line up regardless of label height */
-    .field-row-h .field input,
-    .field-row-h .field select {
-        margin-top: auto;
-    }
+/* label at the top, input anchored to the bottom so all inputs in
+   the row line up regardless of label height */
+.field-row-h .field input,
+.field-row-h .field select {
+    margin-top: auto;
+}
 
 /* ============================================================
    COSTUME CARD: STOREROOM LOCATE PIN (Task #18)
@@ -3711,17 +3711,17 @@ input::-ms-clear {
     transition: transform 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-    .costume-card__locate:hover {
-        background: var(--emerald);
-        color: var(--gold-light);
-        border-color: var(--gold);
-        transform: translateY(-1px);
-    }
+.costume-card__locate:hover {
+    background: var(--emerald);
+    color: var(--gold-light);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+}
 
-    .costume-card__locate svg {
-        width: 16px;
-        height: 16px;
-    }
+.costume-card__locate svg {
+    width: 16px;
+    height: 16px;
+}
 
 /* ============================================================
    STOREROOM LOCATION MODAL (Task #18)
@@ -3755,10 +3755,10 @@ input::-ms-clear {
     border: 1px solid rgba(201, 165, 106, 0.3);
 }
 
-    .location-icon svg {
-        width: 22px;
-        height: 22px;
-    }
+.location-icon svg {
+    width: 22px;
+    height: 22px;
+}
 
 .location-head__text {
     text-align: left;
@@ -3785,9 +3785,9 @@ input::-ms-clear {
     border-bottom: 1px solid var(--ivory-warm);
 }
 
-    .location-row:last-child {
-        border-bottom: none;
-    }
+.location-row:last-child {
+    border-bottom: none;
+}
 
 .location-place {
     font-family: var(--serif);
@@ -3888,20 +3888,20 @@ body.role-admin [data-customer-only] {
     transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 
-    .calendar-nav__btn:hover {
-        background: var(--emerald);
-        color: var(--gold-light);
-        border-color: var(--gold);
-    }
+.calendar-nav__btn:hover {
+    background: var(--emerald);
+    color: var(--gold-light);
+    border-color: var(--gold);
+}
 
 /* soft green tint for available days so the "Available" legend makes sense */
 .cal2-cell--available {
     background: rgba(47, 107, 79, 0.08);
 }
 
-    .cal2-cell--available .cal2-num {
-        color: var(--ok);
-    }
+.cal2-cell--available .cal2-num {
+    color: var(--ok);
+}
 
 /* ============================================================
    HIRE FORM: "Booking as" line for customer self-book
@@ -3974,9 +3974,9 @@ body.role-admin [data-customer-only] {
     color: #7a756b;
 }
 
-    .receipt__ref .chat-id {
-        margin-left: 0.3rem;
-    }
+.receipt__ref .chat-id {
+    margin-left: 0.3rem;
+}
 
 /* --- the piece block: little photo + name + guest --- */
 .receipt__piece {
@@ -3997,12 +3997,12 @@ body.role-admin [data-customer-only] {
     border: 1px solid var(--gold);
 }
 
-    .receipt__photo-wrap img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
+.receipt__photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 
 .receipt__photo-fallback {
     position: absolute;
@@ -4015,10 +4015,10 @@ body.role-admin [data-customer-only] {
     font-size: 1.4rem;
 }
 
-    .receipt__photo-fallback i {
-        font-style: italic;
-        color: var(--gold);
-    }
+.receipt__photo-fallback i {
+    font-style: italic;
+    color: var(--gold);
+}
 
 .receipt__piece-info {
     min-width: 0;
@@ -4038,10 +4038,10 @@ body.role-admin [data-customer-only] {
     color: #7a756b;
 }
 
-    .receipt__guest strong {
-        color: var(--charcoal);
-        font-weight: 500;
-    }
+.receipt__guest strong {
+    color: var(--charcoal);
+    font-weight: 500;
+}
 
 /* --- gold hair rule between sections --- */
 .receipt__rule {
@@ -4059,22 +4059,22 @@ body.role-admin [data-customer-only] {
     margin: 0.2rem 0;
 }
 
-    .receipt__grid > div {
-        display: flex;
-        justify-content: space-between;
-        font-size: 0.9rem;
-    }
+.receipt__grid > div {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
 
-    .receipt__grid dt {
-        color: #7a756b;
-        letter-spacing: 0.4px;
-    }
+.receipt__grid dt {
+    color: #7a756b;
+    letter-spacing: 0.4px;
+}
 
-    .receipt__grid dd {
-        color: var(--charcoal);
-        font-family: var(--serif);
-        font-size: 1rem;
-    }
+.receipt__grid dd {
+    color: var(--charcoal);
+    font-family: var(--serif);
+    font-size: 1rem;
+}
 
 /* --- total line --- */
 .receipt__total {
@@ -4154,10 +4154,10 @@ body.role-admin [data-customer-only] {
     outline-offset: -3px;
 }
 
-    .cal2-cell--preview .cal2-num {
-        color: var(--gold-deep);
-        font-weight: 600;
-    }
+.cal2-cell--preview .cal2-num {
+    color: var(--gold-deep);
+    font-weight: 600;
+}
 /* ============================================================
    Collection card: two buttons side by side (Details + Reserve)
    ============================================================ */
@@ -4167,16 +4167,16 @@ body.role-admin [data-customer-only] {
     margin-top: auto; /* stick to the bottom of the card */
 }
 
-    .costume-card__actions .btn {
-        flex: 1;
-        white-space: nowrap;
-        padding: 10px 12px;
-    }
+.costume-card__actions .btn {
+    flex: 1;
+    white-space: nowrap;
+    padding: 10px 12px;
+}
 
-        .costume-card__actions .btn[disabled] {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
+.costume-card__actions .btn[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
 
 /* Details modal: Reserve button sits next to Edit/Delete */
 .details-actions .btn[disabled] {
@@ -4257,12 +4257,12 @@ body.role-admin [data-customer-only] {
     justify-content: center;
 }
 
-    .costume-preview__image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
+.costume-preview__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 /* Monogram fallback shows when the image is missing / fails to load */
 .costume-preview__mono {
     display: none;
@@ -4276,9 +4276,9 @@ body.role-admin [data-customer-only] {
     letter-spacing: 2px;
 }
 
-    .costume-preview__mono i {
-        font-style: italic;
-    }
+.costume-preview__mono i {
+    font-style: italic;
+}
 
 .costume-preview__eyebrow {
     font-family: 'Jost', sans-serif;
@@ -4316,9 +4316,9 @@ body.role-admin [data-customer-only] {
     border-bottom: 1px solid rgba(201, 165, 106, 0.3);
 }
 
-    .costume-preview__meta-row:last-child {
-        border-bottom: none;
-    }
+.costume-preview__meta-row:last-child {
+    border-bottom: none;
+}
 
 .costume-preview__meta-label {
     opacity: 0.7;
@@ -4343,11 +4343,10 @@ body.role-admin [data-customer-only] {
 
 
 /* ============================================================
-   PREVIEW THEME v2 (testing only, do not commit)
-   Editorial frame look on brand palette (emerald, gold, ivory),
-   arched costume frames, label plates, fleur-de-lis dividers.
-   Uses ONLY the class names already in the HTML.
-   Paste at the END of styles.css so these rules win.
+   EDITORIAL THEME (emerald, antique gold, ivory)
+   Top nav, framed hero, fleur-de-lis dividers, framed cards
+   and name plates. Uses only class names already in the HTML,
+   so it sits at the end of the file and overrides the base look.
    ============================================================ */
 
 /* ---- 1. tokens: v2 only adds structural tokens.
@@ -4368,9 +4367,9 @@ body {
     color: var(--charcoal);
 }
 
-    body::before {
-        display: none;
-    }
+body::before {
+    display: none;
+}
 
 /* ---- 2. layout: sidebar becomes a centred top nav ---- */
 .shell {
@@ -4455,10 +4454,10 @@ body {
     color: var(--emerald-deep);
 }
 
-    .sidebar__link:hover::after,
-    .sidebar__link.is-active::after {
-        right: 0;
-    }
+.sidebar__link:hover::after,
+.sidebar__link.is-active::after {
+    right: 0;
+}
 
 .sidebar__profile {
     justify-self: end;
@@ -4497,8 +4496,8 @@ body {
     text-align: center;
     background: transparent;
     border-bottom: none;
-    padding: 2.6rem var(--gutter) 0.6rem;
-    gap: 0.2rem;
+    padding: 0.9rem var(--gutter) 0.4rem;
+    gap: 0;
 }
 
 /* ornament line above the title: ——— ⚜ ——— */
@@ -4512,45 +4511,47 @@ body {
     font-size: 0; /* hide the word, keep only the ornament */
 }
 
-    .topbar__crumb::before,
-    .topbar__crumb::after {
-        content: "";
-        width: clamp(60px, 14vw, 180px);
-        height: 1px;
-        background: var(--gold);
-    }
+.topbar__crumb::before,
+.topbar__crumb::after {
+    content: "";
+    width: clamp(40px, 9vw, 110px);
+    height: 1px;
+    background: var(--gold);
+}
 
 .topbar > div:first-child::before {
     content: var(--fleur);
     display: block;
     color: var(--gold-deep);
-    font-size: 1.3rem;
+    font-size: 0.95rem;
     line-height: 1;
-    margin-bottom: -1.25rem; /* sits on the middle of the rule */
+    margin-bottom: -0.9rem; /* sits on the middle of the rule */
     position: relative;
     z-index: 1;
 }
 
 .topbar__title {
     font-weight: 400;
-    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
     color: var(--emerald);
-    margin-top: 1rem;
+    margin-top: 0.6rem;
+    letter-spacing: 0.01em;
 }
 
 .topbar__date {
     text-align: center;
     font-family: var(--serif);
     font-style: italic;
-    font-size: 1.1rem;
+    font-size: 0.85rem;
     color: var(--ink-soft);
+    margin-top: 0.15rem;
 }
 
 .content__body {
     max-width: 1440px;
     width: 100%;
     margin: 0 auto;
-    padding: 2.6rem var(--gutter) 5rem;
+    padding: 1.6rem var(--gutter) 5rem;
     gap: 3.6rem;
 }
 
@@ -4582,28 +4583,28 @@ body {
     font-size: clamp(2.8rem, 5.5vw, 5rem);
     line-height: 1;
     letter-spacing: -0.01em;
-    color: #FBF3EA;
+    color: var(--ivory);
 }
 
-    .hero-banner__welcome span {
-        color: var(--gold-light);
-        font-style: italic;
-    }
+.hero-banner__welcome span {
+    color: var(--gold-light);
+    font-style: italic;
+}
 
-    /* ——— ⚜ ——— under the welcome */
-    .hero-banner__welcome::after {
-        content: var(--fleur);
-        display: block;
-        width: min(320px, 80%);
-        margin: 1.4rem auto 0;
-        font-size: 1.4rem;
-        font-style: normal;
-        color: var(--gold-light);
-        background: linear-gradient(var(--gold-light), var(--gold-light)) left center / 40% 1px no-repeat, linear-gradient(var(--gold-light), var(--gold-light)) right center / 40% 1px no-repeat;
-    }
+/* ——— ⚜ ——— under the welcome */
+.hero-banner__welcome::after {
+    content: var(--fleur);
+    display: block;
+    width: min(320px, 80%);
+    margin: 1.4rem auto 0;
+    font-size: 1.4rem;
+    font-style: normal;
+    color: var(--gold-light);
+    background: linear-gradient(var(--gold-light), var(--gold-light)) left center / 40% 1px no-repeat, linear-gradient(var(--gold-light), var(--gold-light)) right center / 40% 1px no-repeat;
+}
 
 .hero-banner__sub {
-    color: #F2E6DA;
+    color: var(--ivory-warm);
     margin: 1.4rem auto 0;
     max-width: 44ch;
     font-size: 11.5px;
@@ -4617,70 +4618,14 @@ body {
     justify-content: center;
 }
 
-.hero-banner .btn--primary,
-.hero-banner .btn--ghost {
-    background: transparent;
-    color: #FBF3EA;
-    border: 1px solid rgba(251,243,234,0.85);
-    outline-color: rgba(251,243,234,0.45);
+/* ---- 5. buttons (the look itself is in the BUTTONS block at the end) ---- */
+.btn::after {
+    display: none; /* no sheen sweep */
 }
 
-    .hero-banner .btn--primary:hover,
-    .hero-banner .btn--ghost:hover {
-        background: rgba(251,243,234,0.12);
-        color: #fff;
-    }
-
-/* ---- 5. buttons: ornate double frame ---- */
-.btn {
-    border-radius: 12px;
-    font-family: var(--serif);
-    font-size: 0.95rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    padding: 0.85rem 2rem;
-    outline: 1px solid var(--gold);
-    outline-offset: 3px; /* second line around the button */
-}
-
-    .btn::after {
-        display: none;
-    }
-
-.btn--primary {
-    background: var(--emerald);
-    color: var(--paper);
-    border: 1px solid var(--emerald);
-}
-
-    .btn--primary:hover {
-        background: var(--emerald-deep);
-        color: #fff;
-        box-shadow: none;
-    }
-
-.btn--ghost,
-.btn--outline {
-    background: var(--paper);
-    border: 1px solid var(--gold);
-    color: var(--emerald);
-}
-
-    .btn--ghost:hover,
-    .btn--outline:hover {
-        background: var(--ivory-warm);
-        color: var(--emerald-deep);
-        border-color: var(--emerald);
-    }
-
-/* link-style buttons stay plain */
 .btn--link {
-    outline: none;
     border-radius: 0;
     color: var(--emerald);
-    font-style: italic;
-    letter-spacing: 0.04em;
-    font-size: 1rem;
 }
 
 /* ---- 6. stat cards: framed paper plaques ---- */
@@ -4689,16 +4634,16 @@ body {
     border: 1px solid var(--gold);
     border-left: 1px solid var(--gold);
     border-radius: var(--radius-lg);
-    outline: 1px solid rgba(176,138,94,0.45);
+    outline: 1px solid rgba(201,165,106,0.45);
     outline-offset: -8px; /* inner frame line */
     box-shadow: var(--shadow-card);
     text-align: center;
     padding: 2rem 1.5rem;
 }
 
-    .stat-card:hover {
-        transform: translateY(-3px);
-    }
+.stat-card:hover {
+    transform: translateY(-3px);
+}
 
 .stat-card__value {
     font-weight: 400;
@@ -4720,14 +4665,14 @@ body {
     background: var(--paper);
     border: 1px solid var(--gold);
     border-radius: var(--radius-lg);
-    outline: 1px solid rgba(176,138,94,0.4);
+    outline: 1px solid rgba(201,165,106,0.4);
     outline-offset: -10px;
     box-shadow: var(--shadow-card);
 }
 
-    .panel::before {
-        display: none;
-    }
+.panel::before {
+    display: none;
+}
 
 .panel__head {
     flex-direction: column;
@@ -4737,42 +4682,42 @@ body {
     border-bottom: 1px solid var(--hairline);
 }
 
-    .panel__head h2 {
-        font-weight: 400;
-        font-size: 2rem;
-        color: var(--emerald);
-    }
+.panel__head h2 {
+    font-weight: 400;
+    font-size: 2rem;
+    color: var(--emerald);
+}
 
-        .panel__head h2::before {
-            content: var(--fleur);
-            display: block;
-            font-size: 1.1rem;
-            color: var(--gold-deep);
-            margin-bottom: 0.2rem;
-        }
+.panel__head h2::before {
+    content: var(--fleur);
+    display: block;
+    font-size: 1.1rem;
+    color: var(--gold-deep);
+    margin-bottom: 0.2rem;
+}
 
 table.atelier {
     background: transparent;
     box-shadow: none;
 }
 
-    table.atelier thead th {
-        background: var(--emerald);
-        color: var(--gold-light);
-        font-family: var(--serif);
-        font-size: 0.95rem;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-        text-transform: none;
-    }
+table.atelier thead th {
+    background: var(--emerald);
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: none;
+}
 
-    table.atelier tbody td {
-        border-bottom: 1px solid var(--hairline);
-    }
+table.atelier tbody td {
+    border-bottom: 1px solid var(--hairline);
+}
 
-    table.atelier tbody tr:hover {
-        background: var(--ivory-warm);
-    }
+table.atelier tbody tr:hover {
+    background: var(--ivory-warm);
+}
 
 .badge {
     border-radius: 999px;
@@ -4787,9 +4732,9 @@ table.atelier {
     box-shadow: var(--shadow-card);
 }
 
-    .action-card:hover {
-        border-color: var(--emerald);
-    }
+.action-card:hover {
+    border-color: var(--emerald);
+}
 
 .action-card__icon {
     background: transparent;
@@ -4811,12 +4756,12 @@ table.atelier {
     text-align: center;
 }
 
-    .costume-card:hover {
-        transform: translateY(-4px);
-        box-shadow: none;
-    }
+.costume-card:hover {
+    transform: translateY(-4px);
+    box-shadow: none;
+}
 
-/* the arch: round top corners, small bottom corners */
+/* framed portrait image */
 .costume-card__image {
     height: auto;
     aspect-ratio: 3 / 4;
@@ -4829,9 +4774,9 @@ table.atelier {
     background: linear-gradient(160deg, var(--emerald-light), var(--emerald-deep));
 }
 
-    .costume-card__image::before {
-        display: none;
-    }
+.costume-card__image::before {
+    display: none;
+}
 
 .costume-card__photo {
     transition: transform 1.2s var(--ease);
@@ -4846,13 +4791,6 @@ table.atelier {
     text-align: center;
     position: relative;
     z-index: 4;
-}
-
-/* status badge centred under the arch so the curve does not cut it */
-.costume-card__badge {
-    top: 1.4rem;
-    left: 50%;
-    transform: translateX(-50%);
 }
 
 /* the name plate overlapping the bottom of the arch */
@@ -4885,14 +4823,6 @@ table.atelier {
     color: var(--emerald);
 }
 
-/* smaller buttons inside the cards */
-.costume-card .btn {
-    padding: 0.6rem 0.8rem;
-    font-size: 0.82rem;
-    letter-spacing: 0.08em;
-    outline-offset: 2px;
-}
-
 /* collection toolbar */
 .toolbar {
     background: transparent;
@@ -4907,15 +4837,15 @@ table.atelier {
 .field select,
 .field textarea {
     background: var(--paper);
-    border-color: rgba(176,138,94,0.55);
+    border-color: rgba(201,165,106,0.55);
 }
 
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-        border-color: var(--emerald);
-        box-shadow: 0 0 0 3px rgba(176,138,94,0.18);
-    }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(201,165,106,0.18);
+}
 
 .field label {
     font-family: var(--serif);
@@ -4927,7 +4857,7 @@ table.atelier {
 
 /* ---- 10. modals + chat ---- */
 .modal-overlay {
-    background: rgba(58, 36, 31, 0.55);
+    background: rgba(7, 27, 23, 0.55);
     backdrop-filter: blur(3px);
 }
 
@@ -4935,7 +4865,7 @@ table.atelier {
     background: var(--paper);
     border: 1px solid var(--gold);
     border-top: 1px solid var(--gold);
-    outline: 1px solid rgba(176,138,94,0.45);
+    outline: 1px solid rgba(201,165,106,0.45);
     outline-offset: -10px;
 }
 
@@ -4986,10 +4916,9 @@ table.atelier {
 }
 /* ============================================================
    COSTUME CARD BADGE + BUTTON POLISH
-   Append at end of styles.css.
    ============================================================ */
 
-/* ARCHIVE READY badge: smaller, hairline, top-left (not centered) */
+/* status badge: small hairline label, top-left */
 .costume-card__badge {
     top: 0.75rem !important;
     left: 0.75rem !important;
@@ -4998,41 +4927,29 @@ table.atelier {
     z-index: 3;
 }
 
-    .costume-card__badge .badge {
-        background: rgba(251, 248, 242, 0.95);
-        border: 1px solid rgba(201, 165, 106, 0.5);
-        box-shadow: 0 1px 3px rgba(7, 27, 23, 0.12);
-        font-family: var(--sans);
-        font-weight: 500;
-        font-size: 0.6rem;
-        letter-spacing: 0.22em;
-        padding: 0.25rem 0.6rem;
-        border-radius: 2px;
-        text-transform: uppercase;
-    }
+.costume-card__badge .badge {
+    background: rgba(251, 248, 242, 0.95);
+    border: 1px solid rgba(201, 165, 106, 0.5);
+    box-shadow: 0 1px 3px rgba(7, 27, 23, 0.12);
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    text-transform: uppercase;
+}
 
-    .costume-card__badge .badge--available {
-        color: var(--ok);
-    }
+.costume-card__badge .badge--available {
+    color: var(--ok);
+}
 
-    .costume-card__badge .badge--onhire {
-        color: var(--gold-deep);
-    }
+.costume-card__badge .badge--onhire {
+    color: var(--gold-deep);
+}
 
-    .costume-card__badge .badge--overdue {
-        color: var(--danger);
-    }
-
-/* Heart sits top-right, calmer background */
-.costume-card__heart {
-    top: 0.75rem !important;
-    right: 0.75rem !important;
-    width: 30px;
-    height: 30px;
-    background: rgba(251, 248, 242, 0.88);
-    border: 1px solid rgba(201, 165, 106, 0.3);
-    font-size: 0.85rem;
-    box-shadow: 0 1px 3px rgba(7, 27, 23, 0.1);
+.costume-card__badge .badge--overdue {
+    color: var(--danger);
 }
 
 /* Buttons at the bottom of a card: tighter and clearer hierarchy */
@@ -5041,70 +4958,33 @@ table.atelier {
     padding: 0 0.25rem;
 }
 
-    .costume-card__actions .btn {
-        padding: 0.55rem 0.5rem;
-        font-size: 0.7rem;
-        letter-spacing: 0.14em;
-        outline-offset: 2px;
-    }
+.costume-card__actions .btn--outline {
+    background: transparent;
+    border-color: rgba(12, 36, 31, 0.3);
+    color: var(--emerald);
+}
 
-    .costume-card__actions .btn--outline {
-        background: transparent;
-        border-color: rgba(12, 36, 31, 0.3);
-        color: var(--emerald);
-    }
+.costume-card__actions .btn--outline:hover {
+    background: rgba(12, 36, 31, 0.05);
+    border-color: var(--emerald);
+}
 
-        .costume-card__actions .btn--outline:hover {
-            background: rgba(12, 36, 31, 0.05);
-            border-color: var(--emerald);
-        }
+.costume-card__actions .btn--primary {
+    background: var(--emerald);
+    color: var(--gold-light);
+    border-color: var(--emerald);
+}
 
-    .costume-card__actions .btn--primary {
-        background: var(--emerald);
-        color: var(--gold-light);
-        border-color: var(--emerald);
-    }
-
-        .costume-card__actions .btn--primary:hover {
-            background: var(--emerald-deep);
-            color: #fff;
-        }
+.costume-card__actions .btn--primary:hover {
+    background: var(--emerald-deep);
+    color: #fff;
+}
 
 /* ============================================================
-   HEADER TIGHTEN + BUTTONS REVERT TO ORIGINAL STYLE
-   Append at end of styles.css.
+   BUTTONS: original sans + uppercase look
+   !important is kept on purpose: it beats the older, more
+   specific button rules (toolbar, chat confirm, card actions).
    ============================================================ */
-
-/* ----- Header: pull the page title up, shrink it ----- */
-.topbar {
-    padding: 0.9rem var(--gutter) 0.4rem !important;
-    gap: 0 !important;
-}
-
-    .topbar > div:first-child::before {
-        margin-bottom: -0.9rem !important;
-        font-size: 0.95rem !important;
-    }
-
-.topbar__crumb::before,
-.topbar__crumb::after {
-    width: clamp(40px, 9vw, 110px) !important;
-}
-
-.topbar__title {
-    font-size: clamp(1.5rem, 2.4vw, 1.9rem) !important;
-    margin-top: 0.6rem !important;
-    letter-spacing: 0.01em;
-}
-
-.topbar__date {
-    font-size: 0.85rem !important;
-    margin-top: 0.15rem !important;
-}
-
-.content__body {
-    padding-top: 1.6rem !important;
-}
 
 /* ----- Buttons: revert to the original sans + uppercase look ----- */
 /* Kill the serif + outline frame the v2 block added, keep the shine. */
@@ -5143,10 +5023,10 @@ table.atelier {
     color: var(--charcoal) !important;
 }
 
-    .btn--outline:hover {
-        border-color: var(--gold) !important;
-        color: var(--gold-deep) !important;
-    }
+.btn--outline:hover {
+    border-color: var(--gold) !important;
+    color: var(--gold-deep) !important;
+}
 
 .btn--primary {
     background: var(--emerald) !important;
@@ -5154,11 +5034,11 @@ table.atelier {
     border: 1px solid var(--gold) !important;
 }
 
-    .btn--primary:hover {
-        background: var(--emerald-deep) !important;
-        color: #fff !important;
-        box-shadow: inset 0 0 0 1px var(--gold-light) !important;
-    }
+.btn--primary:hover {
+    background: var(--emerald-deep) !important;
+    color: #fff !important;
+    box-shadow: inset 0 0 0 1px var(--gold-light) !important;
+}
 
 /* Hero buttons on the dark dashboard hero stay outline on dark */
 .hero-banner .btn--primary,
@@ -5168,17 +5048,1295 @@ table.atelier {
     border: 1px solid rgba(251, 248, 242, 0.7) !important;
 }
 
-    .hero-banner .btn--primary:hover,
-    .hero-banner .btn--ghost:hover {
-        background: rgba(201, 165, 106, 0.12) !important;
-        border-color: var(--gold) !important;
-        color: #fff !important;
-        box-shadow: none !important;
-    }
+.hero-banner .btn--primary:hover,
+.hero-banner .btn--ghost:hover {
+    background: rgba(201, 165, 106, 0.12) !important;
+    border-color: var(--gold) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
 
 /* Costume card actions: tighter sizing so they fit the card width */
 .costume-card__actions .btn {
     padding: 0.55rem 0.5rem !important;
     font-size: 0.7rem !important;
     letter-spacing: 0.12em !important;
+}
+
+
+/* ============================================================
+   DASHBOARD FRAME
+   Framed hero, icon stat plaques, centred panel heading,
+   dark action cards, active nav pill. CSS only, no HTML/JS.
+   Paste at the very END of styles.css.
+   Buttons are left exactly as they are now.
+   ============================================================ */
+
+/* ---- nav: emerald pill on the active link, ⚜ under the bar ---- */
+.sidebar { position: sticky; }
+
+.sidebar__link.is-active {
+    background: var(--emerald);
+    color: var(--gold-light);
+    border-radius: 999px;
+    padding: 0.35rem 1.1rem;
+    box-shadow: 0 4px 12px rgba(7, 27, 23, 0.18);
+}
+
+/* small ✦ either side of the active label (replaces the underline) */
+.sidebar__link.is-active::before {
+    content: "\2726";
+    display: inline;
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    font-size: 0.6rem;
+    margin-right: 0.5rem;
+    color: var(--gold);
+}
+
+.sidebar__link.is-active::after {
+    content: "\2726";
+    position: static;
+    height: auto;
+    background: none;
+    font-size: 0.6rem;
+    margin-left: 0.5rem;
+    color: var(--gold);
+}
+
+/* ⚜ sitting on the double rule under the nav (dashboard only:
+   the other pages already have a ⚜ above their page title) */
+.shell:has(.hero-banner) .sidebar::after {
+    content: var(--fleur);
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 55%);
+    padding: 0 0.8rem;
+    background: var(--ivory);
+    color: var(--gold-deep);
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+/* ---- dashboard only: no page title, the hero is the header ---- */
+.content:has(.hero-banner) .topbar { display: none; }
+.content__body:has(.hero-banner) { gap: 2rem; }
+
+/* ---- hero: inset frame instead of full-bleed ---- */
+.hero-banner {
+    margin: 0.6rem 0 0;
+    min-height: clamp(300px, 42vh, 420px);
+    padding: 2.6rem 48% 2.6rem 4%;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    outline: 1px solid rgba(201, 165, 106, 0.55);
+    outline-offset: -10px;
+    box-shadow: 0 18px 40px rgba(7, 27, 23, 0.18);
+    background-position: center 35%;
+}
+
+/* gold corner brackets drawn inside the frame */
+.hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    pointer-events: none;
+    --c: var(--gold-light);
+    background:
+            linear-gradient(var(--c), var(--c)) top left / 28px 1px no-repeat,
+            linear-gradient(var(--c), var(--c)) top left / 1px 28px no-repeat,
+            linear-gradient(var(--c), var(--c)) top right / 28px 1px no-repeat,
+            linear-gradient(var(--c), var(--c)) top right / 1px 28px no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom left / 28px 1px no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom left / 1px 28px no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom right / 28px 1px no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom right / 1px 28px no-repeat;
+}
+
+.hero-banner > * { position: relative; z-index: 1; }
+
+/* ——— ⚜ ——— divider moves under the eyebrow */
+.hero-banner__eyebrow::after,
+.hero-banner__sub::after {
+    content: "\2726";
+    display: block;
+    width: min(260px, 90%);
+    margin: 0.8rem auto 0;
+    font-size: 0.7rem;
+    letter-spacing: 0;
+    color: var(--gold-light);
+    background:
+            linear-gradient(var(--gold), var(--gold)) left center / 44% 1px no-repeat,
+            linear-gradient(var(--gold), var(--gold)) right center / 44% 1px no-repeat;
+}
+
+.hero-banner__welcome::after { display: none; }
+
+/* "Welcome back, Admin." on one line */
+.hero-banner__welcome br { display: none; }
+
+.hero-banner__welcome {
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    color: var(--ivory);
+}
+
+.hero-banner__welcome span { margin-left: 0.25em; }
+
+.hero-banner__welcome span::after {
+    content: ".";
+    font-style: normal;
+}
+
+/* italic serif strapline instead of spaced caps */
+.hero-banner__sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    line-height: 1.4;
+    color: var(--ivory-warm);
+    margin-top: 0.8rem;
+}
+
+.hero-banner__actions { margin-top: 1.6rem; }
+
+/* ---- stat plaques: line icon on top, number, label ---- */
+.stat-row { gap: 1.4rem; }
+
+.stat-card {
+    padding: 1.4rem 1rem 1.2rem;
+}
+
+.stat-card::before {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin: 0 auto 0.5rem;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+/* icons: hanger, dress form, calendar, clock (gold line SVGs) */
+.stat-card:nth-child(1)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B88A44' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6a2 2 0 1 1 2 2c-1 0-2 .7-2 1.6V10l9 6.5a1 1 0 0 1-.6 1.8H3.6a1 1 0 0 1-.6-1.8L12 10'/%3E%3C/svg%3E");
+}
+
+.stat-card:nth-child(2)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B88A44' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='3.5' r='1.3'/%3E%3Cpath d='M9 6h6l-1 4 3 9H7l3-9z'/%3E%3Cpath d='M12 19v3M9 22h6'/%3E%3C/svg%3E");
+}
+
+.stat-card:nth-child(3)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B88A44' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='1.5'/%3E%3Cpath d='M3.5 9.5h17M8 3v4M16 3v4M8 13h2M12 13h2M16 13h1M8 16.5h2M12 16.5h2'/%3E%3C/svg%3E");
+}
+
+.stat-card:nth-child(4)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B88A44' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E");
+}
+
+.stat-card__value { font-size: 2.6rem; line-height: 1.05; }
+
+.stat-card__label {
+    font-style: normal;
+    font-size: 1rem;
+    color: var(--charcoal);
+    margin-top: 0.3rem;
+}
+
+/* ---- panel heading: centred, fleur on top, italic strapline ---- */
+.section-grid { gap: 1.6rem; }
+
+.section-grid .panel { padding: 1.6rem 1.8rem; }
+.section-grid .panel__head { margin-bottom: 0.8rem; padding-bottom: 0.8rem; gap: 0.2rem; }
+
+.content__body:has(.hero-banner) .panel__head h2::after {
+    content: "A glimpse into the atelier\2019s latest activity";
+    display: block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+    margin-top: 0.15rem;
+}
+
+.panel__head .btn--link {
+    font-size: 0.68rem !important;
+    color: var(--gold-deep);
+}
+
+table.atelier thead th {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+table.atelier tbody td {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+}
+
+/* ---- quick actions: dark emerald cards with a gold frame and › ---- */
+.action-stack { gap: 1rem; }
+
+.action-card {
+    position: relative;
+    min-height: 96px;
+    padding: 1.2rem 4rem 1.2rem 1.3rem;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    outline: 1px solid rgba(201, 165, 106, 0.45);
+    outline-offset: -7px;
+    color: var(--ivory);
+    background-color: var(--emerald);
+    background-repeat: no-repeat;
+    box-shadow: 0 10px 24px rgba(7, 27, 23, 0.22);
+    overflow: hidden;
+}
+
+/* each card shows a DIFFERENT close-up from our own photos:
+   the emerald fade on the left keeps the text readable,
+   the photo shows through on the right */
+.action-card:nth-child(1) {   /* Browse Collection: a gown from the archive */
+    background-image:
+            linear-gradient(90deg, var(--emerald) 42%, rgba(12, 36, 31, 0.45) 72%, rgba(12, 36, 31, 0.1)),
+            url("../images/costumes/GA001.png");
+    background-size: 100% 100%, 45% auto;
+    background-position: 0 0, 100% 28%;
+}
+
+.action-card:nth-child(2) {   /* New Reservation: candles and bust on the desk */
+    background-image:
+            linear-gradient(90deg, var(--emerald) 42%, rgba(12, 36, 31, 0.45) 72%, rgba(12, 36, 31, 0.1)),
+            url("../images/atelier-hero.jpg");
+    background-size: 100% 100%, 260% auto;
+    background-position: 0 0, 30% 47%;
+}
+
+.action-card:nth-child(3) {   /* Active Rentals: the costume rail and trunks */
+    background-image:
+            linear-gradient(90deg, var(--emerald) 42%, rgba(12, 36, 31, 0.45) 72%, rgba(12, 36, 31, 0.1)),
+            url("../images/dashboard-hero.jpg");
+    background-size: 100% 100%, 230% auto;
+    background-position: 0 0, 72% 62%;
+}
+
+.action-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-light);
+    box-shadow: 0 14px 30px rgba(7, 27, 23, 0.3);
+}
+
+.action-card__icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    border: none;
+    background: none;
+}
+
+.action-card__title {
+    font-size: 1.3rem;
+    color: var(--ivory);
+    line-height: 1.1;
+}
+
+.action-card__sub {
+    color: var(--gold-light);
+    opacity: 0.8;
+}
+
+/* the › in a gold circle on the right */
+.action-card::after {
+    content: "\203A";
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--gold-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    line-height: 1;
+    padding-bottom: 3px;
+    color: var(--gold-light);
+    transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.action-card:hover::after {
+    background: rgba(201, 165, 106, 0.18);
+    transform: translate(3px, -50%);
+}
+
+/* ---- smaller screens ---- */
+@media (max-width: 900px) {
+    .hero-banner { padding: 2.4rem 8%; }
+    .shell:has(.hero-banner) .sidebar::after { display: none; }
+}
+
+/* ============================================================
+   ORNAMENTS: gold corner flourishes on stat cards and panels,
+   drawn as small inline SVGs (no image files needed).
+   ============================================================ */
+
+/* warm paper colour for the framed boxes (instead of pure white) */
+:root { --paper: #FFFCF6; }
+
+/* four gold corner flourishes, used on stat cards and panels */
+.stat-card,
+.panel {
+    background-color: var(--paper);
+    background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23C9A56A' stroke-width='1.3' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M3 37V11c0-4.5 3.5-8 8-8h26'/%3E%3Cpath d='M9 31V15c0-3.3 2.7-6 6-6h16'/%3E%3Cpath d='M15 15c3-3 7-2 7 1.5S18 21 16 19'/%3E%3Ccircle cx='4.5' cy='4.5' r='1.6' fill='%23C9A56A' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23C9A56A' stroke-width='1.3' stroke-linecap='round'%3E%3Cg transform='translate(40 0) scale(-1 1)'%3E%3Cpath d='M3 37V11c0-4.5 3.5-8 8-8h26'/%3E%3Cpath d='M9 31V15c0-3.3 2.7-6 6-6h16'/%3E%3Cpath d='M15 15c3-3 7-2 7 1.5S18 21 16 19'/%3E%3Ccircle cx='4.5' cy='4.5' r='1.6' fill='%23C9A56A' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23C9A56A' stroke-width='1.3' stroke-linecap='round'%3E%3Cg transform='translate(0 40) scale(1 -1)'%3E%3Cpath d='M3 37V11c0-4.5 3.5-8 8-8h26'/%3E%3Cpath d='M9 31V15c0-3.3 2.7-6 6-6h16'/%3E%3Cpath d='M15 15c3-3 7-2 7 1.5S18 21 16 19'/%3E%3Ccircle cx='4.5' cy='4.5' r='1.6' fill='%23C9A56A' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23C9A56A' stroke-width='1.3' stroke-linecap='round'%3E%3Cg transform='translate(40 40) scale(-1 -1)'%3E%3Cpath d='M3 37V11c0-4.5 3.5-8 8-8h26'/%3E%3Cpath d='M9 31V15c0-3.3 2.7-6 6-6h16'/%3E%3Cpath d='M15 15c3-3 7-2 7 1.5S18 21 16 19'/%3E%3Ccircle cx='4.5' cy='4.5' r='1.6' fill='%23C9A56A' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 40px 40px;
+    background-position: 4px 4px, calc(100% - 4px) 4px, 4px calc(100% - 4px), calc(100% - 4px) calc(100% - 4px);
+}
+
+.stat-card {
+    border-radius: 6px;
+    outline-offset: -7px;
+}
+
+/* the icon sits in the middle of the top edge between the corners */
+.stat-card::before { margin-top: 0.2rem; }
+
+.panel { border-radius: 8px; }
+
+/* panel heading: ——— ⚜ ——— above the title */
+.panel__head h2::before {
+    width: min(360px, 90%);
+    margin: 0 auto 0.3rem;
+    background:
+            linear-gradient(var(--gold), var(--gold)) left center / 42% 1px no-repeat,
+            linear-gradient(var(--gold), var(--gold)) right center / 42% 1px no-repeat;
+}
+
+/* status pills: soft rounded labels with a hairline edge */
+table.atelier .badge {
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+}
+
+table.atelier .badge--onhire { background: rgba(201, 165, 106, 0.12); }
+table.atelier .badge--overdue { background: rgba(122, 45, 53, 0.10); }
+table.atelier .badge--available { background: rgba(47, 107, 79, 0.10); }
+
+/* rounded ends on the dark table header */
+table.atelier thead th:first-child { border-radius: 6px 0 0 6px; }
+table.atelier thead th:last-child { border-radius: 0 6px 6px 0; }
+
+/* ============================================================
+   PARCHMENT (light): warm aged-paper page. A soft cream base,
+   gentle age stains, fine paper fibres and lightly toasted
+   edges. Cards and panels are lighter sheets laid on top.
+   Inline SVG noise only, no image files.
+   ============================================================ */
+:root {
+    --parchment: #F1E6D0;
+    --paper: #FBF5E8;   /* the lighter sheets: cards, panels, modals */
+}
+
+body {
+    background-color: var(--parchment);
+    background-image:
+        /* toasted edges, darker at the corners */
+            radial-gradient(ellipse 85% 80% at 50% 45%, transparent 55%, rgba(120, 84, 40, 0.16) 100%),
+                /* a little light in the middle */
+            radial-gradient(ellipse 60% 55% at 50% 35%, rgba(255, 250, 238, 0.55), transparent 70%);
+    background-attachment: fixed;
+}
+
+/* age stains + paper fibres over the whole page */
+body::before {
+    content: "";
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E %3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.40 0 0 0 0 0.30 0 0 0 0 0.16 0 0 0 0.7 0'/%3E%3C/filter%3E %3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E %3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3' seed='7' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.40 0 0 0 0 0.20 0 0 0 1.1 -0.45'/%3E%3C/filter%3E %3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E") 0 0 / 900px 900px repeat;
+    opacity: 0.22;
+}
+
+body::after { display: none; }
+
+.stat-card,
+.panel,
+.modal {
+    background-color: var(--paper);
+}
+
+.modal {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E %3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.40 0 0 0 0 0.30 0 0 0 0 0.16 0 0 0 0.7 0'/%3E%3C/filter%3E %3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-blend-mode: multiply;
+}
+
+/* ============================================================
+   TOP BAR: dark emerald band with fine gold detailing.
+   Brand + tagline | centred links with line icons | profile.
+   Thin gold hairlines, a double rule underneath with a ⚜,
+   small corner brackets. CSS only, the HTML is unchanged.
+   ============================================================ */
+.sidebar {
+    background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+    color: var(--ivory);
+    border-bottom: 1px solid var(--gold);
+    /* second, finer gold line under the first + soft drop shadow */
+    box-shadow:
+            0 3px 0 0 var(--emerald-deep),
+            0 4px 0 0 rgba(201, 165, 106, 0.55),
+            0 12px 28px rgba(7, 27, 23, 0.18);
+    padding: 0.95rem var(--gutter);
+    margin-bottom: 4px;
+}
+
+/* small gold L-brackets in the four corners of the bar */
+.sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    pointer-events: none;
+    --c: rgba(201, 165, 106, 0.7);
+    background:
+            linear-gradient(var(--c), var(--c)) top left / 22px 1px no-repeat,
+            linear-gradient(var(--c), var(--c)) top left / 1px 22px no-repeat,
+            linear-gradient(var(--c), var(--c)) top right / 22px 1px no-repeat,
+            linear-gradient(var(--c), var(--c)) top right / 1px 22px no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom left / 22px 1px no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom left / 1px 22px no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom right / 22px 1px no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom right / 1px 22px no-repeat;
+}
+
+/* ⚜ sitting on the bottom gold rule, on every page */
+.sidebar::after,
+.shell:has(.hero-banner) .sidebar::after {
+    content: var(--fleur);
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+    padding: 0 0.7rem;
+    background: var(--emerald-deep);
+    border-radius: 2px;
+    color: var(--gold);
+    font-size: 1.05rem;
+    line-height: 1.2;
+    z-index: 2;
+}
+
+/* ---- brand: monogram, name, tiny tagline, then a hairline ---- */
+.sidebar__brand { gap: 0.85rem; }
+
+.sidebar__logo { height: 46px; }
+
+.sidebar__name {
+    color: var(--ivory);
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    line-height: 1.05;
+}
+
+.sidebar__name::after {
+    content: "Costume Hire Atelier";
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--sans);
+    font-size: 0.56rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+/* vertical hairline after the brand */
+.sidebar__brand::after {
+    content: "";
+    width: 1px;
+    height: 40px;
+    margin-left: 1.4rem;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+}
+
+/* ---- links: ivory serif with a fine gold line icon ---- */
+.sidebar__nav { gap: 1.4rem; }
+
+.sidebar__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--ivory-warm);
+    font-size: 1.05rem;
+    transition: color 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+/* swap the old text glyphs for line icons */
+.sidebar__icon {
+    display: inline-block !important;
+    width: 18px;
+    height: 18px;
+    font-size: 0;
+    background: no-repeat center / contain;
+    opacity: 0.9;
+}
+
+.sidebar__nav li:nth-child(1) .sidebar__icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D8C19A' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11l8-6.5 8 6.5'/%3E%3Cpath d='M6 9.5V19h4.5v-5h3v5H18V9.5'/%3E%3C/svg%3E"); }
+.sidebar__nav li:nth-child(2) .sidebar__icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D8C19A' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='3.4' r='1.2'/%3E%3Cpath d='M9 5.5h6l-1 4.5 3.2 9.5H6.8L10 10z'/%3E%3Cpath d='M12 19.5V22M9.5 22h5'/%3E%3C/svg%3E"); }
+.sidebar__nav li:nth-child(3) .sidebar__icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D8C19A' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='1.5'/%3E%3Cpath d='M3.5 9.5h17M8 3v4M16 3v4M8 13h2M12 13h2M16 13h1M8 16.5h2M12 16.5h2'/%3E%3C/svg%3E"); }
+
+/* hover: a gold hairline grows out from the centre */
+.sidebar__link::before { display: none !important; }
+
+.sidebar__link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    right: 50%;
+    bottom: 2px;
+    height: 1px;
+    margin: 0;
+    background: var(--gold);
+    transition: left 0.3s var(--ease), right 0.3s var(--ease);
+}
+
+.sidebar__link:hover {
+    color: var(--gold-light);
+    background: none;
+}
+
+.sidebar__link:hover::after {
+    left: 1.1rem;
+    right: 1.1rem;
+}
+
+/* active page: slim gold pill with a second faint ring */
+.sidebar__link.is-active {
+    color: var(--gold-light);
+    background: rgba(201, 165, 106, 0.10);
+    border-color: var(--gold);
+    padding: 0.45rem 1.2rem;
+    box-shadow: inset 0 0 12px rgba(201, 165, 106, 0.12);
+    outline: 1px solid rgba(201, 165, 106, 0.3);
+    outline-offset: 3px;
+}
+
+.sidebar__link.is-active::after { display: none; }
+
+/* ---- profile: hairline, gold-ringed avatar, ivory name ---- */
+.sidebar__profile {
+    position: relative;
+    padding-left: 1.6rem;
+}
+
+.sidebar__profile::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 40px;
+    transform: translateY(-50%);
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+}
+
+.sidebar__avatar {
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 165, 106, 0.15);
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+}
+
+.sidebar__username {
+    color: var(--ivory);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+}
+
+.sidebar__role {
+    color: var(--gold);
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+}
+
+.sidebar__logout {
+    color: var(--gold-light);
+    opacity: 0.8;
+}
+
+.sidebar__logout:hover {
+    color: #fff;
+    opacity: 1;
+}
+
+/* the page title area needs a little more room under the bar's ⚜ */
+.topbar { padding-top: 1.6rem !important; }
+
+@media (max-width: 900px) {
+    .sidebar__brand::after,
+    .sidebar__profile::before { display: none; }
+    .sidebar__name::after { display: none; }
+}
+
+/* the bar already carries the ⚜, so the page title gets a small ✦ instead */
+.topbar > div:first-child::before {
+    content: "\2726" !important;
+    font-size: 0.65rem !important;
+    margin-bottom: -0.8rem !important;
+}
+
+
+/* ============================================================
+   TOP BAR v2 details
+   ============================================================ */
+
+/* gold scroll flourishes in the four corners (same motif as the
+   stat cards, so the whole site uses one ornament) */
+.sidebar::before {
+    inset: 5px;
+    background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23C9A56A' stroke-width='1.3' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M3 37V11c0-4.5 3.5-8 8-8h26'/%3E%3Cpath d='M9 31V15c0-3.3 2.7-6 6-6h16'/%3E%3Cpath d='M15 15c3-3 7-2 7 1.5S18 21 16 19'/%3E%3Ccircle cx='4.5' cy='4.5' r='1.6' fill='%23C9A56A' stroke='none'/%3E%3C/g%3E%3C/svg%3E") top left / 42px 42px no-repeat,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23C9A56A' stroke-width='1.3' stroke-linecap='round'%3E%3Cg transform='translate(40 0) scale(-1 1)'%3E%3Cpath d='M3 37V11c0-4.5 3.5-8 8-8h26'/%3E%3Cpath d='M9 31V15c0-3.3 2.7-6 6-6h16'/%3E%3Cpath d='M15 15c3-3 7-2 7 1.5S18 21 16 19'/%3E%3Ccircle cx='4.5' cy='4.5' r='1.6' fill='%23C9A56A' stroke='none'/%3E%3C/g%3E%3C/svg%3E") top right / 42px 42px no-repeat,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23C9A56A' stroke-width='1.3' stroke-linecap='round'%3E%3Cg transform='translate(0 40) scale(1 -1)'%3E%3Cpath d='M3 37V11c0-4.5 3.5-8 8-8h26'/%3E%3Cpath d='M9 31V15c0-3.3 2.7-6 6-6h16'/%3E%3Cpath d='M15 15c3-3 7-2 7 1.5S18 21 16 19'/%3E%3Ccircle cx='4.5' cy='4.5' r='1.6' fill='%23C9A56A' stroke='none'/%3E%3C/g%3E%3C/svg%3E") bottom left / 42px 42px no-repeat,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23C9A56A' stroke-width='1.3' stroke-linecap='round'%3E%3Cg transform='translate(40 40) scale(-1 -1)'%3E%3Cpath d='M3 37V11c0-4.5 3.5-8 8-8h26'/%3E%3Cpath d='M9 31V15c0-3.3 2.7-6 6-6h16'/%3E%3Cpath d='M15 15c3-3 7-2 7 1.5S18 21 16 19'/%3E%3Ccircle cx='4.5' cy='4.5' r='1.6' fill='%23C9A56A' stroke='none'/%3E%3C/g%3E%3C/svg%3E") bottom right / 42px 42px no-repeat;
+    opacity: 0.9;
+}
+
+/* active link: framed jewel button.
+   - soft gold sheen inside
+   - outer gold line + a thin emerald gap + an inner gold line
+   - small gold diamond bead hanging under the middle */
+.sidebar__link.is-active {
+    padding: 0.5rem 1.4rem;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    outline: none;
+    color: var(--gold-light);
+    background:
+            radial-gradient(ellipse 80% 120% at 50% 0%, rgba(216, 193, 154, 0.22), transparent 70%),
+            linear-gradient(180deg, rgba(201, 165, 106, 0.16), rgba(201, 165, 106, 0.04));
+    box-shadow:
+            inset 0 0 0 2px var(--emerald-deep),
+            inset 0 0 0 3px rgba(216, 193, 154, 0.55),
+            0 4px 14px rgba(0, 0, 0, 0.25);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* tiny ✦ at each end of the active button */
+.sidebar__link.is-active::before {
+    content: "\2726";
+    display: block !important;
+    position: absolute;
+    left: -7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    height: auto;
+    background: var(--emerald);
+    padding: 0 1px;
+    color: var(--gold);
+    font-size: 0.55rem;
+    line-height: 1;
+    border-radius: 0;
+}
+
+.sidebar__link.is-active::after {
+    content: "\2726";
+    display: block;
+    position: absolute;
+    left: auto;
+    right: -7px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: auto;
+    height: auto;
+    margin: 0;
+    background: var(--emerald);
+    padding: 0 1px;
+    color: var(--gold);
+    font-size: 0.55rem;
+    line-height: 1;
+}
+
+.sidebar__link.is-active .sidebar__icon { opacity: 1; }
+
+/* no ⚜ hanging under the top bar */
+.sidebar::after,
+.shell:has(.hero-banner) .sidebar::after {
+    display: none;
+}
+
+/* ============================================================
+   STAT CARDS: notched corners + double gold frame, with a
+   small diamond divider between the number and the label.
+   The corners are 4 tiny SVG pieces, the straight edges are
+   1px gradients, and a mask cuts the notches out of the fill.
+   ============================================================ */
+.stat-card {
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    padding: 1.6rem 1.2rem 1.4rem;
+    background-color: var(--paper);
+    background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cg transform=''%3E%3Cpath d='M0.5 24V12.5A12 12 0 0 0 12.5 0.5H24' stroke='%23C9A56A'/%3E%3Cpath d='M5.5 24V18A12.5 12.5 0 0 0 18 5.5H24' stroke='%23C9A56A' stroke-opacity='0.5' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cg transform='translate(24 0) scale(-1 1)'%3E%3Cpath d='M0.5 24V12.5A12 12 0 0 0 12.5 0.5H24' stroke='%23C9A56A'/%3E%3Cpath d='M5.5 24V18A12.5 12.5 0 0 0 18 5.5H24' stroke='%23C9A56A' stroke-opacity='0.5' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cg transform='translate(0 24) scale(1 -1)'%3E%3Cpath d='M0.5 24V12.5A12 12 0 0 0 12.5 0.5H24' stroke='%23C9A56A'/%3E%3Cpath d='M5.5 24V18A12.5 12.5 0 0 0 18 5.5H24' stroke='%23C9A56A' stroke-opacity='0.5' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cg transform='translate(24 24) scale(-1 -1)'%3E%3Cpath d='M0.5 24V12.5A12 12 0 0 0 12.5 0.5H24' stroke='%23C9A56A'/%3E%3Cpath d='M5.5 24V18A12.5 12.5 0 0 0 18 5.5H24' stroke='%23C9A56A' stroke-opacity='0.5' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"),
+            linear-gradient(#C9A56A, #C9A56A), linear-gradient(#C9A56A, #C9A56A),
+            linear-gradient(#C9A56A, #C9A56A), linear-gradient(#C9A56A, #C9A56A),
+            linear-gradient(rgba(201, 165, 106, 0.5), rgba(201, 165, 106, 0.5)), linear-gradient(rgba(201, 165, 106, 0.5), rgba(201, 165, 106, 0.5)),
+            linear-gradient(rgba(201, 165, 106, 0.5), rgba(201, 165, 106, 0.5)), linear-gradient(rgba(201, 165, 106, 0.5), rgba(201, 165, 106, 0.5));
+    background-repeat: no-repeat;
+    background-size:
+            24px 24px, 24px 24px, 24px 24px, 24px 24px,
+            calc(100% - 48px) 1px, calc(100% - 48px) 1px,
+            1px calc(100% - 48px), 1px calc(100% - 48px),
+            calc(100% - 48px) 0.8px, calc(100% - 48px) 0.8px,
+            0.8px calc(100% - 48px), 0.8px calc(100% - 48px);
+    background-position:
+            top left, top right, bottom left, bottom right,
+            50% 0, 50% 100%, 0 50%, 100% 50%,
+            50% 5px, 50% calc(100% - 5px), 5px 50%, calc(100% - 5px) 50%;
+    /* cut the four notches out of the card */
+    -webkit-mask:
+            radial-gradient(circle at 0 0, transparent 12px, #000 12.5px) top left / 51% 51% no-repeat,
+            radial-gradient(circle at 100% 0, transparent 12px, #000 12.5px) top right / 51% 51% no-repeat,
+            radial-gradient(circle at 0 100%, transparent 12px, #000 12.5px) bottom left / 51% 51% no-repeat,
+            radial-gradient(circle at 100% 100%, transparent 12px, #000 12.5px) bottom right / 51% 51% no-repeat;
+    mask:
+            radial-gradient(circle at 0 0, transparent 12px, #000 12.5px) top left / 51% 51% no-repeat,
+            radial-gradient(circle at 100% 0, transparent 12px, #000 12.5px) top right / 51% 51% no-repeat,
+            radial-gradient(circle at 0 100%, transparent 12px, #000 12.5px) bottom left / 51% 51% no-repeat,
+            radial-gradient(circle at 100% 100%, transparent 12px, #000 12.5px) bottom right / 51% 51% no-repeat;
+    /* the mask hides box-shadow, so the lift comes from a filter */
+    filter: drop-shadow(0 8px 14px rgba(7, 27, 23, 0.08));
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: none;
+}
+
+/* no icon on top for this style */
+.stat-card::before { display: none; }
+
+/* ——— ◇ ——— between the number and the label */
+.stat-card__value::after {
+    content: "";
+    display: block;
+    width: 110px;
+    height: 12px;
+    margin: 0.55rem auto 0.1rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='12' viewBox='0 0 110 12'%3E%3Cpath d='M0 6H46M64 6H110' stroke='%23C9A56A' stroke-width='0.8'/%3E%3Cpath d='M55 1l4 5-4 5-4-5z' fill='none' stroke='%23B88A44' stroke-width='0.9'/%3E%3Ccircle cx='55' cy='6' r='1.2' fill='%23B88A44'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* panels keep a plain double frame (no corner ornaments for now) */
+.panel { background-image: none; }
+
+/* ============================================================
+   PANELS: same notched double frame as the stat cards, so the
+   whole dashboard uses one shape. Plus a livelier table and a
+   clearly visible "View all" button.
+   ============================================================ */
+.panel {
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    background-color: var(--paper);
+    background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cg transform=''%3E%3Cpath d='M0.5 24V12.5A12 12 0 0 0 12.5 0.5H24' stroke='%23C9A56A'/%3E%3Cpath d='M5.5 24V18A12.5 12.5 0 0 0 18 5.5H24' stroke='%23C9A56A' stroke-opacity='0.5' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cg transform='translate(24 0) scale(-1 1)'%3E%3Cpath d='M0.5 24V12.5A12 12 0 0 0 12.5 0.5H24' stroke='%23C9A56A'/%3E%3Cpath d='M5.5 24V18A12.5 12.5 0 0 0 18 5.5H24' stroke='%23C9A56A' stroke-opacity='0.5' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cg transform='translate(0 24) scale(1 -1)'%3E%3Cpath d='M0.5 24V12.5A12 12 0 0 0 12.5 0.5H24' stroke='%23C9A56A'/%3E%3Cpath d='M5.5 24V18A12.5 12.5 0 0 0 18 5.5H24' stroke='%23C9A56A' stroke-opacity='0.5' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cg transform='translate(24 24) scale(-1 -1)'%3E%3Cpath d='M0.5 24V12.5A12 12 0 0 0 12.5 0.5H24' stroke='%23C9A56A'/%3E%3Cpath d='M5.5 24V18A12.5 12.5 0 0 0 18 5.5H24' stroke='%23C9A56A' stroke-opacity='0.5' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"),
+            linear-gradient(#C9A56A, #C9A56A), linear-gradient(#C9A56A, #C9A56A),
+            linear-gradient(#C9A56A, #C9A56A), linear-gradient(#C9A56A, #C9A56A),
+            linear-gradient(rgba(201, 165, 106, 0.5), rgba(201, 165, 106, 0.5)), linear-gradient(rgba(201, 165, 106, 0.5), rgba(201, 165, 106, 0.5)),
+            linear-gradient(rgba(201, 165, 106, 0.5), rgba(201, 165, 106, 0.5)), linear-gradient(rgba(201, 165, 106, 0.5), rgba(201, 165, 106, 0.5));
+    background-repeat: no-repeat;
+    background-size:
+            24px 24px, 24px 24px, 24px 24px, 24px 24px,
+            calc(100% - 48px) 1px, calc(100% - 48px) 1px,
+            1px calc(100% - 48px), 1px calc(100% - 48px),
+            calc(100% - 48px) 0.8px, calc(100% - 48px) 0.8px,
+            0.8px calc(100% - 48px), 0.8px calc(100% - 48px);
+    background-position:
+            top left, top right, bottom left, bottom right,
+            50% 0, 50% 100%, 0 50%, 100% 50%,
+            50% 5px, 50% calc(100% - 5px), 5px 50%, calc(100% - 5px) 50%;
+    -webkit-mask:
+            radial-gradient(circle at 0 0, transparent 12px, #000 12.5px) top left / 51% 51% no-repeat,
+            radial-gradient(circle at 100% 0, transparent 12px, #000 12.5px) top right / 51% 51% no-repeat,
+            radial-gradient(circle at 0 100%, transparent 12px, #000 12.5px) bottom left / 51% 51% no-repeat,
+            radial-gradient(circle at 100% 100%, transparent 12px, #000 12.5px) bottom right / 51% 51% no-repeat;
+    mask:
+            radial-gradient(circle at 0 0, transparent 12px, #000 12.5px) top left / 51% 51% no-repeat,
+            radial-gradient(circle at 100% 0, transparent 12px, #000 12.5px) top right / 51% 51% no-repeat,
+            radial-gradient(circle at 0 100%, transparent 12px, #000 12.5px) bottom left / 51% 51% no-repeat,
+            radial-gradient(circle at 100% 100%, transparent 12px, #000 12.5px) bottom right / 51% 51% no-repeat;
+    filter: drop-shadow(0 10px 18px rgba(7, 27, 23, 0.08));
+}
+
+/* the dropdown menus inside panels must not be clipped by the mask */
+.panel:has(.dd.is-open) {
+    -webkit-mask: none;
+    mask: none;
+}
+
+/* "View all": a real button now, emerald outline pill */
+.panel__head .btn--link {
+    margin-top: 0.5rem;
+    padding: 0.45rem 1.2rem !important;
+    border: 1px solid var(--emerald) !important;
+    border-radius: 999px;
+    color: var(--emerald) !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.18em !important;
+    background: transparent;
+    transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.panel__head .btn--link:hover {
+    background: var(--emerald);
+    color: var(--gold-light) !important;
+    border-color: var(--emerald) !important;
+}
+
+/* table: soft striping, gold bar on the hovered row, warmer badges */
+table.atelier tbody tr:nth-child(even) { background: rgba(201, 165, 106, 0.05); }
+
+table.atelier tbody tr { box-shadow: inset 0 0 0 transparent; transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+
+table.atelier tbody tr:hover {
+    background: rgba(201, 165, 106, 0.12);
+    box-shadow: inset 3px 0 0 var(--gold);
+}
+
+table.atelier tbody td:first-child { color: var(--emerald); }
+
+table.atelier td,
+table.atelier th { font-variant-numeric: tabular-nums; }
+
+/* ---- dashboard: the 3 action cards fill the same height as the table ---- */
+.section-grid { align-items: stretch; }
+
+.action-stack { height: 100%; }
+
+.action-card { flex: 1; }
+
+/* ============================================================
+   FORM + MODAL BUTTONS: framed "atelier" buttons.
+   Primary = emerald with a fine inner gold line.
+   Outline = paper with a gold hairline and a faint inner line.
+   Scoped to panels and modals so the hero, toolbar and
+   costume-card buttons keep their own look.
+   ============================================================ */
+.panel .btn--primary,
+.modal .btn--primary {
+    background: linear-gradient(180deg, var(--emerald-light), var(--emerald)) !important;
+    color: var(--gold-light) !important;
+    border: 1px solid var(--gold) !important;
+    border-radius: 4px !important;
+    box-shadow:
+            inset 0 0 0 3px var(--emerald),
+            inset 0 0 0 4px rgba(201, 165, 106, 0.45),
+            0 6px 14px rgba(7, 27, 23, 0.15) !important;
+    font-size: 0.74rem !important;
+    letter-spacing: 0.22em !important;
+    padding: 1rem 1.6rem !important;
+    transition: transform 0.2s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease) !important;
+}
+
+.panel .btn--primary:hover,
+.modal .btn--primary:hover {
+    color: #fff !important;
+    transform: translateY(-1px);
+    box-shadow:
+            inset 0 0 0 3px var(--emerald),
+            inset 0 0 0 4px rgba(216, 193, 154, 0.85),
+            0 10px 20px rgba(7, 27, 23, 0.22) !important;
+}
+
+.panel .btn--primary:active,
+.modal .btn--primary:active { transform: translateY(0) scale(0.99); }
+
+/* the big "Confirm Reservation" gets a ✦ on each side */
+.panel .btn--primary.btn--block::before,
+.panel .btn--primary.btn--block::after {
+    content: "\2726";
+    display: inline;
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    color: var(--gold);
+    font-size: 0.6rem;
+    letter-spacing: 0;
+    vertical-align: 1px;
+}
+
+.panel .btn--primary.btn--block::before { margin-right: 0.9rem; }
+.panel .btn--primary.btn--block::after { margin-left: 0.9rem; }
+
+.panel .btn--outline,
+.modal .btn--outline {
+    background: var(--paper) !important;
+    color: var(--emerald) !important;
+    border: 1px solid rgba(201, 165, 106, 0.75) !important;
+    border-radius: 4px !important;
+    box-shadow:
+            inset 0 0 0 3px var(--paper),
+            inset 0 0 0 4px rgba(201, 165, 106, 0.25) !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.2em !important;
+    transition: background 0.25s var(--ease), border-color 0.25s var(--ease) !important;
+}
+
+.panel .btn--outline:hover,
+.modal .btn--outline:hover {
+    background: rgba(201, 165, 106, 0.1) !important;
+    border-color: var(--gold) !important;
+    color: var(--emerald-deep) !important;
+    box-shadow:
+            inset 0 0 0 3px transparent,
+            inset 0 0 0 4px rgba(201, 165, 106, 0.5) !important;
+}
+
+/* "+ New" next to the customer dropdown: same height as the field */
+.field-add-btn {
+    padding: 0 1.1rem !important;
+    white-space: nowrap;
+}
+
+/* keep "Confirm Reservation" on one line in the narrow form column */
+.panel .btn--primary.btn--block {
+    white-space: nowrap;
+    letter-spacing: 0.16em !important;
+    padding: 1rem 0.8rem !important;
+}
+
+.panel .btn--primary.btn--block::before { margin-right: 0.6rem; }
+.panel .btn--primary.btn--block::after { margin-left: 0.6rem; }
+
+/* ============================================================
+   RESERVATION TABLES: crest over the heading, a framed emerald
+   header with pointed ends and ✦, portrait chips for customers,
+   calendar marks on dates and dotted status pills.
+   CSS only: the rows still come from the same JS.
+   ============================================================ */
+
+/* crest above the panel title instead of the plain fleur line */
+.panel__head h2::before {
+    content: "";
+    width: 160px;
+    height: 26px;
+    margin: 0 auto 0.4rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26' viewBox='0 0 160 26' fill='none' stroke='%23B88A44' stroke-width='0.9' stroke-linecap='round'%3E %3Cpath d='M2 20C30 20 50 13 66 13M158 20C130 20 110 13 94 13'/%3E %3Cpath d='M66 13c-4-3-8-1-7 2s5 2 5 0M94 13c4-3 8-1 7 2s-5 2-5 0'/%3E %3Cpath d='M80 1l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23B88A44' stroke='none'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.panel__head h2 { font-size: 2.3rem; }
+
+/* ——— ✦ ——— under the title */
+.panel__head {
+    border-bottom: none;
+    padding-bottom: 0.4rem;
+}
+
+.panel__head::after {
+    content: "";
+    display: block;
+    width: 220px;
+    height: 12px;
+    margin: 0.3rem auto 0;
+    order: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='12' viewBox='0 0 220 12'%3E%3Cpath d='M0 6H100M120 6H220' stroke='%23C9A56A' stroke-width='0.8'/%3E%3Cpath d='M110 1l1.6 3.4L115 6l-3.4 1.6L110 11l-1.6-3.4L105 6l3.4-1.6z' fill='%23B88A44'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* ---- header band: emerald with pointed, framed ends ---- */
+table.atelier { border-collapse: separate; border-spacing: 0; }
+
+table.atelier thead th {
+    background: var(--emerald);
+    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 1rem 1.2rem;
+    border-radius: 0 !important;
+    /* fine gold line just inside the top and bottom edges */
+    box-shadow:
+            inset 0 3px 0 var(--emerald),
+            inset 0 4px 0 rgba(201, 165, 106, 0.55),
+            inset 0 -3px 0 var(--emerald),
+            inset 0 -4px 0 rgba(201, 165, 106, 0.55);
+}
+
+table.atelier thead th:first-child {
+    padding-left: 3rem;
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+}
+
+table.atelier thead th:last-child {
+    padding-right: 3rem;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+}
+
+/* ✦ at both ends of the band */
+table.atelier thead th:first-child::before,
+table.atelier thead th:last-child::after {
+    content: "\2726";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0;
+}
+
+table.atelier thead th:first-child,
+table.atelier thead th:last-child { position: relative; }
+
+table.atelier thead th:first-child { background: var(--emerald); }
+table.atelier thead th:first-child::before { left: 22px; }
+table.atelier thead th:last-child::after { right: 22px; }
+
+/* ---- rows ---- */
+table.atelier tbody td {
+    padding: 1rem 1.2rem;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--charcoal);
+    border-bottom: 1px solid rgba(201, 165, 106, 0.25);
+}
+
+/* admin tables start with the customer: give them a portrait chip */
+body.role-admin table.atelier tbody td:first-child {
+    padding-left: 3.4rem;
+    position: relative;
+    color: var(--emerald);
+}
+
+body.role-admin table.atelier tbody td:first-child::before {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    transform: translateY(-50%);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='13.5' fill='%23F1E7D3' stroke='%23C9A56A'/%3E%3Ccircle cx='14' cy='11' r='4.2' fill='%230C241F'/%3E%3Cpath d='M6.5 22.5c1.4-4.2 4.3-6 7.5-6s6.1 1.8 7.5 6' fill='%230C241F'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* due dates get a small calendar mark (3rd column for admin, 2nd for customer) */
+body.role-admin table.atelier tbody td:nth-child(3)::before,
+body.role-customer table.atelier tbody td:nth-child(2)::before {
+    content: "";
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 0.55rem;
+    vertical-align: -2px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A847A' stroke-width='1.4' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='1.5'/%3E%3Cpath d='M3.5 9.5h17M8 3v4M16 3v4M8 13h2M12 13h2M16 13h1M8 16.5h2M12 16.5h2'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* status pills: soft fill, a dot, no border */
+table.atelier .badge {
+    border: none !important;
+    border-radius: 999px;
+    padding: 0.32rem 0.85rem 0.32rem 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+}
+
+table.atelier .badge::before {
+    content: "\2022";
+    margin-right: 0.35rem;
+}
+
+table.atelier .badge--onhire { background: rgba(184, 138, 68, 0.16); color: #8A6326; }
+table.atelier .badge--overdue { background: rgba(122, 45, 53, 0.12); color: var(--danger); }
+table.atelier .badge--available { background: rgba(47, 107, 79, 0.14); color: var(--ok); }
+
+/* ——— ✦ ——— closing ornament under the table */
+.panel:has(table.atelier)::after {
+    content: "";
+    display: block;
+    width: 220px;
+    height: 12px;
+    margin: 1.4rem auto 0.2rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='12' viewBox='0 0 220 12'%3E%3Cpath d='M0 6H100M120 6H220' stroke='%23C9A56A' stroke-width='0.8'/%3E%3Cpath d='M110 1l1.6 3.4L115 6l-3.4 1.6L110 11l-1.6-3.4L105 6l3.4-1.6z' fill='%23B88A44'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* ============================================================
+   TOP BAR LINKS: gold sheen on hover (the sweep from the very
+   first stylesheet's buttons) + one gold line under the active
+   page. No box, no frame.
+   ============================================================ */
+.sidebar__link,
+.sidebar__link.is-active {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: var(--radius);
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+    text-shadow: none;
+    padding: 0.5rem 1rem;
+}
+
+.sidebar__link:hover { background: rgba(201, 165, 106, 0.06); color: #fff; }
+
+/* the sheen: a soft gold light that sweeps across on hover */
+.sidebar__link::before,
+.sidebar__link.is-active::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    border-radius: 0;
+    padding: 0;
+    transform: none;
+    background: linear-gradient(100deg, transparent, rgba(216, 193, 154, 0.35), transparent);
+    transition: left 0.6s var(--ease);
+    pointer-events: none;
+}
+
+.sidebar__link:hover::before { left: 130%; }
+
+/* the active page: gold text and one gold line underneath */
+.sidebar__link.is-active { color: var(--gold-light); }
+
+.sidebar__link.is-active::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 3px;
+    top: auto;
+    width: auto;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    background: var(--gold);
+}
+
+.sidebar__link:not(.is-active)::after { display: none !important; }
+
+/* ============================================================
+   GOLD SHINE ON EVERY BUTTON
+   The soft gold light that sweeps across on hover, from the
+   very first version of this stylesheet, now on all buttons.
+   ============================================================ */
+.btn,
+.chat-chip,
+.filter-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after,
+.chat-chip::after,
+.filter-btn::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -120% !important;
+    width: 60% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    background: linear-gradient(100deg, transparent, rgba(216, 193, 154, 0.35), transparent) !important;
+    transition: left 0.6s var(--ease) !important;
+    pointer-events: none;
+}
+
+.btn:hover::after,
+.chat-chip:hover::after,
+.filter-btn:hover::after {
+    left: 130% !important;
+}
+
+/* no shine on disabled buttons */
+.btn[disabled]::after { display: none !important; }
+
+/* "Confirm Reservation" uses its ::after for the right-hand ✦,
+   so it gets the same shine from a moving background layer instead */
+.panel .btn--primary.btn--block {
+    background:
+            linear-gradient(100deg, transparent 40%, rgba(216, 193, 154, 0.32) 50%, transparent 60%) 160% 0 / 250% 100% no-repeat,
+            linear-gradient(180deg, var(--emerald-light), var(--emerald)) !important;
+    transition: background-position 0.6s var(--ease), transform 0.2s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease) !important;
+}
+
+.panel .btn--primary.btn--block:hover { background-position: -60% 0, 0 0 !important; }
+
+.panel .btn--primary.btn--block::after {
+    content: "\2726" !important;
+    display: inline !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    background: none !important;
+    transition: none !important;
+    margin-left: 0.6rem !important;
+}
+
+/* ============================================================
+   DETAILS MODAL FIX: the info column was wider than the modal,
+   so the values and the Reserve button spilled off the right.
+   Give the modal more room and let the buttons share the space.
+   ============================================================ */
+#detailsModal .modal--wide,
+#detailsModal .modal {
+    max-width: 760px;
+}
+
+.details-info {
+    min-width: 0;          /* allow the column to shrink to fit */
+}
+
+.details-row dd {
+    text-align: right;
+    margin-left: 1rem;
+}
+
+.details-actions .btn {
+    min-width: 0;
+    padding-left: 0.6rem !important;
+    padding-right: 0.6rem !important;
+    letter-spacing: 0.14em !important;
 }
