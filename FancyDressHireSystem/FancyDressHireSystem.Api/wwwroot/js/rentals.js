@@ -9,6 +9,10 @@
 let availableCostumes = [];   /* costumes we can hire out */
 let activeRentals = [];       /* admin: all active rentals. customer: their own. */
 
+/* Show-more paging inside the costume picker modal */
+let pickerShownCount = 18;
+const PICKER_PAGE = 15;
+
 /* calendar state: which month we are showing */
 let calendarYear;
 let calendarMonth;   /* 0 = January, 11 = December */
@@ -285,14 +289,15 @@ function renderPicker() {
         grid.innerHTML = '<div class="picker-empty">No costumes match that search.</div>';
         return;
     }
-    matches.forEach(function (c) {
+    const visible = matches.slice(0, pickerShownCount);
+    visible.forEach(function (c) {
         const card = document.createElement("button");
         card.type = "button";
         card.className = "picker-card";
         card.dataset.id = c.costumeId;
         card.innerHTML =
             '<div class="picker-card__image">' +
-            '<img src="images/costumes/' + c.costumeId + '.png" alt="" ' +
+            '<img src="images/costumes/' + c.costumeId + '.png" alt="" loading="lazy" ' +
             'onerror="this.style.display=\'none\';">' +
             '<div class="picker-card__mono">G<i>A</i></div>' +
             '</div>' +
@@ -305,7 +310,24 @@ function renderPicker() {
         card.addEventListener("click", function () { pickCostume(c); });
         grid.appendChild(card);
     });
+
+    /* Show-more button if there are costumes beyond the current slice */
+    if (matches.length > pickerShownCount) {
+        const remaining = matches.length - pickerShownCount;
+        const next = Math.min(PICKER_PAGE, remaining);
+        const moreBtn = document.createElement("button");
+        moreBtn.type = "button";
+        moreBtn.className = "picker-more";
+        moreBtn.innerHTML = '<span>Show ' + next + ' more</span>' +
+            '<small>' + visible.length + ' of ' + matches.length + '</small>';
+        moreBtn.addEventListener("click", function () {
+            pickerShownCount += PICKER_PAGE;
+            renderPicker();
+        });
+        grid.appendChild(moreBtn);
+    }
 }
+
 
 /* A costume was chosen. Fill the display + hidden input, fire change
    so updateCost/updatePreview react, close the modal. */
@@ -326,7 +348,8 @@ function wirePickerModal() {
     if (!overlay || !btn) return;
 
     function open() {
-        renderPicker(search.value);
+        pickerShownCount = 18;
+        renderPicker();
         overlay.classList.add("is-open");
         setTimeout(function () { search.focus(); }, 50);
     }
@@ -344,8 +367,14 @@ function wirePickerModal() {
             overlay.classList.remove("is-open");
         }
     });
-    search.addEventListener("input", renderPicker);
-    document.getElementById("pickerCategory").addEventListener("change", renderPicker);
+    search.addEventListener("input", function () {
+        pickerShownCount = 18;
+        renderPicker();
+    });
+    document.getElementById("pickerCategory").addEventListener("change", function () {
+        pickerShownCount = 18;
+        renderPicker();
+    });
 }
 
 async function loadCustomers() {

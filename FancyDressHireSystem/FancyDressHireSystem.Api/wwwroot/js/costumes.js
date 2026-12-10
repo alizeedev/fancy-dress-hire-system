@@ -11,6 +11,9 @@ let allCostumes = [];
 let activeCategory = "All";
 let extraFilters = { size: "", availability: "" };   /* size from the More modal, availability from the toolbar */
 
+/* Show-more paging for the collection grid (4 cols × 6 rows = 24 to start) */
+let collectionShownCount = 24;
+const COLLECTION_PAGE = 20;
 document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
@@ -35,18 +38,22 @@ async function init() {
     /* Category dropdown filters the grid. */
     document.getElementById("categorySelect").addEventListener("change", function (e) {
         activeCategory = e.target.value;
+        collectionShownCount = 24;
         render();
     });
 
     /* Availability dropdown filters the grid. */
     document.getElementById("availSelect").addEventListener("change", function (e) {
         extraFilters.availability = e.target.value;
+        collectionShownCount = 24;
         render();
     });
 
     /* Search box filters as the user types. */
-    document.getElementById("searchInput").addEventListener("input", render);
-
+    document.getElementById("searchInput").addEventListener("input", function () {
+        collectionShownCount = 24;
+        render();
+    });
     /* Wire up the buttons and modals. */
     wireAddButton();
     wireFilters();
@@ -124,7 +131,8 @@ function drawGrid(costumes) {
         return;
     }
 
-    costumes.forEach(function (c) {
+    const visible = costumes.slice(0, collectionShownCount);
+    visible.forEach(function (c) {
         const available = isCostumeAvailable(c);
         const status = available ? "Available" : "On Hire";
         const subtitle = c.era ? c.era : c.category;
@@ -186,6 +194,22 @@ function drawGrid(costumes) {
             openLocationModal(btn.dataset.locate);
         });
     });
+
+    /* Show-more button if the filtered set is longer than the slice */
+    if (costumes.length > collectionShownCount) {
+        const remaining = costumes.length - collectionShownCount;
+        const next = Math.min(COLLECTION_PAGE, remaining);
+        const moreBtn = document.createElement("button");
+        moreBtn.type = "button";
+        moreBtn.className = "collection-more";
+        moreBtn.innerHTML = '<span>Show ' + next + ' more</span>' +
+            '<small>' + visible.length + ' of ' + costumes.length + '</small>';
+        moreBtn.addEventListener("click", function () {
+            collectionShownCount += COLLECTION_PAGE;
+            render();
+        });
+        grid.appendChild(moreBtn);
+    }
 }
 
 /* ============================================================
@@ -419,12 +443,14 @@ function wireFilters() {
        lives in the toolbar dropdown, so we leave it untouched here. */
     document.getElementById("applyFilters").addEventListener("click", function () {
         extraFilters.size = getVal("filterSize");
+        collectionShownCount = 24;
         closeModal("filtersModal");
         render();
     });
     document.getElementById("clearFilters").addEventListener("click", function () {
         extraFilters.size = "";
         setVal("filterSize", "");
+        collectionShownCount = 24;
         closeModal("filtersModal");
         render();
     });

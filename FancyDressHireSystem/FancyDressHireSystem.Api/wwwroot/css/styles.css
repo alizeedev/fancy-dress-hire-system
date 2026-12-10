@@ -6519,3 +6519,52 @@ table.atelier .badge--available { background: rgba(47, 107, 79, 0.14); color: va
     cursor: pointer;
     min-width: 170px;
 }
+/* Show-more button at the foot of the picker grid. Spans the row,
+   editorial pill with a soft inner-gold frame; subtitle shows the
+   running count so the user knows how far through the catalogue
+   they are. */
+.picker-more,
+.collection-more {
+    grid-column: 1 / -1;
+    margin: 1rem auto 0.3rem;
+    padding: 0.9rem 2.4rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    outline: 1px solid rgba(201, 165, 106, 0.4);
+    outline-offset: 3px;
+    transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+    .picker-more:hover,
+    .collection-more:hover {
+        background: var(--emerald);
+        color: var(--gold-light);
+        border-color: var(--emerald);
+    }
+
+    .picker-more small,
+    .collection-more small {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 0.75rem;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        color: var(--gold-deep);
+        font-weight: 400;
+    }
+
+    .picker-more:hover small,
+    .collection-more:hover small {
+        color: var(--gold-light);
+    }
