@@ -89,7 +89,27 @@ function render() {
         return matchesCategory && matchesSearch && matchesSize && matchesAvail;
     });
 
-    drawGrid(shown);
+    drawGrid(activeCategory === "All" ? mixCollections(shown) : shown);
+}
+
+/* "All categories": deal costumes out one per collection in turn,
+   so the grid mixes collections instead of showing them in blocks. */
+function mixCollections(costumes) {
+    const groups = {};
+    const order = [];
+    costumes.forEach(function (c) {
+        if (!groups[c.category]) { groups[c.category] = []; order.push(c.category); }
+        groups[c.category].push(c);
+    });
+    const mixed = [];
+    let added = true;
+    for (let round = 0; added; round++) {
+        added = false;
+        order.forEach(function (cat) {
+            if (round < groups[cat].length) { mixed.push(groups[cat][round]); added = true; }
+        });
+    }
+    return mixed;
 }
 
 function drawGrid(costumes) {
