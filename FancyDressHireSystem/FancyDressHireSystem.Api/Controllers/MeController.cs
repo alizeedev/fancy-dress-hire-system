@@ -45,14 +45,18 @@ public class MeController : ControllerBase
             for (int i = 0; i < rentals.Length; i++)
             {
                 Rental rental = rentals[i];
+                Costume? costume = _costumeTable.Search(rental.CostumeId);
                 rows[i] = new
                 {
                     rentalId = rental.RentalId,
-                    costumeName = _costumeTable.Search(rental.CostumeId)?.CostumeName ?? "Unknown",
+                    costumeName = costume?.CostumeName ?? "Unknown",
                     startDate = rental.StartDate.ToString("yyyy-MM-dd"),
                     dueDate = rental.DueDate.ToString("yyyy-MM-dd"),
                     status = rental.IsReturned ? "Returned" : rental.IsOverdue ? "Overdue" : "On Hire",
-                    totalCost = rental.TotalCost
+                    totalCost = rental.TotalCost,
+                    dailyHirePrice = costume?.DailyHirePrice ?? 0,
+                    returnDate = rental.ReturnDate?.ToString("yyyy-MM-dd"),
+                    lateFee = rental.LateFee
 
                 };
             }
