@@ -68,15 +68,27 @@ namespace FancyDressHireSystem.Tests
         {
             Assert.ThrowsExactly<ArgumentException>(() =>
             {
-                // "Pirate" is not allowed (only Royal/Historical/Masquerade).
+                // "Pirate" is not allowed (only the 7 collections).
                 Costume costume = new Costume(
                     "GA004", "Pirate Suit", "Pirate", "Golden Age", "M",
                     800m, 2, 1
                 );
             });
         }
+        
+        // TEST 5: a costume in one of the new collections is accepted
+        [TestMethod]
+        public void Costume_WithNewCollectionCategory_IsCreated()
+        {
+            Costume costume = new Costume(
+                "GA053", "Dark Sorcerer Hooded Robe", "After Dark", "Fantasy", "XL",
+                900m, 3, 3
+            );
 
-        // ---- TEST 5: an invalid size should be rejected ----
+            Assert.AreEqual("After Dark", costume.Category);
+        }
+
+        // TEST 6: an invalid size should be rejected 
         [TestMethod]
         public void Costume_WithInvalidSize_ThrowsError()
         {
@@ -90,7 +102,7 @@ namespace FancyDressHireSystem.Tests
             });
         }
 
-        // ---- TEST 6: availableQuantity bigger than totalQuantity is rejected ----
+        //  TEST 7: availableQuantity bigger than totalQuantity is rejected 
         [TestMethod]
         public void Costume_WithAvailableMoreThanTotal_ThrowsError()
         {
@@ -104,7 +116,7 @@ namespace FancyDressHireSystem.Tests
             });
         }
 
-        // ---- TEST 7: a costume with 0 available is NOT available ----
+        // TEST 8: a costume with 0 available is NOT available 
         [TestMethod]
         public void Costume_WithZeroAvailable_IsNotAvailable()
         {

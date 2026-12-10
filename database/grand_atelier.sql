@@ -57,7 +57,7 @@ CREATE Table Costumes (
 	TotalQuantity INT NOT NULL,
 	AvailableQuantity INT NOT NULL,
     StorageLocation NVARCHAR(10) NOT NULL DEFAULT N'N01',
-	CONSTRAINT check_costume_category CHECK (Category IN ('Royal','Historical','Masquerade')),
+	CONSTRAINT check_costume_category CHECK (Category IN ('Royal','Historical','Masquerade','Decades','After Dark','Festive','Party')),
 	CONSTRAINT check_costume_size CHECK (Size IN ('XS','S','M','L','XL','XXL')),
 	CONSTRAINT check_costume_price CHECK (DailyHirePrice > 0),
 	CONSTRAINT check_costume_quantity CHECK (TotalQuantity >=0 AND AvailableQuantity BETWEEN 0 AND TotalQuantity),
@@ -115,7 +115,19 @@ INSERT INTO StorageNode (NodeId, Name) VALUES
     (N'N09', N'Historical Rack A'),
     (N'N10', N'Historical Rack B'),
     (N'N11', N'Masquerade Rack A'),
-    (N'N12', N'Masquerade Rack B');
+    (N'N12', N'Masquerade Rack B'),
+    (N'N13', N'Decades Aisle'),
+    (N'N14', N'After Dark Aisle'),
+    (N'N15', N'Festive Aisle'),
+    (N'N16', N'Party Aisle'),
+    (N'N17', N'Decades Rack A'),
+    (N'N18', N'Decades Rack B'),
+    (N'N19', N'After Dark Rack A'),
+    (N'N20', N'After Dark Rack B'),
+    (N'N21', N'Festive Rack A'),
+    (N'N22', N'Festive Rack B'),
+    (N'N23', N'Party Rack A'),
+    (N'N24', N'Party Rack B');
 ---Paths between places, in meters
 INSERT INTO StorageEdge (FromNodeId, ToNodeId, Metres) VALUES
     (N'N01', N'N02', 5),
@@ -132,7 +144,21 @@ INSERT INTO StorageEdge (FromNodeId, ToNodeId, Metres) VALUES
     (N'N06', N'N12', 6),
     (N'N03', N'N08', 2),
     (N'N03', N'N10', 2),
-    (N'N03', N'N12', 2);
+    (N'N03', N'N12', 2),
+    (N'N02', N'N13', 10),
+    (N'N02', N'N15', 12),
+    (N'N03', N'N14', 3),
+    (N'N03', N'N16', 4),
+    (N'N13', N'N17', 3),
+    (N'N13', N'N18', 6),
+    (N'N14', N'N19', 3),
+    (N'N14', N'N20', 6),
+    (N'N15', N'N21', 3),
+    (N'N15', N'N22', 6),
+    (N'N16', N'N23', 3),
+    (N'N16', N'N24', 6),
+    (N'N03', N'N18', 3),
+    (N'N03', N'N22', 3);
 
 --sample data for costumes (40 costumes, 3 categoreis, all sizes)
 --the available quantity is the total quantity at the start
@@ -177,6 +203,47 @@ INSERT INTO Costumes (CostumeId, CostumeName, Category, Era, Size, DailyHirePric
     (N'GA038', N'Musketeer Captain Outfit',       N'Historical', N'Baroque',N'XL',800.00, 3, 3),
     (N'GA039', N'Rose Gold Carnival Suit',        N'Masquerade', N'Rococo',N'L',1050.00, 2, 2),
     (N'GA040', N'Rococo Marquise Gown',           N'Royal',      N'Rococo',N'S',1400.00, 1, 1);
+-- new collections (39 costumes): Decades, After Dark, Festive, Party
+INSERT INTO Costumes (CostumeId, CostumeName, Category, Era, Size, DailyHirePrice, TotalQuantity, AvailableQuantity) VALUES
+    (N'GA041', N'Beaded Pearl Flapper Dress',          N'Decades',    N'1920s',     N'S',   1100.00, 3, 3),
+    (N'GA042', N'Burgundy Satin Bias-Cut Gown',        N'Decades',    N'1930s',     N'M',   1050.00, 2, 2),
+    (N'GA043', N'Navy Swing Tea Dress',                N'Decades',    N'1940s',     N'M',    850.00, 3, 3),
+    (N'GA044', N'Black Rose Print Full-Skirt Dress',   N'Decades',    N'1950s',     N'S',    900.00, 3, 3),
+    (N'GA045', N'Monochrome Mod Shift Dress',          N'Decades',    N'1960s',     N'XS',   700.00, 3, 3),
+    (N'GA046', N'Paisley Boho Maxi Dress',             N'Decades',    N'1970s',     N'L',    800.00, 2, 2),
+    (N'GA047', N'Purple Sequin Power-Shoulder Gown',   N'Decades',    N'1980s',     N'M',    950.00, 2, 2),
+    (N'GA048', N'Emerald Satin Slip Dress',            N'Decades',    N'1990s',     N'S',    750.00, 3, 3),
+    (N'GA049', N'Pink Butterfly Sequin Gown',          N'Decades',    N'2000s',     N'XL',   900.00, 2, 2),
+    (N'GA050', N'Black Tiered Tulle Bow Gown',         N'Decades',    N'2010s',     N'XXL',  850.00, 2, 2),
+    (N'GA051', N'Vampire Crimson Velvet Queen Gown',   N'After Dark', N'Gothic',    N'L',   1250.00, 2, 2),
+    (N'GA052', N'Midnight Black Lace Corset Gown',     N'After Dark', N'Gothic',    N'S',   1050.00, 3, 3),
+    (N'GA053', N'Dark Sorcerer Hooded Robe',           N'After Dark', N'Fantasy',   N'XL',   900.00, 3, 3),
+    (N'GA054', N'Crimson Gothic Countess Gown',        N'After Dark', N'Gothic',    N'M',   1300.00, 1, 1),
+    (N'GA055', N'Black Feathered Crow Queen Gown',     N'After Dark', N'Fantasy',   N'XS',  1350.00, 1, 1),
+    (N'GA056', N'Plum Tiered Masquerade Gown',         N'After Dark', N'Victorian', N'M',   1100.00, 2, 2),
+    (N'GA057', N'Onyx Lace Witch Gown',                N'After Dark', N'Halloween', N'L',    850.00, 4, 4),
+    (N'GA058', N'Burgundy Velvet Night Gown',          N'After Dark', N'Victorian', N'XXL', 1000.00, 2, 2),
+    (N'GA059', N'Fallen Angel Winged Gown',            N'After Dark', N'Fantasy',   N'S',   1450.00, 1, 1),
+    (N'GA060', N'Black Lace Widow Gown',               N'After Dark', N'Victorian', N'M',    950.00, 2, 2),
+    (N'GA061', N'Emerald Fur Split Gown',              N'Festive',    N'Winter',    N'M',   1150.00, 2, 2),
+    (N'GA062', N'Tartan Holiday Gown',                 N'Festive',    N'Winter',    N'L',    900.00, 3, 3),
+    (N'GA063', N'Pine Green Velvet Bow Gown',          N'Festive',    N'Winter',    N'S',   1050.00, 2, 2),
+    (N'GA064', N'Burgundy Fur Open-Front Gown',        N'Festive',    N'Winter',    N'XL',  1200.00, 2, 2),
+    (N'GA065', N'Champagne Gold Brocade Gown',         N'Festive',    N'Winter',    N'XS',  1100.00, 2, 2),
+    (N'GA066', N'Forest Green Gold Bow Gown',          N'Festive',    N'Winter',    N'M',   1000.00, 3, 3),
+    (N'GA067', N'Scarlet Velvet Baroque Gown',         N'Festive',    N'Winter',    N'L',   1300.00, 1, 1),
+    (N'GA068', N'Emerald Pleated Gold Gown',           N'Festive',    N'Winter',    N'XXL', 1150.00, 2, 2),
+    (N'GA069', N'Fur Hooded Winter Green Gown',        N'Festive',    N'Winter',    N'S',   1250.00, 2, 2),
+    (N'GA070', N'Blush Pink Ruffle Gown',              N'Party',      N'Modern',    N'XS',   750.00, 3, 3),
+    (N'GA071', N'Burgundy Feather High-Low Gown',      N'Party',      N'Modern',    N'M',    900.00, 2, 2),
+    (N'GA072', N'Forest Green Celestial Star Gown',    N'Party',      N'Modern',    N'S',    850.00, 2, 2),
+    (N'GA073', N'Harlequin Diamond Gown',              N'Party',      N'Modern',    N'L',    800.00, 2, 2),
+    (N'GA074', N'Iridescent Opal Bow Dress',           N'Party',      N'Modern',    N'M',    950.00, 2, 2),
+    (N'GA075', N'Navy Starry Night Tulle Dress',       N'Party',      N'Modern',    N'XL',   850.00, 3, 3),
+    (N'GA076', N'Red Polka Dot Party Dress',           N'Party',      N'Modern',    N'S',    700.00, 4, 4),
+    (N'GA077', N'Lilac Blossom Tulle Gown',            N'Party',      N'Modern',    N'XXL',  800.00, 2, 2),
+    (N'GA078', N'Gold Lame Bow Dress',                 N'Party',      N'Modern',    N'M',    900.00, 2, 2),
+    (N'GA079', N'Black Polka Dot Velvet Bow Dress',    N'Party',      N'Modern',    N'L',    750.00, 3, 3);
 
 -- Put each costume on a rack: first half of each category on rack A, the rest on rack B
 UPDATE Costumes SET StorageLocation = N'N07' WHERE Category = N'Royal';
@@ -185,6 +252,16 @@ UPDATE Costumes SET StorageLocation = N'N09' WHERE Category = N'Historical';
 UPDATE Costumes SET StorageLocation = N'N10' WHERE Category = N'Historical' AND CostumeId > N'GA020';
 UPDATE Costumes SET StorageLocation = N'N11' WHERE Category = N'Masquerade';
 UPDATE Costumes SET StorageLocation = N'N12' WHERE Category = N'Masquerade' AND CostumeId > N'GA020';
+UPDATE Costumes SET StorageLocation = N'N17' WHERE Category = N'Decades';
+UPDATE Costumes SET StorageLocation = N'N18' WHERE Category = N'Decades' AND CostumeId > N'GA045';
+UPDATE Costumes SET StorageLocation = N'N19' WHERE Category = N'After Dark';
+UPDATE Costumes SET StorageLocation = N'N20' WHERE Category = N'After Dark' AND CostumeId > N'GA055';
+UPDATE Costumes SET StorageLocation = N'N21' WHERE Category = N'Festive';
+UPDATE Costumes SET StorageLocation = N'N22' WHERE Category = N'Festive' AND CostumeId > N'GA064';
+UPDATE Costumes SET StorageLocation = N'N23' WHERE Category = N'Party';
+UPDATE Costumes SET StorageLocation = N'N24' WHERE Category = N'Party' AND CostumeId > N'GA074';                                                                                                                         
+                                                                                                                         
+                                                                                                                         
 
 	--sample customers( 10 customers)
 INSERT INTO Customers (CustomerId, FullName, Email, Phone) VALUES
