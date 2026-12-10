@@ -62,7 +62,7 @@ namespace FancyDressHireSystem.Core.Models
         }
         /// <summary>
         /// Category of each costume.
-        /// it must be either Royal, Masquerade or Historical
+        /// it must be Royal, Historical, Masquerade, Decades, After Dark, Festive or Party
         /// </summary>
         public string Category
         {
@@ -72,8 +72,10 @@ namespace FancyDressHireSystem.Core.Models
                 if (string.IsNullOrWhiteSpace(value))
                     throw new ArgumentException("Costume Category cannot be null or empty.");
                 string costumeCategory = value.Trim();
-                if (costumeCategory != "Royal" && costumeCategory != "Historical" && costumeCategory != "Masquerade")
-                    throw new ArgumentException("Category must be Royal, Historical or Masquerade.");
+                if (costumeCategory != "Royal" && costumeCategory != "Historical" && costumeCategory != "Masquerade"
+                    && costumeCategory != "Decades" && costumeCategory != "After Dark"
+                    && costumeCategory != "Festive" && costumeCategory != "Party")
+                    throw new ArgumentException("Category must be Royal, Historical, Masquerade, Decades, After Dark, Festive or Party.");
                 _costumeCategory = costumeCategory;
                     
             }
