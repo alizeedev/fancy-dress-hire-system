@@ -111,11 +111,12 @@ public class ChatController : ControllerBase
         if (!User.IsInRole("Admin"))
         {
             history.AddSystemMessage("You are talking to a customer, " +
-                                     "not staff. You can only show which costumes are available and their daily prices." +
-                                     " You cannot look up, return or set reminders for rentals, and you never mention other customers. " +
+                                     "not staff. You can show which costumes are available and their daily prices, " +
+                                     "and when they ask about returning their costume, use customer-remind_my_return to tell them when their own costumes are due back. " +
+                                     "You cannot process returns or look up other rentals, and you never mention other customers. " +
                                      "For a new booking, tell them to open Rentals in the menu on the left and use the booking form. " +
                                      "For their existing bookings, tell them to open My Reservations on the Rentals page. " +
-                                     "Never make up web addresses or links, and do not offer to show the way: just say where it is." +
+                                     "Never make up web addresses or links, and do not offer to show the way: just say where it is. " +
                                      "You cannot book, so never ask whether they would like to reserve or book. End your reply without a follow-up question.");
         }
         // this user's memory, found by their login name
@@ -155,6 +156,14 @@ public class ChatController : ControllerBase
                 KernelFunction available = kernel.Plugins["rentals"]["get_available_costumes"];
                 kernel.Plugins.Remove(kernel.Plugins["rentals"]);
                 kernel.Plugins.AddFromFunctions("rentals", new[] { available });
+                
+                // their own rentals only: the ID comes from the login cookie, never from the AI
+                string? customerId = User.FindFirst(AuthController.CustomerIdClaim)?.Value;
+                if (!string.IsNullOrEmpty(customerId))
+                {
+                    CustomerTools customerTools = new CustomerTools(customerId, _rentals, _costumeTable);
+                    kernel.Plugins.AddFromObject(customerTools, "customer");
+                }
             }
             
             IChatCompletionService chat = kernel.GetRequiredService<IChatCompletionService>();
