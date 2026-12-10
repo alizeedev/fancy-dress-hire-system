@@ -24,10 +24,6 @@ async function init() {
         return;   /* not logged in: api.js already sent us to login */
     }
 
-    /* 2. Show today's date in the topbar. */
-    document.getElementById("todayDate").textContent =
-        new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-
     /* 3. Load stats for this role and fill the tiles + recent list. */
     const role = (me.userRole || "").toLowerCase();
     try {
