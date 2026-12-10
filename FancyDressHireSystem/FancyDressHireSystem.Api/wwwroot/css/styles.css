@@ -6568,3 +6568,435 @@ table.atelier .badge--available { background: rgba(47, 107, 79, 0.14); color: va
     .collection-more:hover small {
         color: var(--gold-light);
     }
+
+/* ============================================================
+   THE ATELIER
+   Full-viewport hero. CTA reveals non-interactive marquee + form.
+   Dropdowns use the app-wide .dd styling via dropdown.js.
+   ============================================================ */
+
+.atelier-body {
+    padding: 0 !important;
+    gap: 0;
+    max-width: none;
+}
+
+.content:has(.atelier-body) .topbar {
+    display: none;
+}
+
+/* ----- Hero (full viewport) ----- */
+.atelier-hero {
+    position: relative;
+    min-height: 100vh;
+    color: var(--ivory);
+    background-image: linear-gradient(90deg, rgba(7,27,23,0.85) 0%, rgba(7,27,23,0.55) 45%, rgba(7,27,23,0.1) 85%), url("../images/myatelier-hero.jpg"), linear-gradient(135deg, var(--emerald-deep), var(--emerald-light));
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 3rem clamp(2rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--gold);
+}
+
+.atelier-hero__inner {
+    max-width: 540px;
+    position: relative;
+    z-index: 1;
+}
+
+.atelier-hero__eyebrow {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+    .atelier-hero__eyebrow::after {
+        content: "";
+        display: inline-block;
+        width: 48px;
+        height: 1px;
+        background: var(--gold);
+    }
+
+.atelier-hero__mark {
+    color: var(--gold-light);
+    font-size: 0.9rem;
+}
+
+.atelier-hero__title {
+    font-family: var(--serif);
+    font-size: clamp(3.4rem, 6vw, 5.4rem);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ivory);
+    margin: 0 0 1.1rem;
+    letter-spacing: -0.01em;
+}
+
+    .atelier-hero__title em {
+        font-style: italic;
+        color: var(--gold-light);
+    }
+
+.atelier-hero__tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 1.6rem;
+}
+
+.atelier-hero__sub {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--ivory-warm);
+    max-width: 24rem;
+    margin-bottom: 2rem;
+}
+
+.atelier-hero__cta {
+    display: inline-block;
+}
+
+/* ----- Marquee (non-interactive, decorative) ----- */
+.atelier-marquee {
+    background: var(--emerald-deep);
+    padding: 2.4rem 0 2.6rem;
+    border-bottom: 1px solid rgba(201,165,106,0.4);
+    position: relative;
+    overflow: hidden;
+    animation: atelier-fade-in 0.6s var(--ease);
+}
+
+    .atelier-marquee[hidden] {
+        display: none;
+    }
+
+.atelier-marquee__head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+    padding: 0 2rem;
+}
+
+.atelier-marquee__rule {
+    width: clamp(40px, 8vw, 90px);
+    height: 1px;
+    background: var(--gold);
+}
+
+.atelier-marquee__eyebrow {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.atelier-marquee__viewport {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.atelier-marquee__track {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    animation: atelier-marquee 55s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes atelier-marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.atelier-marquee__item {
+    width: 160px;
+    flex-shrink: 0;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+}
+
+.atelier-marquee__image {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(160deg, var(--emerald-light), var(--emerald-deep));
+    border: 1px solid var(--gold);
+    outline: 1px solid rgba(216,193,154,0.3);
+    outline-offset: 3px;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 0.7rem;
+}
+
+    .atelier-marquee__image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.atelier-marquee__name {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--ivory);
+    line-height: 1.2;
+    padding: 0 0.3rem;
+}
+
+.atelier-marquee__era {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--gold-light);
+    margin-top: 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .atelier-marquee__track {
+        animation: none;
+    }
+}
+
+/* ----- Form ----- */
+.atelier-form {
+    background: var(--paper, #FBF5E8);
+    padding: 3.5rem clamp(2rem, 6vw, 5rem);
+    text-align: center;
+    animation: atelier-fade-in 0.6s var(--ease);
+}
+
+    .atelier-form[hidden] {
+        display: none;
+    }
+
+.atelier-form__inner {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.atelier-form__head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.atelier-form__rule {
+    width: clamp(40px, 8vw, 90px);
+    height: 1px;
+    background: var(--gold);
+}
+
+.atelier-form__eyebrow {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+}
+
+.atelier-form__title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    color: var(--emerald);
+    line-height: 1.1;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.01em;
+}
+
+.atelier-form__sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-soft, #5A5A55);
+    margin-bottom: 2rem;
+}
+
+.atelier-fields {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem 1.6rem;
+    text-align: left;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+    .atelier-fields .field {
+        margin-bottom: 0;
+    }
+
+.atelier-form__submit {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 1rem;
+    padding: 1rem 2.4rem !important;
+}
+
+/* ----- Results ----- */
+.atelier-results {
+    background: var(--parchment, #F1E6D0);
+    padding: 4rem clamp(2rem, 6vw, 5rem) 5rem;
+    text-align: center;
+    animation: atelier-fade-in 0.6s var(--ease);
+}
+
+    .atelier-results[hidden] {
+        display: none;
+    }
+
+.atelier-results__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.atelier-results__eyebrow {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 0.6rem;
+}
+
+.atelier-results__title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--emerald);
+    margin-bottom: 2.4rem;
+    letter-spacing: 0.01em;
+}
+
+.atelier-results .costume-grid {
+    text-align: left;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.atelier-results__nav {
+    margin-top: 3rem;
+}
+
+.atelier-results .costume-card {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: atelier-reveal 0.6s var(--ease) forwards;
+}
+
+    .atelier-results .costume-card:nth-child(1) {
+        animation-delay: 0.05s;
+    }
+
+    .atelier-results .costume-card:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    .atelier-results .costume-card:nth-child(3) {
+        animation-delay: 0.25s;
+    }
+
+    .atelier-results .costume-card:nth-child(4) {
+        animation-delay: 0.35s;
+    }
+
+    .atelier-results .costume-card:nth-child(5) {
+        animation-delay: 0.45s;
+    }
+
+    .atelier-results .costume-card:nth-child(6) {
+        animation-delay: 0.55s;
+    }
+
+@keyframes atelier-reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes atelier-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.atelier-empty {
+    max-width: 440px;
+    margin: 1rem auto 0;
+    padding: 2.5rem 2rem;
+    background: #fff;
+    border: 1px solid rgba(201, 165, 106, 0.4);
+    border-radius: 6px;
+    outline: 1px solid rgba(201, 165, 106, 0.25);
+    outline-offset: -8px;
+}
+
+.atelier-empty__eyebrow {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 0.8rem;
+}
+
+.atelier-empty__text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--charcoal);
+    margin-bottom: 1.4rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+    .atelier-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .atelier-hero {
+        min-height: 480px;
+        padding: 2.5rem 1.4rem;
+    }
+
+    .atelier-hero__title {
+        font-size: 3rem;
+    }
+}
+.atelier-form__note {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--danger);
+    margin-top: 0.5rem;
+    min-height: 1.2rem;
+}
