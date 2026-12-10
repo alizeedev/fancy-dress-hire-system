@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Atelier — The Atelier</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="shell">
+
+        <aside class="sidebar">
+            <a href="dashboard.html" class="sidebar__brand">
+                <img src="images/logo-mono.png" alt="The Grand Atelier" class="sidebar__logo">
+                <span class="sidebar__name">THE GRAND<br>ATELIER</span>
+            </a>
+            <ul class="sidebar__nav">
+                <li><a href="dashboard.html" class="sidebar__link">Dashboard</a></li>
+                <li><a href="costumes.html" class="sidebar__link">Collection</a></li>
+                <li><a href="atelier.html" class="sidebar__link is-active">The Atelier</a></li>
+                <li><a href="rentals.html" class="sidebar__link">Reservations</a></li>
+            </ul>
+            <p class="sidebar__note">"Costume is the silent storyteller."</p>
+            <div class="sidebar__profile">
+                <span class="sidebar__avatar" id="sideAvatar">S</span>
+                <span class="sidebar__who">
+                    <span class="sidebar__username" id="sideUser">Sophia</span>
+                    <span class="sidebar__role" id="sideRole">Admin</span>
+                </span>
+                <button class="sidebar__logout" id="logoutBtn" title="Sign out">⏻</button>
+            </div>
+        </aside>
+
+        <div class="content">
+
+            <div class="content__body atelier-body">
+
+                <section class="atelier-hero">
+                    <div class="atelier-hero__inner">
+                        <p class="atelier-hero__eyebrow">Styled by The Grand Atelier <span class="atelier-hero__mark">✦</span></p>
+                        <h1 class="atelier-hero__title">The <em>Atelier</em></h1>
+                        <p class="atelier-hero__tagline">Discover. Imagine. Be Extraordinary.</p>
+                        <p class="atelier-hero__sub">Find your perfect look, explore curated styles, and get inspired for every occasion.</p>
+                        <button type="button" class="btn btn--primary atelier-hero__cta" id="atelierOpen">Find your look →</button>
+                    </div>
+                </section>
+
+                <section class="atelier-marquee" id="atelierMarquee" hidden aria-hidden="true">
+                    <div class="atelier-marquee__head">
+                        <span class="atelier-marquee__rule"></span>
+                        <p class="atelier-marquee__eyebrow">In the atelier this season</p>
+                        <span class="atelier-marquee__rule"></span>
+                    </div>
+                    <div class="atelier-marquee__viewport">
+                        <div class="atelier-marquee__track" id="atelierMarqueeTrack"></div>
+                    </div>
+                </section>
+
+                <section class="atelier-form" id="find-your-look" hidden>
+                    <div class="atelier-form__inner">
+                        <div class="atelier-form__head">
+                            <span class="atelier-form__rule"></span>
+                            <p class="atelier-form__eyebrow">Personalised Styling</p>
+                            <span class="atelier-form__rule"></span>
+                        </div>
+                        <h2 class="atelier-form__title">Find your look</h2>
+                        <p class="atelier-form__sub">Tell us what you're looking for and we will show you the pieces that match.</p>
+
+                        <form class="atelier-fields" id="atelierQuizForm" novalidate>
+                            <div class="field">
+                                <label for="qOccasion">Occasion</label>
+                                <select name="occasion" id="qOccasion"></select>
+                            </div>
+                            <div class="field">
+                                <label for="qEra">Era</label>
+                                <select name="era" id="qEra"></select>
+                            </div>
+                            <div class="field">
+                                <label for="qBudget">Budget per day</label>
+                                <select name="budget" id="qBudget"></select>
+                            </div>
+                            <div class="field">
+                                <label for="qGender">For whom</label>
+                                <select name="gender" id="qGender"></select>
+                            </div>
+                            <button type="submit" class="btn btn--primary atelier-form__submit">Get recommendations →</button>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="atelier-results" id="atelierResults" hidden>
+                    <div class="atelier-results__inner">
+                        <p class="atelier-results__eyebrow">Your curated selection</p>
+                        <h2 class="atelier-results__title" id="atelierHeadline">Pieces for your moment</h2>
+                        <div class="costume-grid" id="atelierGrid"></div>
+                        <div class="atelier-results__nav">
+                            <button type="button" class="btn btn--outline" id="atelierRestart">Begin again</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal">
+            <div class="modal__icon"><img src="images/logo-mono.png" alt=""></div>
+            <h2 class="modal__title">Leave the Atelier?</h2>
+            <p class="modal__text">You are about to sign out of the management platform.</p>
+            <div class="modal__actions">
+                <button class="btn btn--outline" id="logoutCancel">Cancel</button>
+                <button class="btn btn--primary" id="logoutConfirm">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/atelier.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/dropdown.js"></script>
+</body>
+</html>

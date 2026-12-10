@@ -35,6 +35,14 @@ async function init() {
             `<div class="empty-state">Could not load the collection.</div>`;
     }
 
+    /* Landed here from the Atelier Details button? Open the modal
+       straight away for the picked costume (admin + customer). */
+    const params = new URLSearchParams(window.location.search);
+    const focusId = params.get("focus");
+    if (focusId) {
+        setTimeout(function () { openDetails(focusId); }, 200);
+    }
+
     /* Category dropdown filters the grid. */
     document.getElementById("categorySelect").addEventListener("change", function (e) {
         activeCategory = e.target.value;
