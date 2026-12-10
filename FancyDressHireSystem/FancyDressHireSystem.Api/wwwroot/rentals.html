@@ -46,7 +46,6 @@
                     <div class="topbar__crumb">Register</div>
                     <h1 class="topbar__title">Reservations</h1>
                 </div>
-                <div class="topbar__date" id="todayDate">—</div>
             </div>
 
             <div class="content__body">
@@ -92,17 +91,22 @@
                         <form id="hireForm" novalidate>
                             <!-- Admins choose the customer; customers book for themselves. -->
                             <div class="field" data-admin-only>
-                                <label for="customerSelect">Customer</label>
+                                <label>Customer</label>
                                 <div class="field-with-btn">
                                     <select id="customerSelect"></select>
                                     <button type="button" class="btn btn--outline field-add-btn" id="newCustomerBtn">+ New</button>
                                 </div>
                             </div>
 
-                            <!-- Costume dropdown (only available ones) -->
+                            <!-- Costume picker: button opens a visual grid picker -->
                             <div class="field">
-                                <label for="costumeSelect">Costume</label>
-                                <select id="costumeSelect"></select>
+                                <label>Costume</label>
+                                <div class="picker">
+                                    <input type="text" id="costumePickerDisplay" class="picker__display"
+                                           readonly placeholder="Choose a costume" aria-label="Chosen costume">
+                                    <input type="hidden" id="costumeSelect" value="">
+                                    <button type="button" class="btn btn--outline picker__btn" id="costumePickerBtn">Choose</button>
+                                </div>
                             </div>
 
                             <!-- Dates -->
@@ -274,6 +278,28 @@
                 <button type="button" class="btn btn--outline" data-close>Close</button>
                 <button type="button" class="btn btn--primary" id="receiptPrint">Print</button>
             </div>
+        </div>
+    </div>
+
+
+    <!-- ===== COSTUME PICKER MODAL =====
+         Opens from the "Choose" button next to the Costume field.
+         Mini grid of available costumes with photo, name, era, price. -->
+    <div class="modal-overlay" id="costumePickerModal">
+        <div class="modal modal--wide">
+            <button class="modal__close" data-close-picker aria-label="Close">×</button>
+            <div class="picker-modal__head">
+                <h2 class="modal__title">Choose a costume</h2>
+                <div class="picker-modal__filters">
+                    <select id="pickerCategory" class="picker-modal__select">
+                        <option value="">All categories</option>
+                    </select>
+                    <div class="picker-modal__search">
+                        <input type="text" id="pickerSearch" placeholder="Search by name or era" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="picker-grid" id="pickerGrid"></div>
         </div>
     </div>
 

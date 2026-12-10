@@ -15,17 +15,13 @@ document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
 
-    /* Show who is logged in, in the sidebar chip. Today's date in the topbar.
-       applyRole tags the body so admin-only buttons hide for customers. */
+    /* Show who is logged in, in the sidebar chip.
+      applyRole tags the body so admin-only buttons hide for customers. */
     try {
         const me = await apiGet("/api/auth/me");
         fillSidebar(me);
         applyRole(me);
     } catch (e) { return; }
-
-    const dateEl = document.getElementById("todayDate");
-    if (dateEl) dateEl.textContent =
-        new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
     /* Load every costume once, then show them. */
     try {

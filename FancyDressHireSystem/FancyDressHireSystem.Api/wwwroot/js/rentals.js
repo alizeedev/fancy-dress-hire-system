@@ -58,11 +58,6 @@ async function init() {
         }
     } catch (e) { return; }
 
-    /* 2. Today's date in the topbar. */
-    const dateEl = document.getElementById("todayDate");
-    if (dateEl) dateEl.textContent =
-        new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-
     /* 3. Calendar (everyone) */
     const today = new Date();
     calendarYear = today.getFullYear();
@@ -92,23 +87,21 @@ async function init() {
     document.getElementById("hireForm").addEventListener("submit", submitHire);
 
     /* 6. Pre-select a costume if the URL has ?costumeId=GA015.
-       This is how the "Reserve" button on the Collection page lands
-       users here with the piece already chosen. */
+   This is how the "Reserve" button on the Collection page lands
+   users here with the piece already chosen. */
     const params = new URLSearchParams(window.location.search);
     const preselectId = params.get("costumeId");
     if (preselectId) {
-        const select = document.getElementById("costumeSelect");
-        /* only set it if the option exists, so a stale link does not
-           break the form. */
-        if ([...select.options].some(o => o.value === preselectId)) {
-            select.value = preselectId;
-            updateCost();   /* repaint preview + cost summary */
-        }
+        const match = availableCostumes.find(c => c.costumeId === preselectId);
+        if (match) pickCostume(match);
     }
     updatePreview();   /* draw the empty state if nothing is picked */
 
     /* 6. Receipt modal: Close + Print + click-outside + Escape */
     wireReceiptModal();
+
+    /* 7. Costume picker modal: open from Choose button, search inside */
+    wirePickerModal();
 
     /* Logout is handled by logout.js. */
 }
@@ -261,21 +254,104 @@ function stripTime(d) {
 async function loadCostumes() {
     const all = await apiGet("/api/costumes");
     availableCostumes = all.filter(isCostumeAvailable);
+    fillCategoryFilter();
+    renderPicker();
+}
 
-    const select = document.getElementById("costumeSelect");
-    select.innerHTML = "<option value=''>— Choose a costume —</option>";
-    availableCostumes.forEach(function (c) {
-        const opt = document.createElement("option");
-        opt.value = c.costumeId;
-        opt.textContent = c.costumeName + " (Rs " + c.dailyHirePrice + "/day)";
-        select.appendChild(opt);
+/* Build the category dropdown from the costumes actually in the DB.
+   Means new categories Anju adds just appear, no code change needed. */
+function fillCategoryFilter() {
+    const sel = document.getElementById("pickerCategory");
+    if (!sel) return;
+    const cats = Array.from(new Set(availableCostumes.map(c => c.category).filter(Boolean))).sort();
+    sel.innerHTML = '<option value="">All categories</option>'
+        + cats.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("");
+}
+
+/* Draw the picker grid. filter is the search string (name/era). */
+function renderPicker() {
+    const grid = document.getElementById("pickerGrid");
+    if (!grid) return;
+    const q = (document.getElementById("pickerSearch").value || "").trim().toLowerCase();
+    const cat = document.getElementById("pickerCategory").value;
+    const matches = availableCostumes.filter(function (c) {
+        if (cat && c.category !== cat) return false;
+        if (q === "") return true;
+        return (c.costumeName || "").toLowerCase().includes(q)
+            || (c.era || "").toLowerCase().includes(q);
     });
+    grid.innerHTML = "";
+    if (matches.length === 0) {
+        grid.innerHTML = '<div class="picker-empty">No costumes match that search.</div>';
+        return;
+    }
+    matches.forEach(function (c) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "picker-card";
+        card.dataset.id = c.costumeId;
+        card.innerHTML =
+            '<div class="picker-card__image">' +
+            '<img src="images/costumes/' + c.costumeId + '.png" alt="" ' +
+            'onerror="this.style.display=\'none\';">' +
+            '<div class="picker-card__mono">G<i>A</i></div>' +
+            '</div>' +
+            '<div class="picker-card__body">' +
+            '<div class="picker-card__name">' + escapeHtml(c.costumeName) + '</div>' +
+            '<div class="picker-card__meta">' + escapeHtml(c.category || "") +
+            (c.era ? ' · ' + escapeHtml(c.era) : '') + '</div>' +
+            '<div class="picker-card__price">Rs ' + c.dailyHirePrice + ' / day</div>' +
+            '</div>';
+        card.addEventListener("click", function () { pickCostume(c); });
+        grid.appendChild(card);
+    });
+}
+
+/* A costume was chosen. Fill the display + hidden input, fire change
+   so updateCost/updatePreview react, close the modal. */
+function pickCostume(c) {
+    const display = document.getElementById("costumePickerDisplay");
+    const hidden = document.getElementById("costumeSelect");
+    display.value = c.costumeName + "  (Rs " + c.dailyHirePrice + "/day)";
+    hidden.value = c.costumeId;
+    hidden.dispatchEvent(new Event("change", { bubbles: true }));
+    document.getElementById("costumePickerModal").classList.remove("is-open");
+}
+
+function wirePickerModal() {
+    const overlay = document.getElementById("costumePickerModal");
+    const btn = document.getElementById("costumePickerBtn");
+    const display = document.getElementById("costumePickerDisplay");
+    const search = document.getElementById("pickerSearch");
+    if (!overlay || !btn) return;
+
+    function open() {
+        renderPicker(search.value);
+        overlay.classList.add("is-open");
+        setTimeout(function () { search.focus(); }, 50);
+    }
+
+    btn.addEventListener("click", open);
+
+    overlay.querySelectorAll("[data-close-picker]").forEach(function (b) {
+        b.addEventListener("click", function () { overlay.classList.remove("is-open"); });
+    });
+    overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) overlay.classList.remove("is-open");
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && overlay.classList.contains("is-open")) {
+            overlay.classList.remove("is-open");
+        }
+    });
+    search.addEventListener("input", renderPicker);
+    document.getElementById("pickerCategory").addEventListener("change", renderPicker);
 }
 
 async function loadCustomers() {
     const customers = await apiGet("/api/customers");
     const select = document.getElementById("customerSelect");
-    select.innerHTML = "<option value=''>— Choose a customer —</option>";
+    select.innerHTML = "<option value=''>Choose a customer</option>";
     customers.forEach(function (cust) {
         const opt = document.createElement("option");
         opt.value = cust.customerId;
