@@ -21,8 +21,4 @@
     <ProjectReference Include="..\FancyDressHireSystem.Core\FancyDressHireSystem.Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="wwwroot\images\costumes\" />
-  </ItemGroup>
-
 </Project>
