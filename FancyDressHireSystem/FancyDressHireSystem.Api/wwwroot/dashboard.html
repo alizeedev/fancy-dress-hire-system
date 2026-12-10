@@ -230,9 +230,13 @@
                      These are tied to what the backend tools can actually
                      answer, so examiners see real answers at viva. -->
                 <div class="chat-chips">
-                    <button type="button" class="chat-chip" data-prompt="Which rentals are overdue?">Overdue rentals</button>
-                    <button type="button" class="chat-chip" data-prompt="What is the late fee for R007?">Late fee for R007</button>
-                    <button type="button" class="chat-chip" data-prompt="Where is GA015 kept in the storeroom?">Locate GA015</button>
+                    <!-- staff only -->
+                    <button type="button" class="chat-chip" data-admin-only data-prompt="Which rentals are overdue?">Overdue rentals</button>
+                    <button type="button" class="chat-chip" data-admin-only data-prompt="What is the late fee for R007?">Late fee for R007</button>
+                    <button type="button" class="chat-chip" data-admin-only data-prompt="Where is GA015 kept in the storeroom?">Locate GA015</button>
+                    <!-- customers only -->
+                    <button type="button" class="chat-chip" data-customer-only data-prompt="Remind me to return my costume">When is my costume due?</button>
+                    <button type="button" class="chat-chip" data-customer-only data-prompt="Which costumes are available?">Available costumes</button>
                 </div>
             </div>
 
