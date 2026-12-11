@@ -173,7 +173,7 @@ namespace FancyDressHireSystem.Core.Data
             }
             catch (SqlException)
             {
-                throw new InvalidOperationException("Database is not available.");
+                throw new InvalidOperationException("Database is not available");
             }
         }
 

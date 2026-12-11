@@ -35,7 +35,7 @@ namespace FancyDressHireSystem.Core.Data
             catch (SqlException)
             {
                 await connection.DisposeAsync();
-                throw new InvalidOperationException("Could not connect to the database. Please check that Sql Server is running");
+                throw new InvalidOperationException("Database is not available");
             }
             return connection;
         }
