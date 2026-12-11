@@ -46,12 +46,15 @@
                         <h1 class="atelier-hero__title">The <em>Atelier</em></h1>
                         <p class="atelier-hero__tagline">Discover. Imagine. Be Extraordinary.</p>
                         <p class="atelier-hero__sub">Find your perfect look, explore curated styles, and get inspired for every occasion.</p>
-                        <button type="button" class="btn btn--primary atelier-hero__cta" id="atelierOpen">Find your look →</button>
+                        <div class="atelier-hero__actions">
+                            <button type="button" class="btn btn--primary atelier-hero__cta" id="atelierOpen">Find your look →</button>
+                            <button type="button" class="btn btn--ghost" id="atelierSurprise">Surprise me ✦</button>
+                        </div>
                     </div>
                 </section>
-
-                <section class="atelier-marquee" id="atelierMarquee" hidden aria-hidden="true">
-                    <div class="atelier-marquee__head">
+                
+                <section class="atelier-marquee" id="atelierMarquee">
+                    <div class="atelier-marquee__head" data-reveal>
                         <span class="atelier-marquee__rule"></span>
                         <p class="atelier-marquee__eyebrow">In the atelier this season</p>
                         <span class="atelier-marquee__rule"></span>
@@ -61,15 +64,31 @@
                     </div>
                 </section>
 
-                <section class="atelier-form" id="find-your-look" hidden>
-                    <div class="atelier-form__inner">
-                        <div class="atelier-form__head">
-                            <span class="atelier-form__rule"></span>
-                            <p class="atelier-form__eyebrow">Personalised Styling</p>
-                            <span class="atelier-form__rule"></span>
+                <!-- Shop by collection: one photo tile per collection -->
+                <section class="atelier-collections">
+                    <div class="atelier-form__head" data-reveal>
+                        <span class="atelier-form__rule"></span>
+                        <p class="atelier-form__eyebrow">Shop by collection</p>
+                        <span class="atelier-form__rule"></span>
+                    </div>
+                    <h2 class="atelier-form__title" data-reveal>Explore the collections</h2>
+                    <div class="atelier-collections__grid" id="atelierCollections" data-reveal></div>
+                </section>
+                
+                <!-- The atelier suggests: Surprise me, always on the page -->
+                <section class="atelier-spotlight" id="atelierSpotlight">
+                    <div class="atelier-spotlight__inner" id="atelierSpotlightInner" data-reveal></div>
+                </section>
+
+                <!-- Find your look: always on the page now -->
+                <section class="atelier-form" id="find-your-look">
+                    <div class="atelier-quiz" data-reveal>
+                        <div class="atelier-quiz__intro">
+                            <p class="atelier-form__eyebrow">Personalised styling</p>
+                            <h2 class="atelier-quiz__title">Find your <em>look</em></h2>
+                            <p class="atelier-quiz__text">Answer four questions and the atelier will choose the pieces for you.</p>
+                            <span class="atelier-quiz__star">✦</span>
                         </div>
-                        <h2 class="atelier-form__title">Find your look</h2>
-                        <p class="atelier-form__sub">Tell us what you're looking for and we will show you the pieces that match.</p>
 
                         <form class="atelier-fields" id="atelierQuizForm" novalidate>
                             <div class="field">
@@ -97,13 +116,70 @@
                     <div class="atelier-results__inner">
                         <p class="atelier-results__eyebrow">Your curated selection</p>
                         <h2 class="atelier-results__title" id="atelierHeadline">Pieces for your moment</h2>
+                        <p class="atelier-results__note" id="atelierResultsNote" hidden></p>
                         <div class="costume-grid" id="atelierGrid"></div>
                         <div class="atelier-results__nav">
                             <button type="button" class="btn btn--outline" id="atelierRestart">Begin again</button>
+                            <button type="button" class="btn btn--primary" id="atelierAsk">Ask the Concierge ✦</button>
                         </div>
                     </div>
                 </section>
 
+                <!-- How the Atelier works: three medallions -->
+                <section class="atelier-process">
+                    <div class="atelier-form__head" data-reveal>
+                        <span class="atelier-form__rule"></span>
+                        <p class="atelier-form__eyebrow">How it works</p>
+                        <span class="atelier-form__rule"></span>
+                    </div>
+                    <h2 class="atelier-process__title" data-reveal>A simple process,<br><em>a timeless experience.</em></h2>
+                    <div class="atelier-process__divider" data-reveal><span>✦</span></div>
+
+                    <ol class="atelier-process__steps" data-reveal>
+                        <li class="process-step" style="--i: 0">
+                            <div class="process-step__medal">
+                                <span class="process-step__num"><b>1</b></span>
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="6" r="2"/><path d="M24 8v4M17 12h14l-2 8c-1 3 1 6 3 9l3 7H13l3-7c2-3 4-6 3-9zM24 36v6M18 42h12M19 18c3 2 7 2 10 0"/></svg>
+                            </div>
+                            <h3 class="process-step__title">Explore</h3>
+                            <p class="process-step__text">Browse our curated collections.</p>
+                        </li>
+                        <li class="process-arrow" style="--i: 0" aria-hidden="true"></li>
+                        <li class="process-step" style="--i: 1">
+                            <div class="process-step__medal">
+                                <span class="process-step__num"><b>2</b></span>
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="28" height="26" rx="3"/><path d="M5 17h28M12 5v7M26 5v7M10 23h3M16 23h3M22 23h3M10 29h3M16 29h3"/><circle cx="34" cy="34" r="9"/><path d="M34 29v5l3 2"/></svg>
+                            </div>
+                            <h3 class="process-step__title">Reserve</h3>
+                            <p class="process-step__text">Choose your dates with ease.</p>
+                        </li>
+                        <li class="process-arrow" style="--i: 1" aria-hidden="true"></li>
+                        <li class="process-step" style="--i: 2">
+                            <div class="process-step__medal">
+                                <span class="process-step__num"><b>3</b></span>
+                                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22c-4-6-15-11-17-4s9 8 17 4c8 4 19 3 17-4s-13-2-17 4z"/><circle cx="24" cy="22" r="2.5"/><path d="M22 24l-7 16 4-2 2 4 4-17M26 24l7 16-4-2-2 4-4-17"/></svg>
+                            </div>
+                            <h3 class="process-step__title">Enjoy</h3>
+                            <p class="process-step__text">Step into your chosen era.</p>
+                        </li>
+                    </ol>
+
+                    <div class="atelier-process__divider atelier-process__divider--end" data-reveal><span>✦</span></div>
+                </section>
+
+                <!-- Closing invitation -->
+                <section class="atelier-finale">
+                    <div class="atelier-finale__inner" data-reveal>
+                        <span class="atelier-finale__star">✦</span>
+                        <p class="atelier-finale__quote">
+                            <span>Costume</span> <span>is</span> <span>the</span> <span><em>silent</em></span> <span><em>storyteller.</em></span>
+                        </p>
+                        <p class="atelier-finale__sub">Every piece in the archive is waiting for its next story.</p>
+                        <a class="btn btn--ghost" href="costumes.html">View the collection →</a>
+                    </div>
+                </section>
+                
+                
             </div>
         </div>
     </div>
@@ -120,9 +196,76 @@
         </div>
     </div>
 
+    <!-- ===== ATELIER CONCIERGE (chat bubble + panel) ===== -->
+    <button type="button" class="chat-bubble" id="chatBubble" aria-label="Open the Atelier Concierge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+    </button>
+
+    <div class="chat-panel" id="chatPanel" aria-hidden="true">
+        <div class="chat-panel__resize" id="chatResize" aria-hidden="true" title="Drag to resize"></div>
+        <div class="chat-panel__head">
+            <div class="chat-panel__brand">
+                <div class="chat-panel__mark"><i>A</i></div>
+                <div>
+                    <div class="chat-panel__title">Atelier Concierge</div>
+                    <div class="chat-panel__sub">AI Assistant · Collection &amp; Reservations</div>
+                </div>
+            </div>
+            <div class="chat-panel__actions">
+                <button type="button" class="chat-panel__icon-btn" id="chatMaxBtn" aria-label="Maximize" title="Maximize">
+                    <svg class="icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 10V4h6M20 10V4h-6M4 14v6h6M20 14v6h-6"></path>
+                    </svg>
+                    <svg class="icon-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10 4H4v6M14 4h6v6M10 20H4v-6M14 20h6v-6"></path>
+                    </svg>
+                </button>
+                <button type="button" class="chat-panel__close" id="chatClose" aria-label="Close">&times;</button>
+            </div>
+        </div>
+
+        <div class="chat-panel__messages" id="chatMessages">
+            <div class="chat-divider">
+                <span class="chat-divider__line"></span>
+                <span class="chat-divider__label">Today</span>
+                <span class="chat-divider__line"></span>
+            </div>
+
+            <div class="chat-welcome" id="chatWelcome">
+                <div class="chat-welcome__sparkle">&#10022;</div>
+                <h3 class="chat-welcome__title">How may I assist you, <em id="chatWelcomeName">there</em>?</h3>
+                <p class="chat-welcome__sub">Find a costume, check availability, or prepare a reservation.</p>
+
+                <div class="chat-chips">
+                    <!-- staff only -->
+                    <button type="button" class="chat-chip" data-admin-only data-prompt="Which rentals are overdue?">Overdue rentals</button>
+                    <button type="button" class="chat-chip" data-admin-only data-prompt="What is the late fee for R007?">Late fee for R007</button>
+                    <button type="button" class="chat-chip" data-admin-only data-prompt="Where is GA015 kept in the storeroom?">Locate GA015</button>
+                    <!-- customers only -->
+                    <button type="button" class="chat-chip" data-customer-only data-prompt="Remind me to return my costume">When is my costume due?</button>
+                    <button type="button" class="chat-chip" data-customer-only data-prompt="Which costumes are available?">Available costumes</button>
+                </div>
+            </div>
+        </div>
+
+        <form class="chat-panel__form" id="chatForm" novalidate>
+            <input type="text" id="chatInput" name="chatInput"
+                   placeholder="Ask the Atelier Concierge…" autocomplete="off" maxlength="500">
+            <button type="submit" class="chat-panel__send" id="chatSend" aria-label="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+    </div>
+
     <script src="js/api.js"></script>
     <script src="js/atelier.js"></script>
     <script src="js/logout.js"></script>
     <script src="js/dropdown.js"></script>
+    <script src="js/chat.js"></script>
 </body>
 </html>

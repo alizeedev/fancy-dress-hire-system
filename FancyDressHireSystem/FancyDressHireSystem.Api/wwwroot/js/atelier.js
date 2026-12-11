@@ -1,7 +1,7 @@
 ﻿/* atelier.js - The Atelier page.
-   Hero visible first. Click Find your look → marquee + form reveal.
-   Dropdowns populate from the live catalogue only. Strict filters.
-   Marquee is decorative and not clickable. */
+   A scroll story: hero, the moving strip, then the 7 collections unveil
+   one after another. Find your look opens the quiz (exact or closest
+   matches), Surprise me shows one piece, Ask the Concierge opens the AI chat. */
 
 const ERA_DEFS = {
     "Antiquity to Medieval": ["Ancient Egyptian", "Ancient Roman", "Byzantine", "Iron Age", "Viking", "Medieval", "Heian", "Mughal"],
@@ -42,6 +42,8 @@ function inferGender(c) {
 
 let allCostumes = [];
 let availableBudgets = [];
+let lastAnswers = {};       /* the quiz answers, reused by Ask the Concierge */
+let lastSurpriseId = "";    /* so Surprise me never shows the same piece twice in a row */
 
 document.addEventListener("DOMContentLoaded", init);
 
@@ -60,10 +62,52 @@ async function init() {
 
     buildDropdowns();
     renderMarquee();   /* render the track now so it's ready when revealed */
+    renderCollections();
 
     document.getElementById("atelierOpen").addEventListener("click", openForm);
     document.getElementById("atelierQuizForm").addEventListener("submit", onSubmit);
     document.getElementById("atelierRestart").addEventListener("click", restart);
+    document.getElementById("atelierSurprise").addEventListener("click", function () { surpriseMe(true); });
+    document.getElementById("atelierAsk").addEventListener("click", askConcierge);
+    surpriseMe(false);   /* fill the "atelier suggests" section straight away */
+    
+    revealOnScroll(document.querySelectorAll("[data-reveal]"));
+    parallaxHero();
+}
+
+/* -----  cinematic reveal -----
+   Anything marked data-reveal gets .is-revealed the first time it
+   scrolls into view; the CSS turns that into the slow animations. */
+function revealOnScroll(elements) {
+    if (!("IntersectionObserver" in window)) {
+        elements.forEach(el => el.classList.add("is-revealed"));
+        return;
+    }
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    elements.forEach(el => observer.observe(el));
+}
+
+/* -----  the hero photo moves slower than the page (parallax) ----- */
+function parallaxHero() {
+    const hero = document.querySelector(".atelier-hero");
+    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let waiting = false;
+    window.addEventListener("scroll", function () {
+        if (waiting) return;
+        waiting = true;
+        requestAnimationFrame(function () {
+            const y = Math.min(window.scrollY, hero.offsetHeight);
+            hero.style.backgroundPositionY = "calc(50% + " + (y * 0.35) + "px)";
+            waiting = false;
+        });
+    });
 }
 
 function fillSidebar(me) {
@@ -76,17 +120,12 @@ function fillSidebar(me) {
     if (role && me.userRole) role.textContent = me.userRole;
 }
 
-/* CTA click: reveal marquee + form, scroll to them */
+
+
+/* Find your look (hero button): glide down to the quiz,
+   which is always on the page now. */
 function openForm() {
-    const marquee = document.getElementById("atelierMarquee");
-    const form = document.getElementById("find-your-look");
-    marquee.hidden = false;
-    form.hidden = false;
-    /* if marquee wasn't rendered yet (first load race), try again */
-    if (document.getElementById("atelierMarqueeTrack").childElementCount === 0) {
-        renderMarquee();
-    }
-    marquee.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("find-your-look").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 /* ----- Dropdowns: only options the catalogue can actually serve ----- */
@@ -134,10 +173,11 @@ function renderMarquee() {
         .slice(0, 20);
     if (show.length === 0) return;
 
+    /* each piece is a link to its details on the Collection page */
     const buildItem = function (c) {
-        const d = document.createElement("div");
+        const d = document.createElement("a");
         d.className = "atelier-marquee__item";
-        d.setAttribute("aria-hidden", "true");
+        d.href = "costumes.html?focus=" + encodeURIComponent(c.costumeId);
         d.innerHTML =
             '<div class="atelier-marquee__image">' +
             '<img src="images/costumes/' + c.costumeId + '.png" alt="" loading="lazy" onerror="this.remove()">' +
@@ -147,8 +187,15 @@ function renderMarquee() {
         return d;
     };
 
-    /* duplicate so the -50% CSS translate loops seamlessly */
-    [...show, ...show].forEach(c => track.appendChild(buildItem(c)));
+    /* duplicate so the -50% CSS translate loops seamlessly.
+   The copies are hidden from screen readers and the Tab key. */
+    show.forEach(c => track.appendChild(buildItem(c)));
+    show.forEach(function (c) {
+        const copy = buildItem(c);
+        copy.setAttribute("aria-hidden", "true");
+        copy.tabIndex = -1;
+        track.appendChild(copy);
+    });
 }
 
 /* ----- Submit: strict filtering ----- */
@@ -168,8 +215,18 @@ function onSubmit(event) {
         showAtelierNote("Please choose at least one detail so we can style your selection.");
         return;
     }
-    const matches = filterCostumes(allCostumes, answers);
-    renderResults(matches.slice(0, 12), answers);
+    lastAnswers = answers;
+
+    let matches = filterCostumes(allCostumes, answers);
+    let loosened = [];
+
+    /* nothing exact? loosen one filter at a time until something fits */
+    if (matches.length === 0) {
+        const closest = findClosest(answers);
+        matches = closest.items;
+        loosened = closest.loosened;
+    }
+    renderResults(matches.slice(0, 12), answers, loosened);
 
     const results = document.getElementById("atelierResults");
     results.hidden = false;
@@ -213,8 +270,38 @@ function filterCostumes(costumes, a) {
     });
 }
 
-function renderResults(items, answers) {
-    document.getElementById("atelierHeadline").textContent = composeHeadline(answers, items.length);
+/* Loosen the answers one at a time (budget first, then era, then
+   occasion) and return the first set of costumes that matches.
+   "For whom" is never loosened. */
+function findClosest(answers) {
+    const order = ["budget", "era", "occasion"];
+    const relaxed = Object.assign({}, answers);
+    const loosened = [];
+
+    for (let i = 0; i < order.length; i++) {
+        const key = order[i];
+        if (!relaxed[key]) continue;       /* not chosen, nothing to loosen */
+        relaxed[key] = "";
+        loosened.push(key);
+        const items = filterCostumes(allCostumes, relaxed);
+        if (items.length > 0) return { items: items, loosened: loosened };
+    }
+    return { items: [], loosened: loosened };
+}
+
+function renderResults(items, answers, loosened) {
+    loosened = loosened || [];
+    const note = document.getElementById("atelierResultsNote");
+
+    if (items.length > 0 && loosened.length > 0) {
+        /* closest matches, not exact ones */
+        document.getElementById("atelierHeadline").textContent = "Nothing exact, but these come close";
+        note.textContent = "We loosened your " + loosened.join(" and ") + " to find these.";
+        note.hidden = false;
+    } else {
+        document.getElementById("atelierHeadline").textContent = composeHeadline(answers, items.length);
+        note.hidden = true;
+    }
 
     const grid = document.getElementById("atelierGrid");
     grid.innerHTML = "";
@@ -222,8 +309,7 @@ function renderResults(items, answers) {
     if (items.length === 0) {
         grid.innerHTML = '<div class="atelier-empty">' +
             '<p class="atelier-empty__eyebrow">A note from the atelier</p>' +
-            '<p class="atelier-empty__text">The atelier is being curated for this combination. Tell us what you are looking for and our stylist will prepare suggestions.</p>' +
-            '<a class="btn btn--outline" href="mailto:styling@grandatelier.mu?subject=Styling%20request">Write to the stylist</a>' +
+            '<p class="atelier-empty__text">Nothing in the archive fits this combination yet. Ask our Concierge below and it will suggest something close.</p>' +
             '</div>';
         return;
     }
@@ -236,6 +322,7 @@ function renderResults(items, answers) {
             "<div class='costume-card__image'>" +
             "<img src='images/costumes/" + c.costumeId + ".png' alt='" + escapeHtml(c.costumeName) + "' class='costume-card__photo' loading='lazy' onerror=\"this.remove()\" onload=\"this.parentElement.classList.add('has-photo')\">" +
             "<span class='costume-card__placeholder'>GA</span>" +
+            "<span class='atelier-discover atelier-discover--card'>Discover piece →</span>" +
             "</div>" +
             "<div class='costume-card__body'>" +
             "<h3 class='costume-card__name'>" + escapeHtml(c.costumeName) + "</h3>" +
@@ -248,7 +335,12 @@ function renderResults(items, answers) {
             "</div>";
         grid.appendChild(card);
     });
-
+    /* clicking the photo opens the details too */
+    grid.querySelectorAll(".costume-card__image").forEach(function (img, i) {
+        img.addEventListener("click", function () {
+            window.location.href = "costumes.html?focus=" + encodeURIComponent(items[i].costumeId);
+        });
+    });
     grid.querySelectorAll(".costume-card__reserve").forEach(function (btn) {
         btn.addEventListener("click", function () {
             if (btn.disabled) return;
@@ -276,6 +368,112 @@ function composeHeadline(a, count) {
     if (count === 0) return "Nothing matches just yet";
     if (era) return "Pieces " + when + ", set in the " + era + who;
     return "Pieces " + when + who;
+}
+/* -----  Ask the Concierge (opens the AI chat with the request typed in) ----- */
+function conciergePrompt(a) {
+    let text = "Suggest some available costumes";
+    if (a.occasion) text += " for a " + a.occasion.toLowerCase();
+    if (a.gender === "Male") text += " for a man";
+    if (a.gender === "Female") text += " for a woman";
+    if (a.era) text += ", " + a.era + " style";
+    if (a.budget) text += ", budget " + a.budget + " per day";
+    return text + ".";
+}
+
+function askConcierge() {
+    /* openChat and sendMessage come from chat.js */
+    if (typeof openChat !== "function") return;
+    openChat();
+    sendMessage(conciergePrompt(lastAnswers));
+}
+
+/* -----  Shop by collection (one photo tile per collection) ----- */
+const COLLECTION_ORDER = ["Royal", "Historical", "Masquerade", "Decades", "After Dark", "Festive", "Party"];
+const COLLECTION_LINES = {
+    "Royal": "Crowns, courts and coronations",
+    "Historical": "Through the centuries",
+    "Masquerade": "Behind the mask",
+    "Decades": "From flappers to the 2010s",
+    "After Dark": "Gothic, velvet and candlelight",
+    "Festive": "Winter, Christmas and celebration",
+    "Party": "Made for the dance floor"
+};
+
+function renderCollections() {
+    const grid = document.getElementById("atelierCollections");
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    COLLECTION_ORDER.forEach(function (name) {
+        const pieces = allCostumes.filter(c => c.category === name);
+        if (pieces.length === 0) return;          /* skip empty collections */
+        const cover = pieces.find(c => c.availableQuantity > 0) || pieces[0];
+
+        const tile = document.createElement("a");
+        tile.className = "atelier-collection";
+        tile.href = "costumes.html?category=" + encodeURIComponent(name);
+        tile.style.setProperty("--i", grid.children.length);   /* 0, 1, 2... for the one-after-another delay */
+        tile.innerHTML =
+            '<img src="images/costumes/' + cover.costumeId + '.png" alt="" loading="lazy" onerror="this.remove()">' +
+            '<span class="atelier-collection__text">' +
+            '<span class="atelier-collection__name">' + escapeHtml(name) + '</span>' +
+            '<span class="atelier-collection__line">' + escapeHtml(COLLECTION_LINES[name] || "") + '</span>' +
+            '<span class="atelier-collection__count">' + pieces.length + ' pieces</span>' +
+            '<span class="atelier-discover">Discover →</span>' +
+            '</span>';
+        grid.appendChild(tile);
+    });
+}
+
+
+/* -----  Surprise me (one random available costume, shown big) -----
+   scrollTo = true when the hero button was clicked: glide down to it. */
+function surpriseMe(scrollTo) {
+    const pool = allCostumes.filter(c => c.availableQuantity > 0);
+    if (pool.length === 0) return;
+
+    let pick = pool[Math.floor(Math.random() * pool.length)];
+    while (pool.length > 1 && pick.costumeId === lastSurpriseId) {
+        pick = pool[Math.floor(Math.random() * pool.length)];
+    }
+    lastSurpriseId = pick.costumeId;
+
+    const inner = document.getElementById("atelierSpotlightInner");
+
+    /* already showing a piece? fade it out, then swap in the new one */
+    if (inner.childElementCount > 0) {
+        inner.classList.add("is-swapping");
+        setTimeout(function () {
+            fillSpotlight(inner, pick);
+            inner.classList.remove("is-swapping");
+        }, 350);
+    } else {
+        fillSpotlight(inner, pick);
+    }
+
+    if (scrollTo === true) {
+        document.getElementById("atelierSpotlight").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+/* draws one costume into the spotlight */
+function fillSpotlight(inner, pick) {
+    inner.innerHTML =
+        '<div class="atelier-spotlight__image">' +
+        '<img src="images/costumes/' + pick.costumeId + '.png" alt="' + escapeHtml(pick.costumeName) + '" onerror="this.remove()">' +
+        '</div>' +
+        '<div class="atelier-spotlight__info">' +
+        '<p class="atelier-form__eyebrow">The atelier suggests ✦</p>' +
+        '<h2 class="atelier-spotlight__name">' + escapeHtml(pick.costumeName) + '</h2>' +
+        '<p class="atelier-spotlight__meta">' + escapeHtml(pick.category) + (pick.era ? ' · ' + escapeHtml(pick.era) : '') + ' · Size ' + escapeHtml(pick.size || "-") + '</p>' +
+        '<p class="atelier-spotlight__price">Rs ' + pick.dailyHirePrice + ' <span>/ day</span></p>' +
+        '<div class="atelier-spotlight__actions">' +
+        '<a class="btn btn--primary" href="rentals.html?costumeId=' + encodeURIComponent(pick.costumeId) + '">Reserve</a>' +
+        '<a class="btn btn--outline" href="costumes.html?focus=' + encodeURIComponent(pick.costumeId) + '">Details</a>' +
+        '<button type="button" class="btn btn--link" id="atelierAnother">Another ↻</button>' +
+        '</div>' +
+        '</div>';
+    document.getElementById("atelierAnother").addEventListener("click", function () { surpriseMe(false); });
 }
 
 function restart() {

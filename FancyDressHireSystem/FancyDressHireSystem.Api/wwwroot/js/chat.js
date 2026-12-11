@@ -38,7 +38,9 @@ function scrollToBottom() {
 function escapeHtml(text) {
     const div = document.createElement("div");
     div.textContent = text;
-    return div.innerHTML;
+    /* also escape quotes: this function replaces the one in api.js,
+       and pages put names inside alt='...' attributes */
+    return div.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 /* ---- minimal markdown renderer for the bot's replies ----

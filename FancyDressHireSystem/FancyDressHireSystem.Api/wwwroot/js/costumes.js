@@ -18,6 +18,15 @@ document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
 
+    /* Landed here from an Atelier collection tile? (?category=Royal)
+       Pick that collection BEFORE dropdown.js draws the dropdown. */
+    const startCategory = new URLSearchParams(window.location.search).get("category");
+    const categorySelect = document.getElementById("categorySelect");
+    if (startCategory && Array.from(categorySelect.options).some(o => o.value === startCategory)) {
+        categorySelect.value = startCategory;
+        activeCategory = startCategory;
+    }
+
     /* Show who is logged in, in the sidebar chip.
       applyRole tags the body so admin-only buttons hide for customers. */
     try {
