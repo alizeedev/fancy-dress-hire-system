@@ -28,9 +28,9 @@ const BUDGET_DEFS = [
     { label: "Over Rs 1400", min: 1401, max: 99999 }
 ];
 
-const FEMALE_HINTS = ["gown", "lehenga", "kimono", "duchess", "lady", "queen", "empress", "tsarina", "countess", "princess", "swan", "witch", "widow", "flapper", "marquise", "courtesan", "shift dress", "tea dress", "party dress", "slip dress", "swing dress", "maxi dress", "bow dress", "full-skirt dress", "tulle dress"];
+const FEMALE_HINTS = ["gown", "lehenga", "kimono", "duchess", "lady", "queen", "empress", "tsarina", "countess", "princess", "swan", "witch", "widow", "flapper", "marquise", "courtesan", "shift dress", "tea dress", "party dress", "slip dress", "swing dress", "maxi dress", "bow dress", "full-skirt dress", "tulle dress", "saloon dress"];
 
-const MALE_HINTS = ["suit", "doublet", "uniform", "tailcoat", "officer", "sultan", "pharaoh", "king", "nobleman", "lord", "chieftain", "senator", "knight", "archduke", "musketeer", "tabard", "toga", "kaftan", "viking", "gangster", "overcoat", "maharaja", "captain", "rocker", "sorcerer", "tuxedo", "dinner jacket", "frock coat", "vampire coat", "prince", "blazer", "dickensian", "sash coat", "officer coat", "raven lord"];
+const MALE_HINTS = ["suit", "doublet", "uniform", "tailcoat", "officer", "sultan", "pharaoh", "king", "nobleman", "lord", "chieftain", "senator", "knight", "archduke", "musketeer", "tabard", "toga", "kaftan", "viking", "gangster", "overcoat", "maharaja", "captain", "rocker", "sorcerer", "tuxedo", "dinner jacket", "frock coat", "vampire coat", "prince", "blazer", "dickensian", "sash coat", "officer coat", "raven lord", "dracula", "jumper", "gold-embroidered cape"];
 function inferGender(c) {
     const n = (c.costumeName || "").toLowerCase();
     const f = FEMALE_HINTS.some(k => n.includes(k));
