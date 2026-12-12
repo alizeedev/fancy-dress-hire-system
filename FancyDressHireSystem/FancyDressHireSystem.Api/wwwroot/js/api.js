@@ -133,6 +133,31 @@ async function apiDelete(url) {
     try { return await res.json(); } catch (e) { return { ok: true }; }
 }
 
+/* UPLOAD: send one file as form data (used for costume photos).
+   No Content-Type header: the browser sets the multipart boundary itself. */
+async function apiUpload(url, file) {
+    if (USE_FAKE) return { ok: true };
+
+    const form = new FormData();
+    form.append("file", file);          /* "file" matches IFormFile file in the controller */
+
+    const res = await fetch(url, {
+        method: "POST",
+        credentials: "same-origin",
+        body: form
+    });
+    if (res.status === 401) { window.location.href = "login.html"; throw new Error("Not logged in"); }
+    if (!res.ok) {
+        let errorMsg = "Upload failed";
+        try {
+            const data = await res.json();
+            if (data.error) errorMsg = data.error;
+        } catch (e) { /* no JSON body */ }
+        throw new Error(errorMsg);
+    }
+    return res.json();
+}
+
 /* Fake router: returns sample data based on the URL */
 function fakeGet(url) {
     if (url.startsWith("/api/auth/me")) return Promise.resolve(FAKE.user);

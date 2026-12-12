@@ -149,6 +149,15 @@
                         <input type="number" id="f_avail" min="0" placeholder="3">
                     </div>
                 </div>
+                <!-- Photo: optional PNG, uploaded after the costume is saved -->
+                <div class="field photo-field">
+                    <label for="f_photo">Photo (PNG, max 2 MB)</label>
+                    <div class="photo-field__row">
+                        <div class="photo-field__preview" id="f_photoPreview"><span>G<i>A</i></span></div>
+                        <input type="file" id="f_photo" accept="image/png">
+                    </div>
+                </div>
+                
                 <p id="formMessage" class="message message--error"></p>
                 <div class="modal__actions">
                     <button type="button" class="btn btn--outline" data-close>Cancel</button>

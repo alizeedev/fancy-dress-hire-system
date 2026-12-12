@@ -7894,3 +7894,47 @@ table.atelier .badge--available { background: rgba(47, 107, 79, 0.14); color: va
     .atelier-back[hidden] {
         display: none;
     }
+/* ============================================================
+   COSTUME FORM: photo picker with a small framed preview
+   ============================================================ */
+.photo-field__row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.photo-field__preview {
+    position: relative;
+    width: 60px;
+    height: 80px;
+    flex-shrink: 0;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--emerald-light), var(--emerald-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    color: var(--gold-light);
+    font-size: 1.1rem;
+}
+
+.photo-field__preview i {
+    font-style: italic;
+    color: var(--gold);
+}
+
+.photo-field__preview img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-field input[type="file"] {
+    padding: 0.6rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
