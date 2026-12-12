@@ -69,9 +69,6 @@ builder.Services.AddKernel()
 
 #pragma warning restore SKEXP0010
 
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie();
 
@@ -125,11 +122,6 @@ app.UseExceptionHandler(errorApp =>
     });
 });
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
 
 app.UseHttpsRedirection();
 // Default page = login.html (ref: Microsoft Learn, "Static files in ASP.NET Core")
