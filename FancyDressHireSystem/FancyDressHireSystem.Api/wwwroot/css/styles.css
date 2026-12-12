@@ -2014,11 +2014,7 @@ table.atelier tbody tr.is-overdue:hover {
 }
 
 .sidebar__role {
-    font-size: 0.7rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    opacity: 0.8;
+    display: none;
 }
 
 .sidebar__logout {
@@ -7075,7 +7071,7 @@ table.atelier .badge--available { background: rgba(47, 107, 79, 0.14); color: va
 }
 
 /* ---------- The atelier suggests (Surprise me) ---------- */
-.atelier-spotlight {
+.atelier-spotlight:not([hidden]) {
     position: relative;
     background: var(--paper);
     padding: 3.5rem clamp(2rem, 6vw, 5rem);
@@ -7187,7 +7183,7 @@ table.atelier .badge--available { background: rgba(47, 107, 79, 0.14); color: va
 }
 
 /* ---------- Find your look: a framed two-part card ---------- */
-.atelier-form {
+.atelier-form:not([hidden]) {
     background: var(--paper);
     padding: 3.5rem clamp(2rem, 6vw, 5rem);
     border-top: 1px solid rgba(201, 165, 106, 0.35);
@@ -7331,7 +7327,7 @@ table.atelier .badge--available { background: rgba(47, 107, 79, 0.14); color: va
 }
 
 /* ---------- Results: your curated selection ---------- */
-.atelier-results {
+.atelier-results:not([hidden]) {
     background: var(--parchment);
     padding: 4rem clamp(2rem, 6vw, 5rem) 5rem;
     text-align: center;
@@ -7860,3 +7856,41 @@ table.atelier .badge--available { background: rgba(47, 107, 79, 0.14); color: va
         background-attachment: scroll;
     }
 }
+/* ============================================================
+   ATELIER back button (Sat 12 Dec)
+   Floating emerald pill, top-left. Only visible while the
+   quiz or spotlight is revealed; the JS toggles its hidden
+   attribute. Clicking it hides those sections and returns
+   the user to the hero.
+   ============================================================ */
+.atelier-back {
+    position: fixed;
+    top: 6rem;
+    left: 1.5rem;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.3rem;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    background: var(--emerald);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lift);
+    transition: all 0.25s var(--ease);
+}
+
+    .atelier-back:hover {
+        background: var(--emerald-deep);
+        color: #fff;
+        transform: translateX(-3px);
+    }
+
+    .atelier-back[hidden] {
+        display: none;
+    }

@@ -69,8 +69,9 @@ async function init() {
     document.getElementById("atelierRestart").addEventListener("click", restart);
     document.getElementById("atelierSurprise").addEventListener("click", function () { surpriseMe(true); });
     document.getElementById("atelierAsk").addEventListener("click", askConcierge);
-    surpriseMe(false);   /* fill the "atelier suggests" section straight away */
-    
+    document.getElementById("atelierBack").addEventListener("click", atelierBack);
+    /* spotlight and quiz start hidden; the hero buttons reveal them */
+
     revealOnScroll(document.querySelectorAll("[data-reveal]"));
     parallaxHero();
 }
@@ -113,19 +114,30 @@ function parallaxHero() {
 function fillSidebar(me) {
     const user = document.getElementById("sideUser");
     const avatar = document.getElementById("sideAvatar");
-    const role = document.getElementById("sideRole");
-    const label = me.fullName || me.userName || "";
+    /* admin has no fullName, so show a proper display name instead of "admin" */
+    const label = me.fullName || (me.userRole === "Admin" ? "Atelier Admin" : me.userName) || "";
     if (user) user.textContent = label;
-    if (avatar) avatar.textContent = (label || "A").charAt(0).toUpperCase();
-    if (role && me.userRole) role.textContent = me.userRole;
+    if (avatar) avatar.textContent = label.charAt(0).toUpperCase();
 }
 
 
-
-/* Find your look (hero button): glide down to the quiz,
-   which is always on the page now. */
+/* Find your look (hero button): reveal the quiz section,
+   show the back button, and glide down to it. */
 function openForm() {
-    document.getElementById("find-your-look").scrollIntoView({ behavior: "smooth", block: "start" });
+    const form = document.getElementById("find-your-look");
+    form.hidden = false;
+    document.getElementById("atelierBack").hidden = false;
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* Back button: hide the quiz, spotlight and results, return to the hero. */
+function atelierBack() {
+    document.getElementById("find-your-look").hidden = true;
+    document.getElementById("atelierSpotlight").hidden = true;
+    document.getElementById("atelierResults").hidden = true;
+    document.getElementById("atelierBack").hidden = true;
+    document.getElementById("atelierQuizForm").reset();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 /* ----- Dropdowns: only options the catalogue can actually serve ----- */
@@ -438,6 +450,11 @@ function surpriseMe(scrollTo) {
     }
     lastSurpriseId = pick.costumeId;
 
+    /* reveal the spotlight section and the back button on first click */
+    const spotlight = document.getElementById("atelierSpotlight");
+    spotlight.hidden = false;
+    document.getElementById("atelierBack").hidden = false;
+
     const inner = document.getElementById("atelierSpotlightInner");
 
     /* already showing a piece? fade it out, then swap in the new one */
@@ -452,7 +469,7 @@ function surpriseMe(scrollTo) {
     }
 
     if (scrollTo === true) {
-        document.getElementById("atelierSpotlight").scrollIntoView({ behavior: "smooth", block: "start" });
+        spotlight.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 }
 
