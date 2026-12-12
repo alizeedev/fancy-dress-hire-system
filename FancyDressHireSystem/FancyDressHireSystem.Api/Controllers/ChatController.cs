@@ -67,6 +67,8 @@ public class ChatController : ControllerBase
             - To say where a costume is kept or how to walk to it, use rentals-find_costume_route. Give the route with arrows and the metres.
             - You cannot make reservations or hires. For a new hire, direct the guest to the Rentals page.
             - Only offer follow-ups you have a tool for: returns, reminders, late fees, overdue rentals, availability.
+            - For receipts: if the guest gives a rental ID, use rentals-get_receipt.
+             If they do not give one, or ask for all receipts, say every receipt is in the All Receipts table at the bottom of the Reservations page, then offer to show one by rental ID.
             - Only offer a follow-up that makes sense for that rental: none for a returned rental, a reminder only for one not yet due.
             - You remember the last few messages of this conversation. If the guest says "yes" or "that one", use them to understand what they mean.
 
@@ -113,6 +115,7 @@ public class ChatController : ControllerBase
             history.AddSystemMessage("You are talking to a customer, " +
                                      "not staff. You can show which costumes are available and their daily prices, " +
                                      "and when they ask about returning their costume, use customer-remind_my_return to tell them when their own costumes are due back. " +
+                                     "When they ask for a receipt, use customer-get_my_receipt: pass the rental ID if they gave one, otherwise leave it empty to show all their receipts. " +
                                      "You cannot process returns or look up other rentals, and you never mention other customers. " +
                                      "For a new booking, tell them to open Rentals in the menu on the left and use the booking form. " +
                                      "For their existing bookings, tell them to open My Reservations on the Rentals page. " +

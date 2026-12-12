@@ -83,6 +83,29 @@ public class RentalTools
                rental.DueDate.ToString("d MMM") + ", " + daysLate + " days late. Late fee: Rs " + lateFee;
     }
     
+    [KernelFunction("get_receipt")]
+    [Description("Gets the receipt for any rental by its ID (e.g. R008), with guest, garment, dates, total and late fee")]
+    public async Task<string> GetReceiptAsync(
+        [Description("The rental ID, e.g. R008")] string rentalId)
+    {
+        Rental? rental = await _rentals.GetByIdAsync(rentalId);
+        if (rental == null)
+            return "Rental " + rentalId + " not found";
+
+        string costume = _costumeTable.Search(rental.CostumeId)?.CostumeName ?? "Unknown";
+        string guest = _customerTable.Search(rental.CustomerId)?.FullName ?? "Unknown";
+
+        string reply = "Receipt for " + rental.RentalId + ": " + costume + " hired by " + guest +
+                       ", " + rental.StartDate.ToString("d MMM") + " to " + rental.DueDate.ToString("d MMM") +
+                       ". Total Rs " + rental.TotalCost.ToString("#,0");
+
+        if (rental.ReturnDate != null)
+            reply += ". Returned " + rental.ReturnDate.Value.ToString("d MMM");
+        if (rental.LateFee > 0)
+            reply += ". Late fee Rs " + rental.LateFee.ToString("#,0") + (rental.LateFeePaid ? " (paid)" : " (unpaid)");
+
+        return reply + ".";
+    }
     
     [KernelFunction("get_available_costumes")]
     [Description("Gets every costume that has at least one copy free to hire right now, with its daily price in Rs")]
