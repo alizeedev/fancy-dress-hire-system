@@ -4065,6 +4065,15 @@ body.role-admin [data-customer-only] {
 .receipt__actions {
     margin-top: 1.4rem;
 }
+/* receipt rows that only appear sometimes (returned date, late fee) */
+.receipt__grid > div[hidden] {
+    display: none;
+}
+
+.receipt__late {
+    color: var(--burgundy-light);
+}
+
 
 /* ============================================================
    PRINT: only the receipt prints, rest of the page hides

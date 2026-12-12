@@ -8,6 +8,8 @@
 
 let availableCostumes = [];   /* costumes we can hire out */
 let activeRentals = [];       /* admin: all active rentals. customer: their own. */
+let allCostumes = [];         /* every costume, for receipt photos */
+let receiptRows = [];         /* rows in the receipts table */
 
 /* Show-more paging inside the costume picker modal */
 let pickerShownCount = 18;
@@ -82,6 +84,7 @@ async function init() {
         await loadMyRentals();
     }
     drawCalendar();               /* redraw now we have real due dates */
+    await loadReceipts();         /* receipts table (both roles) */
 
     /* 5. Cost + submit wiring (both roles use the hire form). */
     document.getElementById("startDate").addEventListener("change", updateCost);
@@ -256,6 +259,7 @@ function stripTime(d) {
    ============================================================ */
 async function loadCostumes() {
     const all = await apiGet("/api/costumes");
+    allCostumes = all;
     availableCostumes = all.filter(isCostumeAvailable);
     fillCategoryFilter();
     renderPicker();
@@ -548,6 +552,7 @@ async function submitHire(event) {
             await loadMyRentals();
         }
         await loadCostumes();   /* availability changed */
+        await loadReceipts();    /* new booking shows up in the receipts table */
         drawCalendar();          /* repaint so new booking shows gold */
     } catch (e) {
         msg.textContent = e.message || "Could not save the reservation. Please try again.";
@@ -595,6 +600,7 @@ async function returnCostume(rentalId) {
         toast("Costume returned", "ok");
         await loadRentals();
         await loadCostumes();
+        await loadReceipts();    /* status flips to Returned in the receipts table */
         drawCalendar();
     } catch (e) {
         await loadRentals();
@@ -631,6 +637,63 @@ async function loadMyRentals() {
 }
 
 /* ============================================================
+   RECEIPTS TABLE (both roles)
+   Admin: every rental from /api/rentals/receipts
+   Customer: their own from /api/me/rentals
+   ============================================================ */
+async function loadReceipts() {
+    const body = document.getElementById("receiptsBody");
+    if (!body) return;
+    try {
+        receiptRows = await apiGet(isAdmin ? "/api/rentals/receipts" : "/api/me/rentals") || [];
+    } catch (e) {
+        receiptRows = [];
+    }
+    body.innerHTML = "";
+
+    if (receiptRows.length === 0) {
+        body.innerHTML = `<tr><td colspan="${isAdmin ? 6 : 5}" class="empty-state">No reservations yet.</td></tr>`;
+        return;
+    }
+
+    receiptRows.forEach(function (r, i) {
+        const row = document.createElement("tr");
+        if (r.status === "Overdue") row.className = "is-overdue";
+        row.innerHTML =
+            (isAdmin ? "<td>" + escapeHtml(r.customerName) + "</td>" : "") +
+            "<td>" + escapeHtml(r.costumeName) + "</td>" +
+            "<td>" + escapeHtml(r.dueDate) + "</td>" +
+            "<td>" + statusBadge(r.status) + "</td>" +
+            "<td>" + escapeHtml(r.rentalId) + "</td>" +
+            "<td><button class='btn btn--link receipt-btn' data-index='" + i + "'>Receipt</button></td>";
+        body.appendChild(row);
+    });
+
+    body.querySelectorAll(".receipt-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            openReceipt(receiptRows[btn.dataset.index]);
+        });
+    });
+}
+
+/* Turn one table row into the shape showReceipt() expects */
+function openReceipt(r) {
+    const costume = allCostumes.find(c => c.costumeName === r.costumeName);
+    showReceipt({
+        title: "Receipt",
+        rentalId: r.rentalId,
+        customerName: isAdmin ? r.customerName : currentCustomerName,
+        costume: costume,
+        startDate: r.startDate,
+        dueDate: r.dueDate,
+        days: daysBetween(r.startDate, r.dueDate),
+        totalCost: r.totalCost,
+        returnDate: r.returnDate,
+        lateFee: r.lateFee
+    });
+}
+
+/* ============================================================
    RECEIPT MODAL
    ============================================================ */
 
@@ -650,6 +713,7 @@ function formatRs(amount) {
 }
 
 function showReceipt(data) {
+    document.getElementById("receiptTitle").textContent = data.title || "Reservation Confirmed";
     document.getElementById("receiptId").textContent = data.rentalId;
     document.getElementById("receiptGuest").textContent = data.customerName;
 
@@ -669,7 +733,13 @@ function showReceipt(data) {
     document.getElementById("receiptPeriod").textContent =
         formatLongDate(data.startDate) + " to " + formatLongDate(data.dueDate);
     document.getElementById("receiptDays").textContent = data.days + (data.days === 1 ? " day" : " days");
-    document.getElementById("receiptTotal").textContent = formatRs(data.totalCost);
+    /* returned date + late fee rows only show when there is something to show */
+    const lateFee = Number(data.lateFee) || 0;
+    document.getElementById("receiptReturnedRow").hidden = !data.returnDate;
+    if (data.returnDate) document.getElementById("receiptReturned").textContent = formatLongDate(data.returnDate);
+    document.getElementById("receiptLateRow").hidden = lateFee === 0;
+    if (lateFee > 0) document.getElementById("receiptLate").textContent = formatRs(lateFee);
+    document.getElementById("receiptTotal").textContent = formatRs(Number(data.totalCost) + lateFee);
 
     document.getElementById("receiptModal").classList.add("is-open");
 }

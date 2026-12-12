@@ -195,6 +195,28 @@
                     </section>
 
                 </div><!-- /reservations__grid -->
+                
+                <!-- Receipts: admin sees every rental, customer sees their own -->
+                <section class="panel receipts-panel">
+                    <div class="panel__head">
+                        <h2 data-admin-only>All Receipts</h2>
+                        <h2 data-customer-only>My Reservations</h2>
+                        <span class="panel__hint">Click Receipt to view or print</span>
+                    </div>
+                    <table class="atelier">
+                        <thead>
+                        <tr>
+                            <th data-admin-only>Customer</th>
+                            <th>Costume</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Rental</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody id="receiptsBody"></tbody>
+                    </table>
+                </section>
 
             </div><!-- /content__body -->
         </div><!-- /content -->
@@ -231,7 +253,7 @@
     </div>
 
     <!-- ===== RECEIPT MODAL =====
-         Shown after a successful reservation (admin or customer).
+        Shown after a reservation, or from the Receipt button in the receipts table.
          Populated by rentals.js showReceipt(). -->
     <div class="modal-overlay" id="receiptModal">
         <div class="modal receipt" id="receiptCard">
@@ -240,7 +262,7 @@
             <div class="receipt__header">
                 <div class="receipt__sparkle">&#10022;</div>
                 <p class="receipt__eyebrow">The Grand Atelier</p>
-                <h2 class="receipt__title">Reservation Confirmed</h2>
+                <h2 class="receipt__title" id="receiptTitle">Reservation Confirmed</h2>
                 <p class="receipt__ref">Reservation <span class="chat-id chat-id--rental" id="receiptId">—</span></p>
             </div>
 
@@ -262,6 +284,8 @@
                 <div><dt>Period</dt><dd id="receiptPeriod">—</dd></div>
                 <div><dt>Duration</dt><dd id="receiptDays">—</dd></div>
                 <div><dt>Daily rate</dt><dd id="receiptDaily">—</dd></div>
+                <div id="receiptReturnedRow" hidden><dt>Returned</dt><dd id="receiptReturned">—</dd></div>
+                <div id="receiptLateRow" hidden><dt>Late fee</dt><dd id="receiptLate" class="receipt__late">—</dd></div>
             </dl>
 
             <div class="receipt__rule"></div>
