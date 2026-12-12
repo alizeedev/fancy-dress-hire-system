@@ -61,7 +61,9 @@ form.addEventListener("submit", async function (event) {
         });
 
         if (response.ok) {
-            window.location.href = "dashboard.html";
+            /* Customers start on the Atelier, the admin on the Dashboard. */
+            const user = await response.json();
+            window.location.href = user.userRole === "Admin" ? "dashboard.html" : "atelier.html";
         } else {
             // Read the error message from the response body, if any.
             let errorMsg = "Invalid username or password.";
