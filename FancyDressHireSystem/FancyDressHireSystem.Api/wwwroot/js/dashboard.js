@@ -62,13 +62,11 @@ async function init() {
 function fillSidebar(me) {
     const user = document.getElementById("sideUser");
     const avatar = document.getElementById("sideAvatar");
-    const role = document.getElementById("sideRole");
-    const label = me.fullName || me.userName || "";
+    /* admin has no fullName, so show a proper display name instead of "admin" */
+    const label = me.fullName || (me.userRole === "Admin" ? "Atelier Admin" : me.userName) || "";
     if (user) user.textContent = label;
-    if (avatar) avatar.textContent = (label || "A").charAt(0).toUpperCase();
-    if (role && me.userRole) role.textContent = me.userRole;
+    if (avatar) avatar.textContent = label.charAt(0).toUpperCase();
 }
-
 /* Helper: put a value into an element by its id. Skips missing ids so
    the same function works for either stat row. */
 function setText(id, value) {
