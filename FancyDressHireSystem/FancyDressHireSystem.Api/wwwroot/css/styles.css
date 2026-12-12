@@ -2681,7 +2681,7 @@ table.atelier th:nth-child(4) {
     flex: 1;
 }
 
-/* Small links row under the Sign In button (register / forgot password) */
+/* Small links row under the Sign In button (register) */
 .login-panel__links {
     display: flex;
     justify-content: center;
@@ -2701,9 +2701,6 @@ table.atelier th:nth-child(4) {
     border-bottom-color: var(--gold);
 }
 
-.login-panel__divider {
-    color: #9a948a;
-}
 /* Hide Edge/IE native password reveal button */
 input::-ms-reveal,
 input::-ms-clear {
@@ -2755,45 +2752,6 @@ input::-ms-clear {
 .login-panel__footer {
     border-top: 1px solid rgba(12, 36, 31, 0.12);
     padding-top: 1rem;
-}
-/* ============================================================
-   FORGOT PASSWORD MODAL (form variant)
-   ============================================================ */
-.modal--form {
-    max-width: 440px;
-    text-align: left;
-    padding-top: 2.2rem;
-}
-
-.modal--form .modal__title,
-.modal--form .modal__text {
-    text-align: center;
-}
-
-.modal--form .modal__text {
-    margin: 0.5rem 0 1.5rem;
-}
-
-.modal--form form {
-    margin-top: 0.3rem;
-}
-
-.forgot-step[hidden] {
-    display: none;
-}
-
-.forgot-done__icon {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 0.8rem;
-    border-radius: 50%;
-    background: rgba(47, 107, 79, 0.14);
-    color: var(--ok);
-    font-size: 1.8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
 }
 
 /* ============================================================
