@@ -14,6 +14,7 @@ let extraFilters = { size: "", availability: "" };   /* size from the More modal
 /* Show-more paging for the collection grid (4 cols × 6 rows = 24 to start) */
 let collectionShownCount = 24;
 const COLLECTION_PAGE = 20;
+let photoVersion = Date.now();   /* bumped after an upload so the new photo shows, not the cached one */
 document.addEventListener("DOMContentLoaded", init);
 
 async function init() {
@@ -164,7 +165,7 @@ function drawGrid(costumes) {
            hire so customers do not land on the form with a dead costume. */
         card.innerHTML =
             "<div class='costume-card__image'>" +
-            "<img src='images/costumes/" + c.costumeId + ".png' alt='" + escapeHtml(c.costumeName) + "' class='costume-card__photo' loading='lazy' onerror=\"this.remove()\" onload=\"this.parentElement.classList.add('has-photo')\">" +
+            "<img src='images/costumes/" + c.costumeId + ".png?v=" + photoVersion + "' alt='" + escapeHtml(c.costumeName) + "' class='costume-card__photo' loading='lazy' onerror=\"this.remove()\" onload=\"this.parentElement.classList.add('has-photo')\">" +
             "<span class='costume-card__badge'>" + statusBadge(status) + "</span>" +
             /* little gold pin in the top-right that opens the locate modal */
             "<button type='button' class='costume-card__locate' data-locate='" + c.costumeId + "' title='Locate in storeroom' aria-label='Locate " + escapeHtml(c.costumeName) + " in the storeroom'>" +
@@ -283,7 +284,7 @@ function openDetails(costumeId) {
        monogram + caption get hidden; if it fails, they stay. */
     body.innerHTML =
         "<div class='details-image'>" +
-        "<img src='images/costumes/" + c.costumeId + ".png' alt='" + escapeHtml(c.costumeName) + "' class='details-image__photo' loading='lazy' onerror=\"this.remove()\" onload=\"this.parentElement.classList.add('has-photo')\">" +
+        "<img src='images/costumes/" + c.costumeId + ".png?v=" + photoVersion + "' alt='" + escapeHtml(c.costumeName) + "' class='details-image__photo' loading='lazy' onerror=\"this.remove()\" onload=\"this.parentElement.classList.add('has-photo')\">" +
         "<span class='details-image__corner details-image__corner--tl'></span>" +
         "<span class='details-image__corner details-image__corner--tr'></span>" +
         "<span class='details-image__corner details-image__corner--bl'></span>" +
@@ -365,6 +366,9 @@ function openCostumeForm(costume) {
     document.getElementById("f_id").disabled = isEdit;   /* ID can't change on edit */
     document.getElementById("formMessage").textContent = "";
     document.getElementById("costumeForm").dataset.mode = isEdit ? "edit" : "add";
+    /* photo: clear the picker, show the current photo when editing */
+    document.getElementById("f_photo").value = "";
+    showPhotoPreview(isEdit ? "images/costumes/" + costume.costumeId + ".png?v=" + photoVersion : null);
 
     openModal("formModal");
 }
@@ -413,6 +417,17 @@ async function submitCostumeForm(event) {
             await apiPost("/api/costumes", payload);
             allCostumes.push(payload);
             toast("Costume added", "ok");
+        }
+        /* photo is optional: upload it only after the costume exists */
+        const photo = document.getElementById("f_photo").files[0];
+        if (photo) {
+            try {
+                await apiUpload("/api/costumes/" + id + "/image", photo);
+                photoVersion = Date.now();
+                toast("Photo uploaded", "ok");
+            } catch (e) {
+                toast(e.message || "Photo could not be uploaded", "error");
+            }
         }
         closeModal("formModal");
         render();
@@ -490,7 +505,45 @@ function wireModalClosing() {
         });
     });
     document.getElementById("costumeForm").addEventListener("submit", submitCostumeForm);
+    document.getElementById("f_photo").addEventListener("change", checkPhoto);
 }
 
 function getVal(id) { return document.getElementById(id).value; }
 function setVal(id, v) { document.getElementById(id).value = v; }
+/* ============================================================
+   PHOTO PICKER (add / edit form)
+   ============================================================ */
+/* checks the file before it is sent (the server checks again) */
+function checkPhoto() {
+    const input = document.getElementById("f_photo");
+    const msg = document.getElementById("formMessage");
+    const file = input.files[0];
+    msg.textContent = "";
+    if (!file) { showPhotoPreview(null); return; }
+
+    if (file.type !== "image/png") {
+        msg.textContent = "Only PNG images are allowed.";
+        input.value = "";
+        showPhotoPreview(null);
+        return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+        msg.textContent = "Image must be 2 MB or smaller.";
+        input.value = "";
+        showPhotoPreview(null);
+        return;
+    }
+    showPhotoPreview(URL.createObjectURL(file));   /* local preview, nothing uploaded yet */
+}
+
+/* shows a photo in the little frame, or the GA monogram if there is none */
+function showPhotoPreview(src) {
+    const box = document.getElementById("f_photoPreview");
+    box.innerHTML = "<span>G<i>A</i></span>";
+    if (!src) return;
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    img.onerror = function () { img.remove(); };   /* no photo yet: keep the monogram */
+    box.appendChild(img);
+}
