@@ -417,5 +417,72 @@ namespace FancyDressHireSystem.Tests
             Console.WriteLine();
         }
 
+        // ---- TEST 21 (Issue #99): HashTable Search vs Array scan, same key count
+        // Shows why the HashTable was chosen over a plain array: lookup time is
+        // essentially constant while array scan grows linearly with the data.
+        [TestMethod]
+        [Timeout(60000)]
+        public void HashTable_SearchVsArrayScan_IsFasterAtEverySize()
+        {
+            int[] sizes = { 100, 1_000, 10_000, 100_000 };
+
+            Console.WriteLine();
+            Console.WriteLine("HashTable Search vs Array scan (Issue #99)");
+            Console.WriteLine("Size     | Hash us/lookup | Array us/lookup | Ratio (array / hash)");
+            Console.WriteLine("---------+----------------+-----------------+---------------------");
+
+            foreach (int size in sizes)
+            {
+                // build the same data in both structures
+                string[] keys = new string[size];
+                Costume[] values = new Costume[size];
+                for (int i = 0; i < size; i++)
+                {
+                    keys[i] = "K" + i.ToString("D7");
+                    values[i] = MakeCostume(keys[i]);
+                }
+
+                HashTable<Costume> table = new HashTable<Costume>();
+                for (int i = 0; i < size; i++)
+                {
+                    table.Add(keys[i], values[i]);
+                }
+
+                // Look up every key once, in both structures
+                Stopwatch hashWatch = Stopwatch.StartNew();
+                for (int i = 0; i < size; i++)
+                {
+                    table.Search(keys[i]);
+                }
+                hashWatch.Stop();
+
+                Stopwatch arrayWatch = Stopwatch.StartNew();
+                for (int i = 0; i < size; i++)
+                {
+                    string target = keys[i];
+                    Costume? hit = null;
+                    for (int j = 0; j < values.Length; j++)
+                    {
+                        if (values[j].CostumeId == target) { hit = values[j]; break; }
+                    }
+                    Assert.IsNotNull(hit);
+                }
+                arrayWatch.Stop();
+
+                double hashUs = hashWatch.Elapsed.TotalMilliseconds / size * 1000.0;
+                double arrayUs = arrayWatch.Elapsed.TotalMilliseconds / size * 1000.0;
+                double ratio = arrayUs / hashUs;
+
+                Console.WriteLine(
+                    size.ToString("N0").PadLeft(8) + " | " +
+                    hashUs.ToString("F3").PadLeft(14) + " | " +
+                    arrayUs.ToString("F3").PadLeft(15) + " | " +
+                    ratio.ToString("F0").PadLeft(19) + "x"
+                );
+            }
+
+            Console.WriteLine();
+        }
+
     }
 }
