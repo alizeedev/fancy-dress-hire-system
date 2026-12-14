@@ -1,9 +1,11 @@
 /* rentals.js - the Reservations page.
-   Three jobs:
-     1. Draw the availability calendar (now reads real due dates).
+   Four jobs:
+     1. Draw the availability calendar from real due dates.
      2. Let admin OR customers create a new hire. Admin picks the
         customer from a dropdown; customers book for themselves.
      3. Show active rentals and let admin return a costume.
+     4. Show the receipts table (admin: every rental, customer:
+        their own) and reopen the printable receipt.
    Field names match the backend model classes. */
 
 let availableCostumes = [];   /* costumes we can hire out */
@@ -63,7 +65,7 @@ async function init() {
         }
     } catch (e) { return; }
 
-    /* 3. Calendar (everyone) */
+    /* 2. Calendar (everyone) */
     const today = new Date();
     calendarYear = today.getFullYear();
     calendarMonth = today.getMonth();
@@ -71,7 +73,7 @@ async function init() {
     document.getElementById("calPrev").addEventListener("click", function () { changeMonth(-1); });
     document.getElementById("calNext").addEventListener("click", function () { changeMonth(1); });
 
-    /* 4. Load dropdowns + table based on role. */
+    /* 3. Load dropdowns + table based on role. */
     await loadCostumes();     /* both roles need the costume dropdown */
 
     if (isAdmin) {
@@ -86,13 +88,13 @@ async function init() {
     drawCalendar();               /* redraw now we have real due dates */
     await loadReceipts();         /* receipts table (both roles) */
 
-    /* 5. Cost + submit wiring (both roles use the hire form). */
+    /* 4. Cost + submit wiring (both roles use the hire form). */
     document.getElementById("startDate").addEventListener("change", updateCost);
     document.getElementById("dueDate").addEventListener("change", updateCost);
     document.getElementById("costumeSelect").addEventListener("change", updateCost);
     document.getElementById("hireForm").addEventListener("submit", submitHire);
 
-    /* 6. Pre-select a costume if the URL has ?costumeId=GA015.
+    /* 5. Pre-select a costume if the URL has ?costumeId=GA015.
    This is how the "Reserve" button on the Collection page lands
    users here with the piece already chosen. */
     const params = new URLSearchParams(window.location.search);
@@ -266,7 +268,7 @@ async function loadCostumes() {
 }
 
 /* Build the category dropdown from the costumes actually in the DB.
-   Means new categories Anju adds just appear, no code change needed. */
+   New categories added to the database just appear, no code change needed. */
 function fillCategoryFilter() {
     const sel = document.getElementById("pickerCategory");
     if (!sel) return;

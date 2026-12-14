@@ -1,7 +1,6 @@
 /* login.js - handles the sign-in form for The Grand Atelier */
 
-/* Temporary switch: true = use a test login so the page works
-   on its own. Set to false once the real login API is ready. */
+/* Offline demo login, only used when USE_FAKE is true in api.js. */ 
 const USE_FAKE = false;
 
 /* Grab the parts of the form we need from the HTML. */
