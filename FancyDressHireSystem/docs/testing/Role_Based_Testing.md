@@ -121,4 +121,4 @@ Supporting screenshots are stored alongside this file in the `screenshots/` fold
 ## 7. Sign-off
 
 - **Tester:** Sakshee R &nbsp;·&nbsp; **Date:** 14 December 2026
-- **Scrum Master review:** Alizée &nbsp;·&nbsp; _Date: ____________________________________________________________________
+- **Scrum Master review:** Alizée &nbsp;·&nbsp; **Date:** 14 December 2026 
