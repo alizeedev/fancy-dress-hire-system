@@ -1,6 +1,6 @@
 ﻿/* chat.js - the Atelier Concierge chat panel.
    Floating emerald bubble bottom-right on every logged-in page.
-   Calls Anju's POST /api/chat endpoint. */
+   Calls POST /api/chat endpoint. */
 
 /* ---- grab the pieces from the HTML ---- */
 const chatBubble = document.getElementById("chatBubble");
@@ -293,7 +293,7 @@ function addTyping() {
 
 /* ---- reminder button: lets the user download an .ics file ----
    Triggered when the backend sends `reminder: { rentalId, url }`.
-   Anju's endpoint generates the calendar file; we just link to it. */
+   The calendar endpoint generates the file; we just link to it. */
 function addReminderButton(botMessageEl, reminder) {
     const body = botMessageEl.querySelector(".chat-msg__body");
     const row = document.createElement("div");

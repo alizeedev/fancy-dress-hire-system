@@ -156,7 +156,7 @@ function drawGrid(costumes) {
 
         const card = document.createElement("div");
         card.className = "costume-card";
-        /* NOTE: the favourite heart button has been removed. */
+       
         /* costume photo loads from images/costumes/GA001.png etc.
            onerror removes the broken img, so the gold GA monogram
            placeholder behind it shows through automatically. */
@@ -230,7 +230,7 @@ function drawGrid(costumes) {
 }
 
 /* ============================================================
-   STOREROOM LOCATE MODAL (Task #18)
+   STOREROOM LOCATE MODAL
    Calls GET /api/costumes/{id}/route, which runs Dijkstra from
    the counter to the rack. Shows the shortest walking route and
    the distance in metres.

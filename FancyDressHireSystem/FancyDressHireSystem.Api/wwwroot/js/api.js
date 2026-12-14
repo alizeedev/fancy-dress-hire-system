@@ -10,7 +10,7 @@ const USE_FAKE = false;
 /* ---- Sample data (only used while USE_FAKE is true) ----
    Fields match the backend: CostumeId, CostumeName, Category, Era,
    Size, DailyHirePrice, TotalQuantity, AvailableQuantity.
-   Category must be Royal, Historical or Masquerade (backend rule). */
+   Category must be one of the 7 collections (backend rule). */
 const FAKE = {
     user: { userName: "Sophia", userRole: "Admin" },
     stats: { totalCostumes: 40, available: 31, onHire: 9, overdue: 3 },

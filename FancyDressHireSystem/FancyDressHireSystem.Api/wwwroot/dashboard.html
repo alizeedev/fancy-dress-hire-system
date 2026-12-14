@@ -14,10 +14,10 @@
 </head>
 <body>
 
-    <!-- ===== APP SHELL: left sidebar + content on the right ===== -->
+    <!-- ===== APP SHELL: top bar + content below ===== -->
     <div class="shell">
 
-        <!-- ===== SIDEBAR (the same block appears on every page) ===== -->
+        <!-- ===== TOP BAR (the same block appears on every page) ===== -->
         <aside class="sidebar">
             <a href="dashboard.html" class="sidebar__brand">
                 <img src="images/logo-mono.png" alt="The Grand Atelier" class="sidebar__logo">
@@ -46,7 +46,7 @@
         <!-- ===== CONTENT COLUMN ===== -->
         <div class="content">
 
-            <!-- Slim topbar: page title + today's date -->
+            <!-- Page title (hidden on the dashboard, the hero is the header) -->
             <div class="topbar">
                 <div>
                     <div class="topbar__crumb">Management</div>
@@ -171,9 +171,7 @@
         </div>
     </div>
 
-    <!-- ===== ATELIER CONCIERGE (chat bubble + panel) =====
-         Paste this same block into every logged-in page
-         (costumes.html, rentals.html) and include chat.js. -->
+    <!-- ===== ATELIER CONCIERGE (chat bubble + panel) ===== -->
     <button type="button" class="chat-bubble" id="chatBubble" aria-label="Open the Atelier Concierge">
         <!-- gold chat icon on an emerald button -->
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -226,11 +224,9 @@
                 <h3 class="chat-welcome__title">How may I assist you, <em id="chatWelcomeName">there</em>?</h3>
                 <p class="chat-welcome__sub">Find a costume, check availability, or prepare a reservation.</p>
 
-                <!-- quick-action chips: click one and it sends the prompt.
-                     These are tied to what the backend tools can actually
-                     answer, so examiners see real answers at viva. -->
+                <!-- quick-action chips: click one and it sends the prompt. -->
                 <div class="chat-chips">
-                    <!-- staff only -->
+                    <!-- admin only -->
                     <button type="button" class="chat-chip" data-admin-only data-prompt="Which rentals are overdue?">Overdue rentals</button>
                     <button type="button" class="chat-chip" data-admin-only data-prompt="What is the late fee for R007?">Late fee for R007</button>
                     <button type="button" class="chat-chip" data-admin-only data-prompt="Where is GA015 kept in the storeroom?">Locate GA015</button>

@@ -1554,7 +1554,7 @@ table.atelier tbody tr.is-overdue:hover {
 .costume-card__placeholder {
     transition: transform 0.5s var(--ease);
 }
-/* The image area (elegant gold-framed placeholder for now) */
+/* The image area (gold-framed placeholder when there is no photo) */
 .costume-card__image {
     position: relative;
     height: 240px;
@@ -3490,7 +3490,7 @@ input::-ms-clear {
 }
 
 /* ============================================================
-   COSTUME PHOTOS (Task #15)
+   COSTUME PHOTOS
    Each card and the details modal try to load an image from
    images/costumes/{costumeId}.png. If the file is missing,
    onerror removes the img and the GA monogram placeholder
@@ -3543,7 +3543,7 @@ input::-ms-clear {
 }
 
 /* ============================================================
-   COSTUME CARD POLISH (post Task #15)
+   COSTUME CARD POLISH
    Fixes: equal heights, button pinned to bottom, portrait image
    area so photos fit without heavy crop, readable status badge,
    gold inset frame kept visible on top of the photo.
@@ -3680,7 +3680,7 @@ and a soft shadow so it reads cleanly on any photo */
 }
 
 /* ============================================================
-   STOREROOM LOCATION MODAL (Task #18)
+   STOREROOM LOCATION MODAL
    Shows the rack name, the walking path with gold arrows and
    the distance in metres.
    ============================================================ */
@@ -3791,14 +3791,14 @@ and a soft shadow so it reads cleanly on any photo */
 }
 
 /* ============================================================
-   ROLE-BASED VISIBILITY (Task #16)
+   ROLE-BASED VISIBILITY
    The body gets role-admin or role-customer from applyRole(me)
    in api.js. Elements marked data-admin-only are hidden for
    customers, data-customer-only are hidden for admins.
    The "no role yet" guard hides both until the class lands,
    so admin buttons do not flash to customers on page load.
    We never override "display" to a specific value: each element
-   keeps its natural display (grid, flex, block, etc.).
+   keeps its natural display.
    ============================================================ */
 
 /* before role lands: hide both to prevent flash of admin UI */
@@ -3888,7 +3888,7 @@ body.role-admin [data-customer-only] {
 }
 
 /* ============================================================
-   RECEIPT MODAL (bougie, printable)
+   RECEIPT MODAL (Printable)
    ============================================================ */
 
 .modal.receipt {
@@ -4161,7 +4161,7 @@ body.role-admin [data-customer-only] {
     flex-direction: column;
 }
 
-/* Override <h-attribute>hidden</h-attribute> over our display:flex.
+/* The hidden attribute loses to our display:flex, so force it here.
    Without this, both states show at once. */
 .costume-preview__card[hidden],
 .costume-preview__empty[hidden] {
@@ -4315,8 +4315,7 @@ body.role-admin [data-customer-only] {
    so it sits at the end of the file and overrides the base look.
    ============================================================ */
 
-/* ---- 1. tokens: v2 only adds structural tokens.
-   emerald, gold, ivory, burgundy, charcoal stay as the top :root defines them. */
+/* ---- tokens: this theme only adds structural tokens. */
 :root {
     --paper: #FFFFFF; /* cards and plates */
     --ink-soft: #5A5A55;
@@ -4337,7 +4336,7 @@ body::before {
     display: none;
 }
 
-/* ---- 2. layout: sidebar becomes a centred top nav ---- */
+/* ----  layout: sidebar becomes a centred top nav ---- */
 .shell {
     display: block;
 }
@@ -4383,7 +4382,7 @@ body::before {
     flex: none;
 }
 
-/* serif, normal case links like the inspo */
+/* serif, normal case links */
 .sidebar__link {
     padding: 0.3rem 0;
     border-radius: 0;
@@ -4455,7 +4454,7 @@ body::before {
     color: var(--emerald);
 }
 
-/* ---- 3. page header: centred title between fleur rules ---- */
+/* ----  page header: centred title between fleur rules ---- */
 .topbar {
     flex-direction: column;
     justify-content: center;
@@ -4521,7 +4520,7 @@ body::before {
     gap: 3.6rem;
 }
 
-/* ---- 4. hero: centred editorial copy with dark emerald scrim ---- */
+/* ----  hero: centred editorial copy with dark emerald scrim ---- */
 .hero-banner {
     margin: 0 calc(-1 * var(--gutter));
     order: -1; /* hero sits right under the nav */
@@ -4584,7 +4583,7 @@ body::before {
     justify-content: center;
 }
 
-/* ---- 5. buttons (the look itself is in the BUTTONS block at the end) ---- */
+/* ----  buttons (the look itself is in the BUTTONS block at the end) ---- */
 .btn::after {
     display: none; /* no sheen sweep */
 }
@@ -4594,7 +4593,7 @@ body::before {
     color: var(--emerald);
 }
 
-/* ---- 6. stat cards: framed paper plaques ---- */
+/* ----  stat cards: framed paper plaques ---- */
 .stat-card {
     background: var(--paper);
     border: 1px solid var(--gold);
@@ -4626,7 +4625,7 @@ body::before {
     color: var(--ink-soft);
 }
 
-/* ---- 7. panels + tables ---- */
+/* ----  panels + tables ---- */
 .panel {
     background: var(--paper);
     border: 1px solid var(--gold);
@@ -4708,7 +4707,7 @@ table.atelier tbody tr:hover {
     color: var(--gold-deep);
 }
 
-/* ---- 8. collection: arched frames with a name plate ---- */
+/* ----  collection: arched frames with a name plate ---- */
 .costume-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 3.2rem 2rem;
@@ -4798,7 +4797,7 @@ table.atelier tbody tr:hover {
     padding: 0 0 1.5rem;
 }
 
-/* ---- 9. forms ---- */
+/* ----  forms ---- */
 .field input,
 .field select:not(.dd__native),
 .field textarea {
@@ -4821,7 +4820,7 @@ table.atelier tbody tr:hover {
     color: var(--ink-soft);
 }
 
-/* ---- 10. modals + chat ---- */
+/* ----  modals + chat ---- */
 .modal-overlay {
     background: rgba(7, 27, 23, 0.55);
     backdrop-filter: blur(3px);
@@ -4845,7 +4844,7 @@ table.atelier tbody tr:hover {
     border: 1px solid var(--gold);
 }
 
-/* ---- 11. smaller screens ---- */
+/* ----  smaller screens ---- */
 @media (max-width: 1100px) {
     .costume-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -4953,7 +4952,7 @@ table.atelier tbody tr:hover {
    ============================================================ */
 
 /* ----- Buttons: revert to the original sans + uppercase look ----- */
-/* Kill the serif + outline frame the v2 block added, keep the shine. */
+/* Undo the serif + outline frame from the theme above, keep the shine. */
 .btn {
     font-family: var(--sans) !important;
     font-size: 0.8rem !important;
@@ -5034,11 +5033,9 @@ table.atelier tbody tr:hover {
    DASHBOARD FRAME
    Framed hero, icon stat plaques, centred panel heading,
    dark action cards, active nav pill. CSS only, no HTML/JS.
-   Paste at the very END of styles.css.
-   Buttons are left exactly as they are now.
    ============================================================ */
 
-/* ---- nav: emerald pill on the active link, ⚜ under the bar ---- */
+/* ---- nav: emerald pill on the active link --- */
 .sidebar { position: sticky; }
 
 .sidebar__link.is-active {
@@ -5678,7 +5675,7 @@ body::after { display: none; }
 
 
 /* ============================================================
-   TOP BAR v2 details
+   TOP BAR details
    ============================================================ */
 
 /* gold scroll flourishes in the four corners (same motif as the
@@ -5821,7 +5818,7 @@ body::after { display: none; }
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='12' viewBox='0 0 110 12'%3E%3Cpath d='M0 6H46M64 6H110' stroke='%23C9A56A' stroke-width='0.8'/%3E%3Cpath d='M55 1l4 5-4 5-4-5z' fill='none' stroke='%23B88A44' stroke-width='0.9'/%3E%3Ccircle cx='55' cy='6' r='1.2' fill='%23B88A44'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
-/* panels keep a plain double frame (no corner ornaments for now) */
+/* panels keep a plain double frame */
 .panel { background-image: none; }
 
 /* ============================================================
@@ -7866,7 +7863,7 @@ table.atelier .badge--available { background: rgba(47, 107, 79, 0.14); color: va
     }
 }
 /* ============================================================
-   ATELIER back button (Sat 12 Dec)
+   ATELIER back button 
    Floating emerald pill, top-left. Only visible while the
    quiz or spotlight is revealed; the JS toggles its hidden
    attribute. Clicking it hides those sections and returns
