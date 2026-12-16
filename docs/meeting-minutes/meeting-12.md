@@ -1,10 +1,45 @@
-# Meeting 12 : Scrum board review and next sprint tasks
 
-**Date:** Friday, 13 November 2026    
-**Format:** WhatsApp discussion 
-**Participants:** Everyone
-**Minutes prepared by:** Alizee
+# Meeting 12: Sprint 1 planning: Continuation
 
-**Discussion summary:** Reviewed the existing GitHub Issues and overall progress: the SQL script had been tested and merged, while C# class/algorithm design remained to be completed.
+Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+
+Sprint Number: 0 (setup) | Date: 07/11/2026
+
+**Participants recorded that day (chat / tracker):** Alizée, Anju, Sakshee, Faheem, Preyashi
+
+## Project progress
+
+**Alizée**
+
+Continuation of yesterday's progress. No major changes
+
+**Anju**
+
+Continuation of yesterday's progress. No major changes
+
+**Sakshee**
+
+Continuation of yesterday's progress. No major changes
 
 
+**Faheem**
+
+Continuation of yesterday's progress. No major changes
+
+**Preyashi**
+Continuation of yesterday's progress. No major changes
+
+## Decisions and changes
+
+
+
+## What needs improvement
+
+
+## Sources
+
+WhatsApp group chat, Team Role Guide
+
+## Next meeting
+
+Daily standup, next day.
