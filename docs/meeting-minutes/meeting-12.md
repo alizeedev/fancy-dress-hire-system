@@ -7,6 +7,8 @@ Sprint Number: 0 (setup) | Date: 07/11/2026
 
 **Participants recorded that day (chat / tracker):** Alizée, Anju, Sakshee, Faheem, Preyashi
 
+Minutes by: Faheem 
+
 ## Project progress
 
 **Alizée**
