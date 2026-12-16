@@ -6,6 +6,8 @@ Sprint Number: 4 | Date: 07/12/2026
 
 **Participants recorded that day (chat / tracker):** Anju, Sakshee, Team, Faheem
 
+Minutes by: Faheem 
+
 ## Project progress
 
 **Anju**
