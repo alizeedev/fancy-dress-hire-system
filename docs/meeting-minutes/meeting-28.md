@@ -1,54 +1,29 @@
-# Meeting 28: Daily standup + end-to-end login test
+# THE GRAND ATELIER
+## Meeting 28. End-to-end login integration
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Monday, 23 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 1 (17–24 November)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem  
+**Minutes verified by:** Alizée  
 
-Sprint Number: 1 | Date: 23/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Sakshee, Faheem, Preyashi, Alizee
+Anju completed the login, logout and me endpoints and was aligning userName/userRole fields with the frontend. Sakshee merged frontend refinements and PasswordHasher tests. Preyashi’s database layer supported the login flow. 
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Prepare the login demonstration and resolve the response-field mismatch. Record Faheem’s reported contribution as such; PR authorship alone does not prove it. The field-name fix merged on 24 November (PR #47).
 
-**Anju**
+### 3. Dated repository evidence
 
-1. What was accomplished? AuthController (login, logout, me) merged (#44).
-2. What next? Login/me field-name fix (userName, userRole).
-3. Obstacles? None recorded.
+**Commits by person**
+- **Anju (Arunima)** (1): Rename login and me fields to userName and userRole to match the frontend
+- **Sakshee** (4): frontend: sidebar re-skin, real backend data, styled dropdowns; Edits on the frontend buttons and design; Add costume modals, add-customer, polish details image; Add unit tests for PasswordHasher service
+**Pull requests merged**
+- [PR #45](https://github.com/alizeedev/fancy-dress-hire-system/pull/45) `feature/frontend-fixes-sakshee` (merged by Anju (Arunima))
+- [PR #46](https://github.com/alizeedev/fancy-dress-hire-system/pull/46) `feature/tests-passwordhasher-sakshee` (merged by Anju (Arunima))
+- [PR #44](https://github.com/alizeedev/fancy-dress-hire-system/pull/44) `feature/auth-controller` (merged by Alizee)
 
-**Sakshee**
-
-1. What was accomplished? Frontend fixes merged (#45). PasswordHasher tests merged (#46).
-2. What next? Prepare for Sprint 1 demo.
-3. Obstacles? None recorded.
-
-**Faheem**
-
-1. What was accomplished? HTML modals for all pages finished. Delivered inside #45.
-2. What next? Minutes; report support.
-3. Obstacles? Modal work was committed under Sakshee's account, so it does not show under Faheem's name but fixing
-
-**Preyashi**
-
-1. What was accomplished? Database layer supports login.
-2. What next? Join the login test.
-3. Obstacles? None recorded.
-
-**Alizee**
-1. Continuation from previous meeting. No major changes
-
-## Decisions and changes
-
-- Team call: end-to-end login test done.
-
-## What needs improvement
-
-- Faheem's commit evidence is under another account. Record his contribution in the minutes and the contribution log.
-
-## Sources
-
-Gantt chart, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

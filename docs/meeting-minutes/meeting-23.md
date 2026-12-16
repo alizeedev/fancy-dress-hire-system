@@ -1,60 +1,27 @@
-# Meeting 23: Daily standup
+# THE GRAND ATELIER
+## Meeting 23. Web API solution setup and environment alignment
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Wednesday, 18 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 1 (17–24 November)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée  
 
-Sprint Number: 1 | Date: 18/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Alizée, Sakshee, Preyashi, Faheem
+Anju confirmed .NET 10 as the target and removed Rider .idea files from version control. Alizée reviewed the team plan, clarified the two developer roles and raised SQL Server versus MySQL and .NET 9/10 compatibility on her Mac. Sakshee was preparing the login and dashboard interface. Preyashi was to adapt the old SQL script for SQL Server. Faheem was asked to update the earlier minutes to follow the agreed template.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Use .NET 10 and SQL Server for the revised solution; keep IDE files out of Git. The 18 November Team Roles & Plan specified parameterised SQL, custom collections, XML comments and endpoint contracts. Alizée’s local framework compatibility and the minutes backlog still required attention.
 
-**Anju**
+### 3. Dated repository evidence
 
-1. What was accomplished? Confirmed the team uses the .NET 10 SDK. Removed Rider's .idea folder from the repo (git rm --cached).
-2. What next? Program.cs setup + cookie auth (started today).
-3. Obstacles? Alizée's Rider only ran with the target framework set to 9.
+**Commits by person**
+- **Anju (Arunima)** (3): Add Core, Api and Tests projects for Web API solution; Remove placeholder console project (switching to Web API); Stop tracking Rider .idea files and target .NET 10 SDK
+**Pull requests merged**
+- [PR #15](https://github.com/alizeedev/fancy-dress-hire-system/pull/15) `feature/solution-setup` (merged by Preyashi)
+- [PR #14](https://github.com/alizeedev/fancy-dress-hire-system/pull/14) `chore/repo-cleanup` (merged by Preyashi)
 
-**Alizée**
-
-1. What was accomplished? Checked Anju's team plan. Raised that only two developers can be recorded (Anju, Preyashi) and asked about SQL Server vs MySQL.
-2. What next? Rework the scrum board for the Web API plan.
-3. Obstacles? Board was built for the console-app plan; .NET 9/10 mismatch on her laptop.
-
-**Sakshee**
-
-1. What was accomplished? Told the team to paste the instruction PDF into their AI assistants so everyone understands their role.
-2. What next? Styles + login and dashboard pages (started 17 Nov).
-3. Obstacles? None recorded.
-
-**Preyashi**
-
-1. What was accomplished? Continuation of coding.
-2. What next? SQL Server script + sample data (started today). The old SQL file has to be reworked for SQL Server.
-3. Obstacles? None recorded.
-
-**Faheem**
-
-1. What was accomplished? Was told the minutes must follow the template and carry real detail.
-2. What next? Redo earlier minutes to match the template.
-3. Obstacles? Still at work in the evening; minutes behind.
-
-## Decisions and changes
-
-- Whole team on .NET 10 SDK; .idea stays out of the repo.
-- SQL Server, not MySQL (it is in the requirements). Preyashi reworks the SQL file.
-- Minutes must follow the daily standup template.
-
-## What needs improvement
-
-- Alizée cannot build on .NET 10 and is working around it; not resolved.
-- Minutes are behind and some existing ones need rewriting.
-
-## Sources
-
-WhatsApp group chat, Gantt chart
-
-## Next meeting
-
-Daily standup, next day.

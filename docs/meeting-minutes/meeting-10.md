@@ -1,39 +1,21 @@
-# Meeting 10: Sprint 1 planning request
+# THE GRAND ATELIER
+## Meeting 10. Sprint planning request
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Thursday, 5 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Setup / initial planning  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem  
+**Minutes verified by:** Alizée  
 
-Sprint Number: 0 (setup) | Date: 05/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Alizée, Anju, Faheem, Sakshee, Preyashi
+Alizée asked members for their availability for Sprint 1 planning so that work could be distributed. Anju asked what the planning session would cover and raised uncertainty about the lecturer’s expected number of meeting records, including the figure of 125 mentioned in the chat.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Arrange the planning discussion and clarify the meeting-record requirement. Availability and the interpretation of the meeting count were unresolved. The record does not establish that 125 meetings had occurred.
 
-**Alizée**
 
-1. What was accomplished? Asked when everyone is free for the Sprint 1 planning meeting.
-2. What next? Fix a time.
-3. Obstacles? Not everyone has answered.
 
-**Anju**
-
-1. What was accomplished? Asked what the planning meeting is for, and queried the number of meetings that must be reported (125 had been mentioned), since the coursework has not run that long.
-2. What next? Check the requirement.
-3. Obstacles? Unclear requirement.
-
-## Decisions and changes
-
-- Sprint 1 planning to be held, covering distributing the work and starting on it.
-
-## What needs improvement
-
-- Planning is late and the meeting-count requirement is unclear.
-
-## Sources
-
-WhatsApp group chat
-
-## Next meeting
-
-Daily standup, next day.

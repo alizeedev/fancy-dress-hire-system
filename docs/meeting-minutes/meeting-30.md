@@ -1,54 +1,19 @@
-# Meeting 30: Sprint 2 planning
+# THE GRAND ATELIER
+## Meeting 30. Sprint 2 planning
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Wednesday, 25 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 2 (25–30 November)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée  
 
-Sprint Number: 2 | Date: 25/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Preyashi, Sakshee, Alizée, Faheem
+Anju planned pseudocode, complexity analysis, HashNode and HashTable implementation, and costume/dashboard endpoints. Alizee got started with the costumes. Preyashi planned asynchronous database access and costume, customer and rental repositories followed by their endpoints. Sakshee planned API integration, login/dashboard JavaScript and HashTable tests. Alizée asked for the Gantt chart to be aligned with the GitHub sprint numbers. Faheem had no separate update recorded.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Sprint 2 goal: implement the core custom data structure and repositories. 
 
-**Anju**
-
-1. What was accomplished? Planned: pseudocode + Big-O, HashTable + HashNode, Costumes + Dashboard endpoints.
-2. What next? Pseudocode + Big-O first.
-3. Obstacles? None recorded.
-
-**Preyashi**
-
-1. What was accomplished? Planned: async repositories, Costume/Customer/Rental repositories, Rentals + Customers endpoints.
-2. What next? Async base repository.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Planned: api.js, login.js, dashboard.js, HashTable unit tests.
-2. What next? api.js and login.js.
-3. Obstacles? None recorded.
-
-**Alizée**
-
-1. What was accomplished? Asked Anju whether the Gantt sprint numbers were updated so they match GitHub.
-2. What next? Wait for the updated Gantt.
-3. Obstacles? Gantt and GitHub sprint numbers do not match.
-
-**Faheem**
-1. Continuation from previous meeting. No major changes
-
-## Decisions and changes
-
-- Sprint 2 goal: HashTable + repositories.
-
-## What needs improvement
-
-- Gantt chart out of step with GitHub sprints.
-
-## Sources
-
-WhatsApp group chat, Gantt chart, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

@@ -1,56 +1,32 @@
-# Meeting 39: Sprint 3 close + review of open issues
+# THE GRAND ATELIER
+## Meeting 39. Sprint 3 close and integration backlog
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Friday, 4 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 3 (1–4 December)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem  
+**Minutes verified by:** Alizée  
 
-Sprint Number: 3 | Date: 04/12/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Sakshee, Preyashi, Alizée, Faheem
+Anju delivered AI chat integration, HashTable lookup and database fallback work, and began tool-backed rental/late-fee answers. Preyashi completed the transactional hire endpoint, added storeroom schema/location work and fixed return-date validation in development. Sakshee expanded HashTable tests for GetAll, FindAll and concurrency and added a negative-price late-fee test. Alizée reviewed issues and revised the board schedule; Faheem reported that minutes would be updated. The tracker noted remaining integration work.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Move unfinished integration and bug-fixing work into Sprint 4. The 4 December Preyashi plan records Counter as the storeroom start node, whole-metre distances and an alternative route. Availability representation was still to be settled. SQL defects #69–#71 had been identified and fixed in the repository history; closing issues was a separate administrative step.
 
-**Anju**
+### 3. Dated repository evidence
 
-1. What was accomplished? AI chat endpoint (Semantic Kernel + Groq) #80, HashTable lookups #81, DB fallback #82.
-2. What next? AI read-only tools, storeroom route.
-3. Obstacles? Said the tasks due today would not all be done; most by Monday evening.
+**Commits by person**
+- **Preyashi** (5): Block returns before start date, fix typo; Add storeroom tables, map and costume locations,; Remove unused using; Add hire endpoint with SqlTransaction and keep HashTable in sync; Add GetNextIdAsync and HireRentalAsync
+- **Anju (Arunima)** (14): Fix double full stop in system message; Fill in not-found instruction in system message; Show prices in Mauritian rupees (Rs); Tell assistant to use tools, never invent data, handle not found; Add calculate_late_fee agent tool using HashTable lookup; Add get_rental agent tool; Let the assistant call tools automatically; Register RentalTools as a kernel plugin; Add RentalTools with get_overdue_rentals agent tool; Serve customers from HashTable when database is down; Serve costumes from HashTable when database is down; Use HashTable GetAll and Search in DashboardController …
+- **Sakshee** (2): Add 8 HashTable tests for GetAll, FindAll and threading safety; Add LateFeeCalculator test for negative price
+**Pull requests merged**
+- [PR #106](https://github.com/alizeedev/fancy-dress-hire-system/pull/106) `feature/rental-hire` (merged by Anju (Alizee))
+- [PR #83](https://github.com/alizeedev/fancy-dress-hire-system/pull/83) `feature/frontend-plumbing-sakshee` (merged by Anju (Arunima))
+- [PR #82](https://github.com/alizeedev/fancy-dress-hire-system/pull/82) `feature/db-fallback` (merged by Sakshee)
+- [PR #81](https://github.com/alizeedev/fancy-dress-hire-system/pull/81) `feature/hashtable-lookups` (merged by Sakshee)
+- [PR #80](https://github.com/alizeedev/fancy-dress-hire-system/pull/80) `feature/ai-chat` (merged by Anju (Arunima))
 
-**Sakshee**
-
-1. What was accomplished? Hash table tests now 19 (10 original + 9 new); 53 tests passing. PR from feature/frontend-plumbing-sakshee accepted by Anju. Bugs she found are fixed (PRs #75, #76, #79).
-2. What next? Integration testing.
-3. Obstacles? Integration tests not done; they wait on features from the 1 Dec changes.
-
-**Preyashi**
-
-1. What was accomplished? Hire endpoint POST /api/rentals merged (#106). Issues #69 to #71 (SQL missing spaces, missing @Email parameter) were raised against her code and are fixed.
-2. What next? Storeroom tables.
-3. Obstacles? Had not closed those issues.
-
-**Alizée**
-
-1. What was accomplished? Closed Sprint 2 issues on GitHub. Reassigned sprint dates herself because there is no new Gantt chart.
-2. What next? Sprint 3 and 4 board.
-3. Obstacles? Gantt is out of date.
-
-**Faheem**
-1. Said meeting minutes will be updated soon and upto date
-
-## Decisions and changes
-
-- The AI agent uses Semantic Kernel + Groq. The 1 Dec plan said OpenAI, and had Sakshee and Preyashi building it; the tracker shows Anju did.
-- Sprint 3's only open issue (integration tests + bug fixes) moves to Sprint 4.
-
-## What needs improvement
-
-- Integration testing cannot finish until the new parts are in.
-- No updated Gantt after the 1 Dec changes.
-
-## Sources
-
-WhatsApp group chat, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

@@ -1,49 +1,20 @@
-# Meeting 9: Chat discussion: app type
+# THE GRAND ATELIER
+## Meeting 09. Application-type comparison
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Wednesday, 4 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Setup / initial planning  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Sprint Number: 0 (setup) | Date: 04/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Preyashi, Alizée, Anju, Faheem, Sakshee
+Preyashi compared the three application options by difficulty and favoured an intermediate option. Alizée asked whether WinForms would be suitable. The discussion followed the previous day’s consideration of console, WinForms and Web API. There was not yet a final technical decision.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
-
-**Preyashi**
-
-1. What was accomplished? Compared the three options by difficulty and suggested the middle one: not the console app, not the hardest.
-2. What next? Agree the app type.
-3. Obstacles? None recorded.
-
-**Alizée**
-
-1. What was accomplished? Said all three options look unappealing and asked whether the team goes with WinForms.
-2. What next? Get the team's view.
-3. Obstacles? No decision yet.
-
-**Faheem**
-1. Nother major compared to last meeting
-
-**Anju**
-1. Nother major compared to last meeting
-
-**Sakshee**
-1. Nother major compared to last meeting
+WinForms was being considered, but a final choice and the detailed Sprint 1 plan were still outstanding. No new individual technical progress is recorded.
 
 
-## Decisions and changes
-
-- No decision yet. WinForms is leaning ahead.
-
-## What needs improvement
-
-- Sprint 1 planning has not been held and roles are not confirmed.
-
-## Sources
-
-WhatsApp group chat
-
-## Next meeting
-
-Daily standup, next day.

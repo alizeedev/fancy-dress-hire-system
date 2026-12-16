@@ -1,9 +1,19 @@
-# Meeting 07 : Issues with Mac users
+# THE GRAND ATELIER
+## Meeting 07. Mac development environment difficulties
 
 **Date:** Sunday, 1 November 2026  
-**Format:** WhatsApp discussion 
-**Participants:** Faheem, Alizee, Sakshee, Anju, Preyashi
-**Minutes prepared by:** Faheem
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Setup / initial planning  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-**Discussion summary:** Discussion about why the rider application is not working on the members with Mac and what can be a solution around this issue. Possible solution is to use a different non mac device. Alizee also came up with the possiblr solution of downloading an extension.
+### 1. Progress and discussion
+
+Members using Macs reported difficulties with Rider. The group discussed possible workarounds, including using another device. The issue affected the feasibility of the proposed development environment.
+
+### 2. Decisions, follow-up and blockers
+
+Investigate compatible tooling before committing to an application type. No successful workaround or installation is confirmed in the record.
 

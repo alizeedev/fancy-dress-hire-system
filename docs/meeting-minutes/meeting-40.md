@@ -1,56 +1,32 @@
-# Meeting 40: Sprint 4 planning + daily standup
+# THE GRAND ATELIER
+## Meeting 40. Sprint 4 planning and final feature integration
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Saturday, 5 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 4 (5–14 December; revised dates)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem  
+**Minutes verified by:** Alizée 
+### 1. Progress and discussion
 
-Sprint Number: 4 | Date: 05/12/2026
+Anju delivered StoreroomGraph and Dijkstra tests for shortest distances, path reconstruction and unreachable locations, and began a process_return confirmation flow. Preyashi added storage models/repository, costume POST/PUT/DELETE endpoints with HashTable synchronisation and CalendarService work. Sakshee improved registration and login and added a provisional password-recovery modal. Alizée was updating the Sprint 4 board.
 
-**Participants recorded that day (chat / tracker):** Anju, Preyashi, Sakshee, Alizée, Faheem
+### 2. Decisions, follow-up and blockers
 
-Minutes by: Faheem 
+Sprint 4 focus: AI tools, route endpoint, customer authentication, final testing and code freeze. The recovery modal was only a placeholder, not a functioning reset service. Later scope decision on 11 December removed it. Sprint 4 ran 5–14 December after the subsequent deadline adjustment.
 
-## Project progress
+### 3. Dated repository evidence
 
-**Anju**
+**Commits by person**
+- **Preyashi** (3): Add CalendarService with unit tests; Add costume POST, PUT and DELETE endpoints with HashTable sync; Add StorageRepository, storage models and RentalRepository.GetAllAsync
+- **Anju (Arunima)** (13): Chat returns confirm when process_return prepares a return; Add process_return tool: prepares return, saves nothing; Add test: unreachable place gets empty route; GetRoute returns empty route when place can't be reached; Rename test file to match class name; Add GetRoute test: path goes through corridor; Add GetRoute: rebuild path from previous array; Add Dijkstra test: picks shorter route in metres; Dijkstra: update neighbours with shorter routes; Dijkstra: pick closest unvisited place each round; Add Dijkstra setup: dist, visited, previous; Add AddEdge filling both directions …
+- **Alizee and Sakshee** (3): Add forgot-password modal (3-step flow with placeholder reset); Register page: confirm password with live match, SVG eye toggles, viewport-constrained panel; Update login page for customer access: add register and forgot-password links, update subtitle and footer
+**Pull requests merged**
+- [PR #112](https://github.com/alizeedev/fancy-dress-hire-system/pull/112) `feature/frontend-auth-pages-sakshee` (merged by Anju (Arunima))
+- [PR #111](https://github.com/alizeedev/fancy-dress-hire-system/pull/111) `feature/costume-crud-(create,read,update,delete)` (merged by Anju (Arunima))
+- [PR #110](https://github.com/alizeedev/fancy-dress-hire-system/pull/110) `feature/storeroom-graph` (merged by Preyashi)
+- [PR #109](https://github.com/alizeedev/fancy-dress-hire-system/pull/109) `feature/storeroom` (merged by Anju (Alizee))
+- [PR #107](https://github.com/alizeedev/fancy-dress-hire-system/pull/107) `feature/agent-tools` (merged by Preyashi)
+- [PR #108](https://github.com/alizeedev/fancy-dress-hire-system/pull/108) `fix/return-not-started` (merged by Anju (Arunima))
 
-1. What was accomplished? StoreroomGraph + Dijkstra + tests merged (#110). AI read-only tools merged (#107), one day late.
-2. What next? AI process_return, HashTable<Rental>, route endpoint.
-3. Obstacles? None recorded.
-
-**Preyashi**
-
-1. What was accomplished? Costume add/edit/delete endpoints (#111), return-before-start fix (#108). Storeroom tables (#109), one day late.
-2. What next? Calendar .ics endpoint; hire endpoint.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Register page + forgot-password modal (#112). Taking on the customer account, customer page and forgot password because they work with her frontend.
-2. What next? Costumes PUT/DELETE, chat panel.
-3. Obstacles? None recorded.
-
-**Alizée**
-
-1. What was accomplished? Forgot-password HTML option closed (#112), built by Sakshee.
-2. What next? Sprint 4 board.
-3. Obstacles? Forgot password has no clear design yet.
-
-**Faheem**
-1. Continuation from previous meeting. No major changes
-
-
-## Decisions and changes
-
-- Forgot password: send an email and assume it worked, then offer a reset option (as in the web dev coursework). The email is not actually sent.
-- Sprint 4 plan: AI agent, storeroom route, customer login, full test, freeze.
-
-## What needs improvement
-
-- Sprint 4 planning has no minutes in the repo.
-
-## Sources
-
-WhatsApp group chat, Sprint Tracker, Gantt chart
-
-## Next meeting
-
-Daily standup, next day.

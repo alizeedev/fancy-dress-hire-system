@@ -1,54 +1,32 @@
-# Meeting 47: Daily standup
+# THE GRAND ATELIER
+## Meeting 47. Final frontend work and report coordination
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Saturday, 12 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 4 (5–14 December; revised dates)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Sprint Number: 4 | Date: 12/12/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Sakshee, Preyashi, Alizée, Faheem
+Anju reported that coding and frontend work were nearing completion and moved towards the data structure/performance report section. Same-day changes added image uploads in Add/Edit and reusable printable receipts with AI retrieval tools. Sakshee refined the Atelier reveal/back-button behaviour and removed unused packages, while preparing testing evidence. Preyashi was responsible for database/security documentation. Alizée was coordinating the report outline with Faheem.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Sprint 5 would focus on the report, demo, viva and submission. Integration and role-based evidence were still outstanding; package removal needed verification. Coding was done, but the final freeze and remaining cleanup were not yet complete.
 
-**Anju**
+### 3. Dated repository evidence
 
-1. What was accomplished? All coding and all frontend work done.
-2. What next? Report section: data structure + performance.
-3. Obstacles? None recorded.
+**Commits by person**
+- **Sakshee** (2): Remove unused packages to comply with no-third-party rule; Atelier: hide quiz + spotlight behind hero buttons, add back button, reorder sections. Sidebar: show "Atelier Admin" instead of "admin", drop role chip.
+- **Anju (Arunima)** (2): Costume photo upload in the Add/Edit form; Receipts: chat tools for admin + customer, receipts table + reusable receipt modal
+**Pull requests merged**
+- [PR #157](https://github.com/alizeedev/fancy-dress-hire-system/pull/157) `chore/remove-unused-packages` (merged by Anju (Arunima))
+- [PR #156](https://github.com/alizeedev/fancy-dress-hire-system/pull/156) `feature/image-upload-anju` (merged by Sakshee)
+- [PR #155](https://github.com/alizeedev/fancy-dress-hire-system/pull/155) `feature/get-my-receipt-anju` (merged by Sakshee)
+- [PR #154](https://github.com/alizeedev/fancy-dress-hire-system/pull/154) `feature/atelier-polish` (merged by Anju (Arunima))
+- [PR #153](https://github.com/alizeedev/fancy-dress-hire-system/pull/153) `feature/atelier-plus-anju` (merged by Sakshee)
+- [PR #152](https://github.com/alizeedev/fancy-dress-hire-system/pull/152) `fix/atelier-nav-anju` (merged by Sakshee)
 
-**Sakshee**
-
-1. What was accomplished? Her report part (frontend + testing) is done.
-2. What next? Testing evidence.
-3. Obstacles? Integration and role-based test pass still open.
-
-**Preyashi**
-
-1. What was accomplished? Thanked the team; her report section is database + security.
-2. What next? Report section.
-3. Obstacles? None recorded.
-
-**Alizée**
-
-1. What was accomplished? Report outline agreed with Faheem is scheduled today.
-2. What next? Collect report sections.
-3. Obstacles? None recorded.
-
-**Faheem**
-1. Continuation from previous meeting. No major changes
-
-## Decisions and changes
-
-- Sprint 5 has four days left (15 to 18 Dec) because Sprint 4 runs to the freeze.
-
-## What needs improvement
-
-- Sprint 4 is still open on testing items.
-
-## Sources
-
-WhatsApp group chat, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

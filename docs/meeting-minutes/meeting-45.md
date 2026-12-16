@@ -1,52 +1,33 @@
-# Meeting 45: Daily standup
+# THE GRAND ATELIER
+## Meeting 45. Catalogue expansion, Atelier and video planning
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Thursday, 10 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 4 (5–14 December; revised dates)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem  
+**Minutes verified by:** Alizée 
 
-Sprint Number: 4 | Date: 10/12/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Alizée, Faheem, Sakshee, Preyashi, Anju
+Alizée relayed the demo requirements, including a six-minute limit and a presentation of the system’s value. Faheem volunteered to present and needed the agreed talking points. Sakshee was preparing the full test pass and evidence; her commits also added the Atelier styling quiz, lazy images, pagination and visual reservation picker with Alizee's help. Anju expanded the catalogue with new collections and men’s costumes, updated category validation and added customer reminders and receipt fields.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Agree the demonstration points and complete the remaining feature integration before the full test pass. Testing should use the final Admin and Customer roles, not the obsolete Staff role mentioned in the earlier test plan.
 
-**Alizée**
+### 3. Dated repository evidence
 
-1. What was accomplished? Passed on the video rules: mandatory, maximum 6 minutes, presented as if selling the work, one speaker.
-2. What next? Share the video points.
-3. Obstacles? None recorded.
+**Commits by person**
+- **Sakshee** (3): add Atelier page: styling quiz, decorative costume showcase, catalogue-driven filters; add lazy image loading and Show more to the costume grids; polish reservations UX: visual costume picker, dropdown fix, remove topbar date
+- **Anju (Arunima)** (8): Add 27 men's costumes (GA080-GA106) across collections; Mix collections in the All categories view; Replace Decades costumes with era-accurate looks (1920s-2010s); Category dropdowns for 7 collections + test for new category; Add 4 new collections: 39 costumes, storeroom racks, category validation; Add images for new costumes GA041-GA079; Add customer remind_my_return chat tool + role-based chat chips; Add dailyHirePrice, returnDate, lateFee to /api/me/rentals
+**Pull requests merged**
+- [PR #150](https://github.com/alizeedev/fancy-dress-hire-system/pull/150) `feature/atelier-sakshee` (merged by Anju (Arunima))
+- [PR #149](https://github.com/alizeedev/fancy-dress-hire-system/pull/149) `feature/mens-costumes-anju` (merged by Sakshee)
+- [PR #148](https://github.com/alizeedev/fancy-dress-hire-system/pull/148) `feature/reservations-picker-sakshee` (merged by Anju (Arunima))
+- [PR #147](https://github.com/alizeedev/fancy-dress-hire-system/pull/147) `feature/collections-anju` (merged by Sakshee)
+- [PR #146](https://github.com/alizeedev/fancy-dress-hire-system/pull/146) `feature/remind-my-return-anju` (merged by Sakshee)
+- [PR #145](https://github.com/alizeedev/fancy-dress-hire-system/pull/145) `feature/receipts-anju` (merged by Sakshee)
+- [PR #144](https://github.com/alizeedev/fancy-dress-hire-system/pull/144) `feature/styling-anju` (merged by Sakshee)
 
-**Faheem**
-
-1. What was accomplished? Volunteered to present the video.
-2. What next? Needs the points to cover.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Scheduled: full test pass (unit, integration, functional as Admin, Staff, Customer), results table and screenshots for the report.
-2. What next? Test pass.
-3. Obstacles? Needs all the code to finish.
-
-**Preyashi**
-1. Continuation from previous meeting. No major changes
-
-**Anju**
-1. Continuation from previous meeting. No major changes
-
-
-## Decisions and changes
-
-- One presenter for the video: Faheem.
-
-## What needs improvement
-
-- The team has no agreed list of points for the video yet.
-
-## Sources
-
-WhatsApp group chat, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

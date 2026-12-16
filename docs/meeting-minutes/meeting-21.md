@@ -1,50 +1,19 @@
-# Meeting 21: Progress Report
+# THE GRAND ATELIER
+## Meeting 21. Preparation for lecturer progress check
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Monday, 16 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Setup / initial planning  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Sprint Number: 0 (setup) | Date: 16/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Alizée, Anju, Faheem, Sakshee, Preyashi
+Alizée continued sprint organisation and Anju, Sakshee and Preyashi were recorded as continuing individual coding. 
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Prepare a progress update for the lecturer on 17 November and clarify any outstanding decisions. No new technical completion was documented.
 
-**Alizée**
-
-1. What was accomplished? Continuation of sprint planning and how to proceed further
-2. What next? 
-3. Obstacles? 
-
-**Anju**
-
-1. What was accomplished? Continuation of individual coding
-2. What next? Keep Coding
-3. Obstacles? 
-
-**Faheem**
-
-1. What was accomplished? Keep recording meeting minutes
-2. What next? Minutes, Reminder to show progress to lecturer tomorrow for feedback.
-3. Obstacles? 
-
-**Sakshee**
-1. Continuation of coding
-
-**Preyashi**
-1. Continuation of coding
-
-## Decisions and changes
-
-None
-
-## What needs improvement
-
-
-## Sources
-
-WhatsApp group chat
-
-## Next meeting
-
-Daily standup, next day.

@@ -1,51 +1,28 @@
-# Meeting 34: Daily standup
+# THE GRAND ATELIER
+## Meeting 34. Rental repository and endpoint progress
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Sunday, 29 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 2 (25–30 November)  
+**Participants recorded:** Preyashi, Anju, Sakshee 
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Sprint Number: 2 | Date: 29/11/2026
+### 1. Progress and discussion
+ 
+Preyashi delivered the rental repository and SQL typo fixes (PRs #62 and #63). Anju worked on GET /api/costumes and GET /api/dashboard/stats with piece counts. Sakshee continued HashTable tests and API JavaScript. 
 
-**Participants recorded that day (chat / tracker):** Preyashi, Anju, Sakshee
+### 2. Decisions, follow-up and blockers
 
-Minutes by: Faheem 
+Finish remaining endpoints and tests by 30 November. PR #68 is a later 30 November merge, not a 29 November completion. The delayed repository work reduced the time available for integration.
 
-## Project progress
+### 3. Dated repository evidence
 
-**Preyashi**
+**Commits by person**
+- **Anju (Arunima)** (3): Add GET /api/dashboard/stats with piece counts; Add GET /api/costumes request to .http file; Add GET /api/costumes endpoint
+- **Preyashi** (2): fix sql typos in rental repository; Add rental repository
+**Pull requests merged**
+- [PR #63](https://github.com/alizeedev/fancy-dress-hire-system/pull/63) `feature/rental-repository` (merged by Anju (Arunima))
+- [PR #62](https://github.com/alizeedev/fancy-dress-hire-system/pull/62) `feature/rental-repository` (merged by Anju (Arunima))
 
-1. What was accomplished? Rental repository merged (#62 #63 #68), two days late.
-2. What next? Rentals + Customers endpoints.
-3. Obstacles? None recorded.
-
-**Anju**
-
-1. What was accomplished? Error handling and endpoints in progress.
-2. What next? Finish before the sprint ends tomorrow.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? HashTable tests and api.js in progress.
-2. What next? Finish by 30 Nov.
-3. Obstacles? None recorded.
-
-**Faheem**
-1. Reminder others to finish of the sprint 2 retrospective which is due extremely soon
-
-**Sakshee**
-1. Continuation from previous meeting. No major changes
-
-## Decisions and changes
-
-- None.
-
-## What needs improvement
-
-- Repositories finished two days late, leaving one day for the endpoints.
-
-## Sources
-
-Gantt chart, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

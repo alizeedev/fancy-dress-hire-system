@@ -1,59 +1,30 @@
-# Meeting 43: Daily standup + scope discussion
+# THE GRAND ATELIER
+## Meeting 43. Lecturer feedback, customer portal and catalogue scope
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Tuesday, 8 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 4 (5–14 December; revised dates)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Sprint Number: 4 | Date: 08/12/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Preyashi, Sakshee, Alizée, Faheem
+Anju relayed feedback to expand costumes and customise the frontend. Sakshee proposed repositioning the brand around luxury costume and occasion wear and splitting the website work; the customer portal and Reserve-from-Collection flow were merged. Preyashi’s customer authentication and self-booking work had already merged on 7 December, while customer statistics merged on 8 December. Alizée queried the meaning of occasion wear and needed to update the board; Faheem was updating minutes.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+The recorded scope discussion broadened the catalogue beyond historical costumes, with work distributed between the developers and frontend contributor. New features close to freeze created a risk to testing time. The team also needed to record the additional work on the board. The separate formal record describes additional themes as a proposal; implementation of a theme-switcher is not established here.
 
-**Anju**
+### 3. Dated repository evidence
 
-1. What was accomplished? Relayed feedback: add more themes and customise the application, with a theme dropdown, and add more costumes. Scheduled: Admin and Customer roles in User.cs.
-2. What next? Themes and costumes with Sakshee and Preyashi.
-3. Obstacles? None recorded.
+**Commits by person**
+- **Sakshee** (3): Add Reserve-from-Collection flow with costume preview panel; wire customer portal to real auth + rentals endpoints
+- **Alizée** (1): Add Sprint 3 review and retrospective
+**Pull requests merged**
+- [PR #140](https://github.com/alizeedev/fancy-dress-hire-system/pull/140) `feature/customer-portal-sakshee` (merged by Anju (Arunima))
+- [PR #138](https://github.com/alizeedev/fancy-dress-hire-system/pull/138) `docs/sprint-3-review` (merged by Anju (Arunima))
+- [PR #139](https://github.com/alizeedev/fancy-dress-hire-system/pull/139) `feature/customer-portal-sakshee` (merged by Anju (Arunima))
+- [PR #137](https://github.com/alizeedev/fancy-dress-hire-system/pull/137) `feature/customer-stats` (merged by Anju (Arunima))
 
-**Preyashi**
-
-1. What was accomplished? Scheduled: customer login (SQL roles, CustomerId, role checks, register, /api/me/rentals).
-2. What next? Customer login.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Scheduled: customer pages (my rentals, due dates, late fees). Proposed repositioning the brand and splitting the website into 10 areas.
-2. What next? Customer pages; full test pass.
-3. Obstacles? Test pass depends on the new features.
-
-**Alizée**
-
-1. What was accomplished? Asked what 'occasion wear' means.
-2. What next? Board update.
-3. Obstacles? None recorded.
-
-**Faheem**
-
-1. What was accomplished? Meeting minutes being updated.
-2. What next? Finish the rest.
-3. Obstacles? None recorded.
-
-## Decisions and changes
-
-- Decision: The Grand Atelier becomes a complete luxury costume and occasion-wear rental brand, not only historical costumes (Sakshee and Anju chose option B).
-- Website work split between Anju, Sakshee and Preyashi.
-
-## What needs improvement
-
-- Scope is growing days before the freeze.
-- Alizée's board does not yet include the new work.
-
-## Sources
-
-WhatsApp group chat, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

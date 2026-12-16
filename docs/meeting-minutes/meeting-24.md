@@ -1,55 +1,33 @@
-# Meeting 24: Daily standup
+# THE GRAND ATELIER
+## Meeting 24. Models and initial frontend
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Thursday, 19 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 1 (17–24 November)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée   
 
-Sprint Number: 1 | Date: 19/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Alizée, Sakshee, Preyashi, Faheem
+Anju reported progress on the solution and the Costume, Customer, Rental and User models, with validation rules and the web host serving login.html. Sakshee completed the initial styled login and dashboard pages and navigation refinements. Alizée recorded development work as issues on the project board, with later sprint items still to add. Alizee and Preyashi began preparing SQL Server and the database connection. Faheem had no separately recorded update.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Continue with the README contract, cookie authentication, database access and model tests. The SQL work was progressing towards the 22 November target; no database-backed login test was confirmed on this date.
 
-**Anju**
+### 3. Dated repository evidence
 
-1. What was accomplished? Pushed and merged her work. Solution setup + models (Costume, Customer, Rental, User) closed (#15 #25 #32 #33 #35).
-2. What next? HashTable interface + endpoint contract (README); Program.cs cookie auth.
-3. Obstacles? None recorded.
 
-**Alizée**
+**Commits by person**
+- **Anju (Arunima)** (5): Serve wwwroot with login.html as default page; Add Rental model with validation; Add User Model with validation; Add Customer model with validation; Add Costume model with validation
+- **Sakshee** (2): Refine UI: floating nav, logout modal, logo home link; Add login and dashboard pages with styling and validation
+**Pull requests merged**
+- [PR #35](https://github.com/alizeedev/fancy-dress-hire-system/pull/35) `feature/rental-model` (merged by Sakshee)
+- [PR #36](https://github.com/alizeedev/fancy-dress-hire-system/pull/36) `feature/program-setup` (merged by Sakshee)
+- [PR #34](https://github.com/alizeedev/fancy-dress-hire-system/pull/34) `feature/frontend-sakshee` (merged by Anju (Arunima))
+- [PR #33](https://github.com/alizeedev/fancy-dress-hire-system/pull/33) `feature/user-model` (merged by Sakshee)
+- [PR #32](https://github.com/alizeedev/fancy-dress-hire-system/pull/32) `feature/customer-model` (merged by Preyashi)
+- [PR #25](https://github.com/alizeedev/fancy-dress-hire-system/pull/25) `feature/costume-model` (merged by Preyashi)
 
-1. What was accomplished? Logged most work as GitHub issues so markers can see who did what. Sprint 3 issues still to log.
-2. What next? Finish logging issues.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Styles + login and dashboard pages merged (#34).
-2. What next? Model unit tests and frontend fixes (from 21 Nov).
-3. Obstacles? None recorded.
-
-**Preyashi**
-
-1. What was accomplished? Continuation of individual coding.
-2. What next? Started her part in the evening: SQL script, then DatabaseConnection.
-3. Obstacles?
-
-**Faheem**
-
-1. Continuation from previous meeting. No major changes
-
-## Decisions and changes
-
-- Work distribution is logged as GitHub issues for the markers.
-
-## What needs improvement
-
-- Preyashi's SQL work started late; the 22 Nov deadline is tight.
-
-## Sources
-
-WhatsApp group chat, Gantt chart, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

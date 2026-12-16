@@ -1,52 +1,29 @@
-# Meeting 44: Daily standup
+# THE GRAND ATELIER
+## Meeting 44. Frontend redesign and final feature planning
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Wednesday, 9 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 4 (5–14 December; revised dates)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Sprint Number: 4 | Date: 09/12/2026
+### 1. Progress and discussion
+ 
+Preyashi worked on final SQL and account-related work, Sakshee’s calendar/notification and test tasks, and Anju’s dependency cleanup and frontend tasks as scheduled items. The GitHub evidence shows Sakshee reworking navigation and costume cards, and Anju adding the admin receipts endpoint, image upload validation and the parchment/gold styling. 
 
-**Participants recorded that day (chat / tracker):** Preyashi, Sakshee, Anju, Alizee, Faheem
+### 2. Decisions, follow-up and blockers
 
-Minutes by: Faheem 
+Continue the final Sprint 4 work; prioritise UI, image upload, receipts, tests and dependency cleanup. The formal record notes a proposed multi-size redesign was deferred because of late schema-change risk. Do not describe scheduled password-reset work or package cleanup as finished on 9 December.
 
-## Project progress
+### 3. Dated repository evidence
 
-**Preyashi**
+**Commits by person**
+- **Anju (Arunima)** (5): Restyle site: parchment theme, framed cards/panels/tables, gold button shine; Add GET /api/rentals/receipts for admin; Save uploaded costume image as <id>.png; Add image upload endpoint checks; Give CostumesController IWebHostEnvironment for image saving
+- **Sakshee** (2): Rework navbar, layout, costume cards, and styles
+**Pull requests merged**
+- [PR #143](https://github.com/alizeedev/fancy-dress-hire-system/pull/143) `feature/nav-hero-sakshee` (merged by Anju (Arunima))
+- [PR #142](https://github.com/alizeedev/fancy-dress-hire-system/pull/142) `feature/nav-hero-sakshee` (merged by Anju (Arunima))
+- [PR #141](https://github.com/alizeedev/fancy-dress-hire-system/pull/141) `feature/costume-image-upload-anju` (merged by Sakshee)
 
-1. What was accomplished? Scheduled: forgot + change password backend; final SQL script on a fresh database.
-2. What next? Both by 9 to 11 Dec.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Scheduled: rentals calendar with real data + notifications; full test pass starts.
-2. What next? Same.
-3. Obstacles? None recorded.
-
-**Anju**
-
-1. What was accomplished? Scheduled: cleanup of EF Core packages and OpenApi.
-2. What next? Cleanup; frontend work.
-3. Obstacles? None recorded.
-
-**Faheem**
-1. Continuation from previous meeting. No major changes
-
-**Alizee**
-1. Continuation from previous meeting. No major changes
-
-
-## Decisions and changes
-
-- None.
-
-## What needs improvement
-
-- The frontend redesign started 8 Dec runs alongside these planned items.
-
-## Sources
-
-Sprint Tracker, Gantt chart
-
-## Next meeting
-
-Daily standup, next day.
