@@ -1,56 +1,27 @@
-# Meeting 46: Daily standup + code freeze discussion
+# THE GRAND ATELIER
+## Meeting 46. Code freeze change and scope control
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Friday, 11 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 4 (5–14 December; revised dates)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem 
+**Minutes verified by:** Alizée 
 
-Sprint Number: 4 | Date: 11/12/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Alizée, Sakshee, Preyashi, Faheem
+Anju reported 106 costumes across seven categories and ongoing frontend improvements following lecturer feedback. Alizée asked about extending the freeze and recorded the new date. Sakshee needed the final code for integration testing. Preyashi was working on final SQL fixes and reported that the proposed password-recovery approach would not provide a functional email flow. Anju’s commits updated the customer landing experience and removed the recovery option.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Code freeze moved from Friday 11 December to Monday 14 December. Sprint 4: 5–14 December; Sprint 5: 15–18 December. Testing could continue after freeze but new functionality was to stop. Password recovery was dropped from final scope. Reduced testing time was the main risk.
 
-**Anju**
+### 3. Dated repository evidence
 
-1. What was accomplished? Reported 106 costumes in 7 categories and a fully changed frontend. More changes coming today.
-2. What next? Frontend changes.
-3. Obstacles? The lecturer was not happy with the frontend, so changes keep coming.
+**Commits by person**
+- **Anju (Arunima)** (3): customers land on the Atelier after login; Atelier: scroll story, collections, surprise me, find your look, how it works, closing + CSS cleanup; Remove forgot password, fix register (missing api.js), sidebar highlight, gender hints
+- **Preyashi** (1): fix some errors
+**Pull requests merged**
+- [PR #151](https://github.com/alizeedev/fancy-dress-hire-system/pull/151) `fix/db--down-message` (merged by Anju (Arunima))
 
-**Alizée**
-
-1. What was accomplished? Asked whether to push the code freeze, and recorded the new date.
-2. What next? Update the board.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Needs all the code before the integration tests.
-2. What next? Tests after the freeze.
-3. Obstacles? Some code still missing.
-
-**Preyashi**
-
-1. What was accomplished? Said the SQL changes for forgot password are fine, but it would still not work.
-2. What next? Final SQL script.
-3. Obstacles? None recorded.
-
-**Faheem**
-1. Continuation from previous meeting. No major changes
-
-
-## Decisions and changes
-
-- Code freeze moved from Fri 11 Dec to Mon 14 Dec (Anju suggested Wed; Alizée kept Monday so Sprint 5 can focus on the report and demo). Testing may continue after the freeze, but no new features.
-- Forgot password removed: the email is never sent, so it could not be made functional.
-
-## What needs improvement
-
-- Testing time shrinks because the freeze moved.
-
-## Sources
-
-WhatsApp group chat
-
-## Next meeting
-
-Daily standup, next day.

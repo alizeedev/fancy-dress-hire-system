@@ -1,52 +1,25 @@
-# Meeting 33: Daily standup
+# THE GRAND ATELIER
+## Meeting 33. HashTable merged and test preparation
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Saturday, 28 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 2 (25–30 November)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Sprint Number: 2 | Date: 28/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Preyashi, Sakshee, Faheem ,Alizee
+Anju’s HashTable and HashNode implementation merged through PR #61. The structure supports string-key Add, Search, Remove and Resize using separate chaining. Preyashi continued the rental repository, which was behind its original target. Sakshee continued preparing the HashTable unit tests. 
+### 2. Decisions, follow-up and blockers
 
-Minutes by: Faheem 
+Finish the repository and API endpoints before Sprint 2 ends on 30 November. Continue tests for collisions, duplicate and missing keys, resizing and removal. 
 
-## Project progress
+### 3. Dated repository evidence
 
-**Anju**
+The following activity is recorded on this calendar date in the supplied GitHub evidence log. It may have occurred after the standup; a merger is not necessarily the original author.
 
-1. What was accomplished? HashTable + HashNode (Add, Search, Remove, Resize) merged (#61), on time. Error handling started.
-2. What next? Error handling; endpoints.
-3. Obstacles? None recorded.
-
-**Preyashi**
-
-1. What was accomplished? Rental repository in progress.
-2. What next? Finish it.
-3. Obstacles? Already past its due date.
-
-**Sakshee**
-
-1. What was accomplished? HashTable unit tests in progress.
-2. What next? Continue tests.
-3. Obstacles? None recorded.
-
-**Faheem**
-1. Continuation from previous meeting. No major changes
-
-**Alizee**
-1. Continuation from previous meeting. No major changes
-
-## Decisions and changes
-
-- None.
-
-## What needs improvement
-
-- Sprint 2 review and retrospective are due on 30 Nov and nobody has started them.
-
-## Sources
-
-Gantt chart, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.
+**Pull requests merged**
+- [PR #61](https://github.com/alizeedev/fancy-dress-hire-system/pull/61) `feature/hash-table` (merged by Preyashi)
 

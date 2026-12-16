@@ -1,55 +1,19 @@
-# Meeting 37: Daily standup
+# THE GRAND ATELIER
+## Meeting 37. Integration preparation and dependency review
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Wednesday, 2 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 3 (1–4 December)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée  
 
-Sprint Number: 3 | Date: 02/12/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Preyashi, Sakshee, Alizée, Faheem
+Anju began GetAll/FindAll and locking in the HashTable and raised questions about OpenAPI and Google Fonts. Preyashi worked on date formatting, the transactional return endpoint and storeroom tables. Sakshee started chat panel and image work, with some functionality depending on backend tools. Alizée was exploring the password-recovery interface and maintaining the board. No separate Faheem update is recorded.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Continue the data-structure and return work. The date-format fix was not yet merged; the lecturer’s response to the package questions is not recorded. The password-recovery option was still exploratory.
 
-**Anju**
-
-1. What was accomplished? Asked the lecturer about the OpenApi package and Google Fonts (done today). HashTable GetAll/FindAll + lock started.
-2. What next? GetAll/FindAll; chat endpoint.
-3. Obstacles? Lecturer's answer not recorded in the tracker.
-
-**Preyashi**
-
-1. What was accomplished? Date format fix and return endpoint with SqlTransaction in progress. Storeroom tables started.
-2. What next? LateFeeCalculator by tomorrow.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Chat panel and costume images started.
-2. What next? Continue.
-3. Obstacles? Chat panel needs Preyashi's late-fee work.
-
-**Alizée**
-
-1. What was accomplished? Forgot-password HTML option started.
-2. What next? Keep the board current.
-3. Obstacles? None recorded.
-
-**Faheem**
-1. Continuation from previous meeting. No major changes
-
-
-## Decisions and changes
-
-- None.
-
-## What needs improvement
-
-- The date format fix was due today and slipped to 3 Dec.
-
-## Sources
-
-Sprint Tracker, Gantt chart
-
-## Next meeting
-
-Daily standup, next day.

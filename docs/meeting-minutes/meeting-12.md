@@ -1,47 +1,22 @@
+# THE GRAND ATELIER
+## Meeting 12. Continuation of initial sprint planning
 
-# Meeting 12: Sprint 1 planning: Continuation
+**Date:** Saturday, 7 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Setup / initial planning  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem  
+**Minutes verified by:** Alizée 
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+### 1. Progress and discussion
 
-Sprint Number: 0 (setup) | Date: 07/11/2026
+The existing standup records a continuation of the previous day’s planning, without new individual updates. At this point, the console application was the selected approach and the team roles had been finalised on 6 November. The shared Team Role Guide provided the basis for allocating the work.
 
-**Participants recorded that day (chat / tracker):** Alizée, Anju, Sakshee, Faheem, Preyashi
+### 2. Decisions, follow-up and blockers
 
-Minutes by: Faheem 
+No additional decisions, completed features or specific blockers were recorded. Carry forward the outstanding task allocation and presentation preparation for confirmation.
 
-## Project progress
+### 3. Dated repository evidence
 
-**Alizée**
-
-Continuation of yesterday's progress. No major changes
-
-**Anju**
-
-Continuation of yesterday's progress. No major changes
-
-**Sakshee**
-
-Continuation of yesterday's progress. No major changes
-
-
-**Faheem**
-
-Continuation of yesterday's progress. No major changes
-
-**Preyashi**
-Continuation of yesterday's progress. No major changes
-
-## Decisions and changes
-
-
-
-## What needs improvement
-
-
-## Sources
-
-WhatsApp group chat, Team Role Guide
-
-## Next meeting
-
-Daily standup, next day.
+No dated commit or merged PR is listed for this meeting.

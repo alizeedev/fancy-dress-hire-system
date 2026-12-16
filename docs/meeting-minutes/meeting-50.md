@@ -1,40 +1,25 @@
-# Meeting 50: Daily standup + code freeze
+# THE GRAND ATELIER
+## Meeting 50. Sprint 5 start and submission preparation
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Tuesday, 15 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 5 (15–18 December)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem 
+**Minutes verified by:** Alizée 
 
-Sprint Number: 4 | Date: 15/12/2026
+### 1. Progress and discussion
+ 
+Alizée added the Sprint 4 review and retrospective and kept working on the report. The previous day’s code freeze, performance benchmark and role-based testing provided the basis for the documentation phase. Faheem’s references and video preparation remained the relevant workstreams.
 
-**Participants recorded that day (chat / tracker):** Alizée, Sakshee, Preyashi, Faheem, Anju
+### 2. Decisions, follow-up and blockers
 
-Minutes by: Faheem 
+Sprint 5 runs 15–18 December. Focus on documentation, the demo, viva practice and final checks, no new features. 
+### 3. Dated repository evidence
 
-## Project progress
+**Commits by person**
+- **Alizée** (1): Add Sprint 4 review and retrospective
+**Pull requests merged**
+- [PR #171](https://github.com/alizeedev/fancy-dress-hire-system/pull/171) `docs/sprint-4-review` (merged by Alizée)
 
-**Alizée**
-1. Continuation from previous meeting. No major changes
-
-**Sakshee**
-1. Continuation from previous meeting. No major changes
-
-**Preyashi**
-1.Continuation from previous meeting. No major changes
-
-**Faheem**
-1. Continuation from previous meeting. No major changes
-
-**Anju**
-1. Continuation from previous meeting. No major changes
-
-## Decisions and changes
-Final changes being made to the report before submission on 18 Dec and individual practice for viva
-
-## What needs improvement
-
-
-## Sources
-
-WhatsApp group chat, Sprint Tracker, Gantt chart
-
-## Next meeting
-
-Daily standup, next day.

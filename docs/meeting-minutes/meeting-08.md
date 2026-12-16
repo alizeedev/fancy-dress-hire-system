@@ -1,56 +1,19 @@
-# Meeting 8: Concept and app-type discussion
+# THE GRAND ATELIER
+## Meeting 08. Concept and application-type discussion
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Tuesday, 3 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Setup / initial planning  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem 
+**Minutes verified by:** Alizée
 
-Sprint Number: 0 (setup) | Date: 03/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Alizée, Sakshee, Anju, Preyashi, Faheem
+Alizée suggested royal ball and historical costumes, including court attire. Sakshee proposed The Grand Atelier as a luxury historical costume hire house, suggested collections and a colour palette, and raised the AVL tree as a possible structure. She summarised the coursework requirements: C#, a custom data structure, SQL, testing, a seven-page report, video and GitHub evidence. Anju questioned the choice of tree and compared WinForms with Web API. Preyashi asked for clarification of what the team needed to build. Faheem supported the concept.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+The group agreed on the premium costume hire concept. Console, WinForms and Web API remained under consideration; the AVL tree was a proposal, not the final choice.
 
-**Alizée**
-
-1. What was accomplished? Opened the coursework and asked what type of costumes to do. Suggested a royal ball theme (princess gowns, king outfits, court wear) with historical ball attire.
-2. What next? Gather ideas; agree the concept.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Pitched 'The Grand Atelier', a luxury historical costume hire house. Proposed collections, a colour palette and an AVL tree as the main data structure. Summarised the coursework (C# program, own data structure, SQL database, unit tests, 7-page report, video, repo) and its marks: project management 30, report 20, code 50.
-2. What next? Look for design references.
-3. Obstacles? None recorded.
-
-**Anju**
-
-1. What was accomplished? Liked the concept. Questioned the AVL tree and asked whether the team should pick WinForms or an API.
-2. What next? Decide the app type.
-3. Obstacles? Unsure what an AVL tree is and which app type to use.
-
-**Preyashi**
-
-1. What was accomplished? Liked the royal ball idea. Asked what the team actually has to build.
-2. What next? Understand the brief.
-3. Obstacles? Unclear whether it is a website or a program.
-
-**Faheem**
-1. Agreed on the concept and appreciated the approach to the work
-
-## Decisions and changes
-
-- Concept agreed: The Grand Atelier, a premium historical and royal costume hire house.
-- Coursework allows a console app, a WinForms app or a .NET Core Web API.
-
-## What needs improvement
-
-- App type is not decided and there is disagreement on whether a console app looks good enough.
-- Anju is not sure the AVL tree is needed. Left open.
-
-## Sources
-
-WhatsApp group chat
-
-## Next meeting
-
-Daily standup, next day.

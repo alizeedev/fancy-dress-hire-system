@@ -1,53 +1,27 @@
-# Meeting 31: Daily standup + plan change
+# THE GRAND ATELIER
+## Meeting 31. Sprint plan alignment and asynchronous repositories
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Thursday, 26 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 2 (25–30 November)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Sprint Number: 2 | Date: 26/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Preyashi, Alizée, Sakshee, Faheem
+Anju shared an updated Gantt chart and reported that pseudocode and complexity analysis were ready. Preyashi completed asynchronous DatabaseConnection and UserRepository changes, with query-error handling, and prepared costume/customer repositories. Alizée uploaded the project management records, including the Sprint 1 review, and followed up on outstanding minutes. 
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+The revised plan used five sprints: 17–24 Nov, 25–30 Nov, 1–4 Dec, 5–11 Dec and 12–18 Dec as originally scheduled at this point. The last two dates were revised later to 5–14 and 15–18 December. Finish the core work before optional recovery functionality.
 
-**Anju**
+### 3. Dated repository evidence
+**Commits by person**
+- **Alizée** (1): Add project management folder  and sprint schedule
+- **Preyashi** (1): Make DatabaseConnection and UserRepository async, add query error handling
+**Pull requests merged**
+- [PR #57](https://github.com/alizeedev/fancy-dress-hire-system/pull/57) `docs/project-management` (merged by Alizée)
+- [PR #56](https://github.com/alizeedev/fancy-dress-hire-system/pull/56) `feature/async-repositories` (merged by Anju (Arunima))
 
-1. What was accomplished? Sent the updated Gantt (sprint numbers corrected). Pseudocode + Big-O done.
-2. What next? HashTable + HashNode.
-3. Obstacles? None recorded.
-
-**Preyashi**
-
-1. What was accomplished? Async repositories done (#56).
-2. What next? Costume + Customer repositories.
-3. Obstacles? The forgot-password link needs extra SQL tables.
-
-**Alizée**
-
-1. What was accomplished? Sprint 1 review + retrospective merged (#57), two days late. Asked Faheem about minutes.
-2. What next? Sprint 2 board.
-3. Obstacles? Minutes still behind.
-
-**Sakshee**
-1. Continuation from previous meeting. No major changes
-
-**Faheem**
-1. Continuation from previous meeting. No major changes
-
-
-## Decisions and changes
-
-- The plan changed from three sprints to five after lecturer feedback. The 17 Nov plan had three sprints (17 Nov, 25 Nov, 5 Dec), and GitHub had four.
-- The Gantt now shows five: S2 25 Nov, S3 1 Dec, S4 5 Dec, S5 12 Dec.
-
-## What needs improvement
-
-- Forgot-password support needs extra database work and may not fit. Preyashi to say if it is too much.
-
-## Sources
-
-WhatsApp group chat, Gantt chart, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

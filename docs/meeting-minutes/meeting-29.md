@@ -1,45 +1,24 @@
-# Meeting 29: Daily standup + Sprint 1 close
+# THE GRAND ATELIER
+## Meeting 29. Sprint 1 close and login demonstration
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Tuesday, 24 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 1 (17–24 November)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem  
+**Minutes verified by:** Alizée  
 
-Sprint Number: 1 | Date: 24/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Sakshee, Preyashi, Faheem, Alizée
+Anju’s login/me field-name fix was merged through PR #47. Alizee, Sakshee, Preyashi and Faheem participated in the login demonstration to the lecturer and that the end-to-end login milestone was met. Alizée’s Sprint 1 review and retrospective were done. The 24 November plan also called for asynchronous repositories and consistent JSON error responses.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Close Sprint 1 against the login milestone and prepare Sprint 2, focused on the HashTable and repositories. The review document was uploaded later on 26 November (PR #57). 
 
-**Anju**
+### 3. Dated repository evidence
 
-1. What was accomplished? Login/me field-name fix merged (#47), on time.
-2. What next? HashTable pseudocode + Big-O (Sprint 2).
-3. Obstacles? None recorded.
+**Pull requests merged**
+- [PR #47](https://github.com/alizeedev/fancy-dress-hire-system/pull/47) `fix/auth-field-names` (merged by Sakshee)
 
-**Team (Sakshee, Preyashi, Faheem)**
-
-1. What was accomplished? Login demo shown to the lecturer. Sprint 1 goal 'Login works end to end' met.
-2. What next? Sprint 2 planning tomorrow.
-3. Obstacles? None recorded.
-
-**Alizée**
-
-1. What was accomplished? Sprint 1 review + retrospective due today.
-2. What next? Write it.
-3. Obstacles? Delivered 26 Nov, two days late.
-
-## Decisions and changes
-
-- Sprint 1 closes with the login milestone demonstrated.
-
-## What needs improvement
-
-- Sprint 1 had three late items: cookie auth, HashTable README, and the review itself.
-
-## Sources
-
-Gantt chart, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

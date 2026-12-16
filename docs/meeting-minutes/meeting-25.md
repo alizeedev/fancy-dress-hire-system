@@ -1,49 +1,18 @@
-# Meeting 25: Daily standup
+# THE GRAND ATELIER
+## Meeting 25. Authentication and database work in progress
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Friday, 20 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 1 (17–24 November)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee  
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Sprint Number: 1 | Date: 20/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Preyashi, Sakshee, Alizee, Faheem
+Anju was working on the Rental late-fee property and the authentication/README contract, which were due around this point. Preyashi was preparing the SQL Server script, DatabaseConnection, UserRepository and PasswordHasher. Sakshee and Alizee worked on the frontend and Sakshee had already delivered the initial login and dashboard pages and was preparing validation tests.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
-
-**Anju**
-
-1. What was accomplished? Late fee property on Rental model started.
-2. What next? Finish Program.cs cookie auth and the HashTable README contract (both due today).
-3. Obstacles? Both due today and not merged by the end of the day (merged 22 and 21 Nov).
-
-**Preyashi**
-
-1. What was accomplished? SQL script in progress.
-2. What next? DatabaseConnection, UserRepository, PasswordHasher (started today).
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Login and dashboard pages merged earlier.
-2. What next? Prepare model and PasswordHasher tests.
-3. Obstacles? None recorded.
-
-**Alizee**
-1. Continuation from previous meeting. No major changes
-**Faheem**
-1. Continuation from previous meeting. No major changes
-## Decisions and changes
-
-- No changes to scope today.
-
-## What needs improvement
-
-- Two of Anju's tasks missed their 20 Nov due date but she was able to start catching up.
-
-## Sources
-
-Gantt chart, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.
+No scope change was recorded. 

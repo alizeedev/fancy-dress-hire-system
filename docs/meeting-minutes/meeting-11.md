@@ -1,55 +1,22 @@
+# THE GRAND ATELIER
+## Meeting 11. Application-type decision and role finalisation
 
-# Meeting 11: Sprint 1 planning: app type decision and role finalisation
+**Date:** Friday, 6 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Setup / initial planning  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+### 1. Progress and discussion
 
-Sprint Number: 0 (setup) | Date: 06/11/2026
+Alizée ran an application-type poll and highlighted that WinForms does not run natively on macOS. Anju supported a console application and circulated the CST2550 Team Role Guide. Sakshee agreed that console was the safer choice. Faheem joined the discussion and was to maintain the minutes. The original notes record four votes for console and none for the other options.
 
-**Participants recorded that day (chat / tracker):** Alizée, Anju, Sakshee, Faheem, Preyashi
+### 2. Decisions, follow-up and blockers
 
-Minutes by: Faheem 
+Console application selected at this stage; deadline 18 December. Roles confirmed: Alizée (Scrum Master), Faheem (Secretary), Anju and Preyashi (Developers), Sakshee (Tester). Alizée was to update planning records. This choice was subsequently revised on 17 November.
 
-## Project progress
+### 3. Dated repository evidence
 
-**Alizée**
-
-1. What was accomplished? Ran a poll on the app type. Pointed out that WinForms does not run natively on macOS and that three members use Macs. Drafted Sprint 1 planning minutes because the team was behind. 
-2. What next? Update minutes and the board.
-3. Obstacles? Draft written after the discussion
-
-**Anju**
-
-1. What was accomplished? Argued for the console app. Shared the CST2550 Team Role Guide in the evening and asked everyone to read it.
-2. What next? Roles and plan.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Said the console app is the safest option and backed it.
-2. What next? Plan the sprints.
-3. Obstacles? None recorded.
-
-**Faheem**
-
-1. What was accomplished? Joined the chat in the evening ('I have been summoned').
-2. What next? Minutes from now on.
-3. Obstacles? 
-
-## Decisions and changes
-
-- Poll result: console app 4 votes, WinForms 0, Web API 0. Console app chosen.
-- Deadline confirmed as 18 Dec.
-- Role Guide shared and roles were fully finalised. Alizee as Scrum Master, Faheem as Secretary, Anju and Preyashi as Developers, and Sakshee as the Tester
-
-## What needs improvement
-
-- Minutes done earlier
-- Mac and Windows differences shaped the decision.
-
-## Sources
-
-WhatsApp group chat, Team Role Guide
-
-## Next meeting
-
-Daily standup, next day.
+**Meeting minutes edited:** 1 commit(s) by Alizée

@@ -1,51 +1,41 @@
-# Meeting 42: Daily standup
+# THE GRAND ATELIER
+## Meeting 42. Customer access, chat memory and timing tests
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Monday, 7 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 4 (5–14 December; revised dates)  
+**Participants recorded:** Anju, Sakshee, team / Preyashi and Alizée, Faheem   
+**Minutes prepared by:** Faheem  
+**Minutes verified by:** Alizée 
 
-Sprint Number: 4 | Date: 07/12/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Sakshee, Team, Faheem
+The standup initially described scheduled work on chat memory, route integration, timing tests and a team test pass. Same-day GitHub history records Anju implementing per-user eight-message ChatMemory and role-aware tools. Preyashi added registration, customer claims, own rentals/stats and protected admin endpoints; Sakshee integrated customer booking, receipts, route modal and timing tests. Alizée uploaded the Sprint 2 review. Faheem asked about the submission date and reminded members to start the report.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Submission date 18 December confirmed in the existing note. Keep customer data scoped to the signed-in CustomerId. Full integration testing was still to be completed. The direct array-scan benchmark was not yet merged; that came on 14 December (PR #158).
 
-**Anju**
+### 3. Dated repository evidence
 
-1. What was accomplished? Scheduled: chat memory (last messages); finish route endpoint and AI route tool.
-2. What next? Same.
-3. Obstacles? Route endpoint was due 6 Dec and is still open.
+**Commits by person**
+- **Preyashi** (10): Add GET /api/me/stats for the customer dashboard; Make admin-only endpoints require the Admin role; Customers can only get .ics reminders for their own rentals; Customers always book under their own CustomerId from the cookie; Add GET /api/me/rentals (customer's own rentals from the cookie); Add CustomerId claim at login; /login and /me return customerId and fullName; Add CustomerId to User and read it in UserRepository; Move grand_atelier.sql back to database/; Add POST /api/auth/register; userrepository updates for customer logn
+- **Anju (Arunima)** (9): Role-aware chat: customers only get available costumes; Late fee: returned date, no follow-ups for returned rentals; Prompt: late fee example + richer calculate_late_fee; calculate_late_fee: full sentence + already-returned check; hat memory: replay last 8 messages per user, save after each reply; Register HashTable<ChatMemory> singleton; Add ChatMemory class (last 8 messages, own arrays); Slim get_available_costumes to id, name, available, price; Active rentals: add startDate and totalCost
+- **Alizée** (1): Add Sprint 2 review and retrospective
+- **Sakshee** (4): Add customer self-book, printable receipt modal, calendar live preview; Add Stopwatch timing test at 100/1k/10k/100k items; Role-based conditionals + calendar real data (Task Cal) + rentals UX polish; Add chat bubble to all pages, Locate modal with Dijkstra route, fix form + button alignment
+**Pull requests merged**
+- [PR #136](https://github.com/alizeedev/fancy-dress-hire-system/pull/136) `feature/customer-own-booking` (merged by Anju (Arunima))
+- [PR #135](https://github.com/alizeedev/fancy-dress-hire-system/pull/135) `feature/role-aware-chat` (merged by Preyashi)
+- [PR #134](https://github.com/alizeedev/fancy-dress-hire-system/pull/134) `feature/richer-late-fee` (merged by Preyashi)
+- [PR #133](https://github.com/alizeedev/fancy-dress-hire-system/pull/133) `feature/customer-login` (merged by Anju (Arunima))
+- [PR #132](https://github.com/alizeedev/fancy-dress-hire-system/pull/132) `feature/chat-memory` (merged by Anju (Arunima))
+- [PR #131](https://github.com/alizeedev/fancy-dress-hire-system/pull/131) `docs/sprint-2-review` (merged by Alizée)
+- [PR #130](https://github.com/alizeedev/fancy-dress-hire-system/pull/130) `feature/slim-available-costumes` (merged by Preyashi)
+- [PR #129](https://github.com/alizeedev/fancy-dress-hire-system/pull/129) `fix/move-sql-back` (merged by Anju (Arunima))
+- [PR #128](https://github.com/alizeedev/fancy-dress-hire-system/pull/128) `feature/active-rental-fields` (merged by Preyashi)
+- [PR #127](https://github.com/alizeedev/fancy-dress-hire-system/pull/127) `feature/customer-roles` (merged by Anju (Arunima))
+- [PR #126](https://github.com/alizeedev/fancy-dress-hire-system/pull/126) `feature/self-book-and-receipt-sakshee` (merged by Anju (Arunima))
+- [PR #125](https://github.com/alizeedev/fancy-dress-hire-system/pull/125) `feature/hashtable-timing-tests-sakshee` (merged by Anju (Arunima))
+- [PR #124](https://github.com/alizeedev/fancy-dress-hire-system/pull/124) `feature/locate-and-roles-sakshee` (merged by Anju (Arunima))
 
-**Sakshee**
-
-1. What was accomplished? Scheduled: timing test, HashTable vs array scan at 100 / 1,000 / 10,000 / 100,000 items.
-2. What next? Timing test for the performance section.
-3. Obstacles? None recorded.
-
-**Team (Preyashi, Alizee)**
-
-1. What was accomplished? Scheduled: full team test of everything merged, fixes logged as GitHub issues.
-2. What next? Same.
-3. Obstacles? Depends on the route endpoint and chat memory.
-
-**Faheem**
-
-1. What was accomplished? Working on the minutes; asked about the submission date and sent reminder to start report work.
-2. What next? Finish minutes.
-3. Obstacles? 
-
-## Decisions and changes
-
-- Submission date confirmed as Fri 18 Dec.
-
-## What needs improvement
-
-- Sprint 4 had 14 tasks still to do and the code freeze is four days away.
-
-## Sources
-
-WhatsApp group chat, Sprint Tracker, Everything Left To Do (to 18 Dec)
-
-## Next meeting
-
-Daily standup, next day.

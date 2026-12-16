@@ -1,51 +1,18 @@
-# Meeting 13: Roles and SQL presentation preparation
+# THE GRAND ATELIER
+## Meeting 13. Role allocation and SQL presentation preparation
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Sunday, 8 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Setup / initial planning  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
+### 1. Progress and discussion
 
-Sprint Number: 0 (setup) | Date: 08/11/2026
+Alizée reminded the group that the SQL presentation was due on Tuesday and shared a breakdown of responsibilities. Preyashi said she would finish her SQL work as soon as possible, ideally the following day. Anju confirmed that the presentation was based on the coursework and planned to prepare the Costumes table. No separate technical update was recorded for Sakshee or Faheem.
 
-**Participants recorded that day (chat / tracker):** Alizée, Preyashi, Anju, Faheem , Sakshee
+### 2. Decisions, follow-up and blockers
 
-Minutes by: Faheem 
+Prepare the database material for Tuesday’s presentation. Preyashi’s SQL work was not yet confirmed complete.
 
-## Project progress
-
-**Alizée**
-
-1. What was accomplished? Reminded the team of the SQL presentation on Tuesday and that the SQL part of the project needs to be ready. Shared a role breakdown.
-2. What next? Finalise the presentation.
-3. Obstacles? None recorded.
-
-**Preyashi**
-
-1. What was accomplished? Said she would finalise the SQL work the next day or as soon as possible.
-2. What next? SQL part.
-3. Obstacles? Not completed yet.
-
-**Anju**
-
-1. What was accomplished? Noted that the SQL presentation is based on the coursework.
-2. What next? Prepare the Costumes table.
-3. Obstacles? None recorded.
-
-**Sakshee**
-1. Continuation from previous meeting. No major changes
-
-**Faheem**
-1. Continuation from previous meeting. No major changes
-
-
-## Decisions and changes
-
-- SQL part of the coursework to be fully ready for Tuesday.
-
-## What needs improvement
-
-
-## Sources
-
-WhatsApp group chat
-
-## Next meeting
-
-Daily standup, next day.

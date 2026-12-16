@@ -1,56 +1,38 @@
-# Meeting 41: Daily standup + tracker review
+# THE GRAND ATELIER
+## Meeting 41. Storeroom, role changes and tracker review
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Sunday, 6 December 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 4 (5–14 December; revised dates)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee 
+**Minutes prepared by:** Faheem   
+**Minutes verified by:** Alizée 
 
-Sprint Number: 4 | Date: 06/12/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Preyashi, Sakshee, Alizée, Faheem
+Anju integrated the route service and endpoint, AI route tools, rental HashTable and confirmed-return flow; the prompt was adjusted to use full tool names. Preyashi updated SQL role constraints and CustomerId and delivered calendar .ics functionality. Sakshee connected edit/delete to PUT/DELETE, added images with fallback, the reminder button and resizable Concierge panel. Alizée reviewed Sprint 3 status against the tracker.
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+The dated team message confirms AvailableQuantity stored and IsAvailable calculated. Use Admin and Customer roles; customer-specific endpoints and route integration remained follow-up work. Image size and outstanding documentation were concerns. The tracker’s reported 10/26 Sprint 4 status reflects the existing note, not an independently verified count.
 
-**Anju**
+### 3. Dated repository evidence
 
-1. What was accomplished? AI process_return (#113), HashTable<Rental> (#115), add_return_reminder + Concierge prompt (#118) merged. Shared the Sprint Tracker (3 sheets).
-2. What next? Route endpoint (in progress on feature/costume-route), find_costume_route tool.
-3. Obstacles? Two agent items were a day late.
+**Commits by person**
+- **Anju (Arunima)** (21): Prompt: full tool names so the model calls the right plugin; Prompt: find_costume_route rule + route example; Add find_costume_route AI tool (uses RouteFinder); Controller uses RouteFinder; register RouteFinder; Add RouteFinder service and RouteResult; Roles: Admin + Customer (Staff removed), tests updated; Add RouteResult model; Add GET /api/costumes/{id}/route (Dijkstra from the counter); Add StoreroomController with FindIndex helper; Add GetCostumeLocationAsync (parameterised); Prompt: no reservations, only offer tool-backed follow-ups, ask when unclear; get_overdue_rentals returns costume and customer names …
+- **Preyashi** (2): Fix CHECK quotes, add QUOTED_IDENTIFIER and GO after drops; Switch roles to Admin + Customer, add CustomerId on Users, test customer login
+- **Sakshee** (4): Add costume images folder with onerror monogram fallback and card polish; Add reminder button for .ics calendar downloads; Switch costumes edit/delete to PUT/DELETE; Add Atelier Concierge chat panel with markdown rendering and resize
+**Pull requests merged**
+- [PR #123](https://github.com/alizeedev/fancy-dress-hire-system/pull/123) `fix/tool-names` (merged by Preyashi)
+- [PR #120](https://github.com/alizeedev/fancy-dress-hire-system/pull/120) `feature/costume-route` (merged by Preyashi)
+- [PR #121](https://github.com/alizeedev/fancy-dress-hire-system/pull/121) `feature/user-roles` (merged by Preyashi)
+- [PR #122](https://github.com/alizeedev/fancy-dress-hire-system/pull/122) `feature/customer-roles` (merged by Anju (Arunima))
+- [PR #119](https://github.com/alizeedev/fancy-dress-hire-system/pull/119) `feature/dashboard-polish-sakshee` (merged by Anju (Arunima))
+- [PR #118](https://github.com/alizeedev/fancy-dress-hire-system/pull/118) `feature/return-reminder` (merged by Sakshee)
+- [PR #117](https://github.com/alizeedev/fancy-dress-hire-system/pull/117) `feature/costumes-crud-sakshee` (merged by Anju (Arunima))
+- [PR #116](https://github.com/alizeedev/fancy-dress-hire-system/pull/116) `feature/chat-panel-sakshee` (merged by Anju (Arunima))
+- [PR #115](https://github.com/alizeedev/fancy-dress-hire-system/pull/115) `feature/rental-hashtable` (merged by Preyashi)
+- [PR #113](https://github.com/alizeedev/fancy-dress-hire-system/pull/113) `feature/process-return` (merged by Sakshee)
+- [PR #114](https://github.com/alizeedev/fancy-dress-hire-system/pull/114) `feature/calender-ics` (merged by Anju (Arunima))
 
-**Preyashi**
-
-1. What was accomplished? Calendar .ics endpoint (#114), one day late.
-2. What next? Customer login: roles, CustomerId, /api/me/rentals.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? Chat panel with Confirm (#116), two days late. Costume images (#119), three days late. Costumes page on PUT/DELETE (#117).
-2. What next? Locate button after the route endpoint; timing test.
-3. Obstacles? Costume images total 94 MB; they need resizing.
-
-**Alizée**
-
-1. What was accomplished? Checked Sprint 3 completion against the tracker.
-2. What next? Update the board from the tracker.
-3. Obstacles? Sprint 2, 3 and 4 planning and review minutes still missing.
-
-**Faheem**
-
-1. Reminder to everyone to make sure report work starts soon so we are not behind schedule
-
-## Decisions and changes
-
-- Sprint Tracker is the source for sprint status: Sprints 1 to 3 delivered; Sprint 4 at 10 of 26 tasks.
-
-## What needs improvement
-
-- Sprint 3 finished with 8 late items.
-- 94 MB of costume images need resizing before submission.
-
-## Sources
-
-WhatsApp group chat, Sprint Tracker
-
-## Next meeting
-
-Daily standup, next day.

@@ -1,52 +1,34 @@
-# Meeting 35: Daily standup + Sprint 2 close
+# THE GRAND ATELIER
+## Meeting 35. Sprint 2 close and core endpoint delivery
 
-Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
+**Date:** Monday, 30 November 2026  
+**Project:** The Grand Atelier – A Royal & Historical Costume Hire System  
+**Module:** CST2550 – Software Engineering and Management  
+**Phase:** Sprint 2 (25–30 November)  
+**Participants recorded:** Alizée, Faheem, Anju, Preyashi, Sakshee   
+**Minutes prepared by:** Faheem  
+**Minutes verified by:** Alizée  
 
-Sprint Number: 2 | Date: 30/11/2026
+### 1. Progress and discussion
 
-**Participants recorded that day (chat / tracker):** Anju, Preyashi, Sakshee, Faheem, Alizee
+Anju delivered costume and dashboard endpoints, recent rentals with names/status, and a JSON error-handling safety net. Preyashi added customer GET/POST and active-rentals functionality, with SQL spacing and parameter fixes. Sakshee completed HashTable tests covering count, add/search, duplicate and missing keys, removal, resizing and collisions. 
 
-Minutes by: Faheem 
+### 2. Decisions, follow-up and blockers
 
-## Project progress
+Controllers would use repositories and HashTables directly where appropriate instead of the planned separate service layer. Carry forward GetAll/FindAll, thread safety, late fees and integration tasks. 
+### 3. Dated repository evidence
 
-**Anju**
-
-1. What was accomplished? Costumes + Dashboard endpoints (#64 #65 #66). Error handling with { error } responses (#67).
-2. What next? Sprint 3 work: GetAll/FindAll, lock, AI chat.
-3. Obstacles? None recorded.
-
-**Preyashi**
-
-1. What was accomplished? Rentals (active) + Customers endpoints (#73 #74).
-2. What next? Date-format fix, LateFeeCalculator.
-3. Obstacles? None recorded.
-
-**Sakshee**
-
-1. What was accomplished? HashTable unit tests merged (#72): 10 tests.
-2. What next? Remove-from-middle test; api.js data.error fixes.
-3. Obstacles? None recorded.
-
-**Faheem**
-1. Reminder to finish the sprint 2 retrospective otherwise will be backlogged on workload.
-
-**Alizee**
-1. Continuation from previous meeting. No major changes
-
-## Decisions and changes
-
-- Design decision: controllers call repositories and the HashTables directly; no separate service layer.
-
-## What needs improvement
-
-- Sprint 2 review and retrospective were due today and are not written. Sprint 2 finished 10 of 11 tasks.
-
-## Sources
-
-Sprint Tracker, Gantt chart
-
-## Next meeting
-
-Daily standup, next day.
+**Commits by person**
+- **Preyashi** (3): Add GET and POST /api/customers; i havent tested it yet; Fix sql spacing and missing email parameter
+- **Sakshee** (3): Add HashTable tests for resize and collisions; Add HashTable tests for missing keys, duplicates and Remove; Add HashTable tests for Count, Add and Search
+- **Anju (Arunima)** (5): Add exception handler safety net returning error JSON; Return 500 with error JSON when database is down at login; Add recentRentals with names, due date and status to dashboard stats; Look up costume and customer names for recent rentals; Add CustomerRepository and fetch recent rentals in dashboard
+**Pull requests merged**
+- [PR #74](https://github.com/alizeedev/fancy-dress-hire-system/pull/74) `feature/customers-controller` (merged by Sakshee)
+- [PR #73](https://github.com/alizeedev/fancy-dress-hire-system/pull/73) `feature/rentals.active` (merged by Anju (Arunima))
+- [PR #72](https://github.com/alizeedev/fancy-dress-hire-system/pull/72) `feature/tests-hashtable-sakshee` (merged by Anju (Arunima))
+- [PR #68](https://github.com/alizeedev/fancy-dress-hire-system/pull/68) `feature/rental-repository` (merged by Sakshee)
+- [PR #66](https://github.com/alizeedev/fancy-dress-hire-system/pull/66) `feature/dashboard-stats` (merged by Sakshee)
+- [PR #67](https://github.com/alizeedev/fancy-dress-hire-system/pull/67) `feature/error-handling` (merged by Sakshee)
+- [PR #64](https://github.com/alizeedev/fancy-dress-hire-system/pull/64) `feature/costumes-endpoint` (merged by Sakshee)
+- [PR #65](https://github.com/alizeedev/fancy-dress-hire-system/pull/65) `feature/dashboard-stats` (merged by Sakshee)
 
