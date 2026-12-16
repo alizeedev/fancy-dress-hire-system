@@ -1,6 +1,6 @@
 # Meeting 02 : Coursework timeline discussion
 
-**Date:** Wednesday, 27 October 2026   
+**Date:** Tuesday, 27 October 2026   
 **Format:** WhatsApp discussion 
 **Participants:** Faheem, Alizee, Sakshee, Anju, Preyashi
 **Minutes prepared by:** Alizee
