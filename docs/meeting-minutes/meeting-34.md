@@ -1,4 +1,4 @@
-# Meeting 21: Daily standup
+# Meeting 34: Daily standup
 
 Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
 
