@@ -1,4 +1,4 @@
-# Meeting 8: SQL presentation day
+# Meeting 15: SQL presentation day
 
 Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
 
