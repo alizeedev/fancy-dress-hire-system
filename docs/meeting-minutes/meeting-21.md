@@ -23,7 +23,7 @@ Sprint Number: 0 (setup) | Date: 16/11/2026
 **Faheem**
 
 1. What was accomplished? Keep recording meeting minutes
-2. What next? Minutes.
+2. What next? Minutes, Reminder to show progress to lecturer tomorrow for feedback.
 3. Obstacles? 
 
 **Sakshee**
