@@ -1,12 +1,12 @@
 # Meeting 05 : C# setup and database preparation
 
-**Date:** Wednesday, 4 November 2026   
+**Date:** Friday, 30 October 2026   
 **Format:** WhatsApp discussion 
-**Participants:** Everyone
-**Minutes prepared by:** Alizee
+**Participants:** Faheem, Alizee, Sakshee, Anju, Preyashi
+**Minutes prepared by:** Faheem
 
-**Discussion summary :** Discussed console application setup, how to set up mySQL and SQL storage.
+**Discussion summary :** Start Preparing the Github presentation as requested by the lecturer and understand how github is used so we are comfortable with the platform for the coursework
 
-**Follow-up:** Check that developers can open the repository and agree on database requirements.
+**Follow-up:** 
 
 
