@@ -1,4 +1,4 @@
-# Meeting 02 : Functional requirements discussion
+# Meeting 02 : Coursework timeline discussion
 
 **Date:** Wednesday, 27 October 2026   
 **Format:** WhatsApp discussion 
