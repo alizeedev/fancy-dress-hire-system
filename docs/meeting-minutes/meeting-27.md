@@ -29,7 +29,7 @@ Sprint Number: 1 | Date: 22/11/2026
 **Faheem**
 
 1. What was accomplished? HTML modals in progress.
-2. What next? Finish modals by 25 Nov.
+2. What next? Finish modals by 23 Nov.
 3. Obstacles? None recorded.
 
 **Alizee**
