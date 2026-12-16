@@ -1,12 +1,11 @@
 # Meeting 02 : Functional requirements discussion
 
-**Date:** Wednesday, 28 October 2026   
+**Date:** Wednesday, 27 October 2026   
 **Format:** WhatsApp discussion 
-**Participants:** Everyone
+**Participants:** Faheem, Alizee, Sakshee, Anju, Preyashi
 **Minutes prepared by:** Alizee
 
-**discussion summary:** Implement basic features; browse costumes, check availability, hire a costume, and record its return.
+**discussion summary:** Discussed timeline for coursework and considered planning how to move forward
 
-**Follow up:** Add agreed features into GitHub Issues or requirements notes.
-
+**Follow up:** Decide within the next few days and assign roles soon
 
