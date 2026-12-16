@@ -1,10 +1,9 @@
-# Meeting 07 : SQL constraints and example data
+# Meeting 07 : Issues with Mac users
 
-**Date:** Friday, 6 November 2026  
+**Date:** Sunday, 1 November 2026  
 **Format:** WhatsApp discussion 
-**Participants:** Everyone
-**Minutes prepared by:** Alizee
+**Participants:** Faheem, Alizee, Sakshee, Anju, Preyashi
+**Minutes prepared by:** Faheem
 
-**Discussion summary:** Considered validation rules for costume categories, prices, quantities and rental dates. We also discussed realistic sample costumes and customers.
-
+**Discussion summary:** Discussion about why the rider application is not working on the members with Mac and what can be a solution around this issue. Possible solution is to use a different non mac device. Alizee also came up with the possiblr solution of downloading an extension.
 
