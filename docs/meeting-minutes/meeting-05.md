@@ -1,4 +1,4 @@
-# Meeting 05 : C# setup and database preparation
+# Meeting 05 : Github Presentation
 
 **Date:** Friday, 30 October 2026   
 **Format:** WhatsApp discussion 
@@ -7,6 +7,6 @@
 
 **Discussion summary :** Start Preparing the Github presentation as requested by the lecturer and understand how github is used so we are comfortable with the platform for the coursework
 
-**Follow-up:** 
+
 
 
