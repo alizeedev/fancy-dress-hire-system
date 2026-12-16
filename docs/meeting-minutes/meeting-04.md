@@ -1,4 +1,4 @@
-# Meeting 04 : Costume themes and audience
+# Meeting 04 : Continuation of SQL presentation
 
 **Date:** Thursday, 29 october 2026  
 **Format:** WhatsApp discussion 
