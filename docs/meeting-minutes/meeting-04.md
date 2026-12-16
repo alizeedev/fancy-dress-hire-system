@@ -1,10 +1,10 @@
 # Meeting 04 : Costume themes and audience
 
-**Date:** Monday, 2 November 2026  
+**Date:** Thursday, 29 october 2026  
 **Format:** WhatsApp discussion 
-**Participants:** Everyone
-**Minutes prepared by:** Alizee 
+**Participants:** Faheem, Alizee, Anju, Sakshee, Preyashi
+**Minutes prepared by:** Faheem 
 
-**Discussion summary:** Keep the fancy dress hire system about an elegant costume concept instead of Halloween or supernatural themes
+**Discussion summary:** Working on the SQL presentation together and finishing it off to be able to present it to the class in next week's lab classes with the lecturer
 
 
