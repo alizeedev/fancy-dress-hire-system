@@ -1,4 +1,4 @@
-# Meeting 06 : Database tables and relationships
+# Meeting 06 : Github Repository
 
 **Date:** Saturday, 31 October 2026   
 **Format:** WhatsApp discussion
