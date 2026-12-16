@@ -6,6 +6,8 @@ Sprint Number: 1 | Date: 17/11/2026
 
 **Participants recorded that day (chat / tracker):** Alizée, Anju, Sakshee, Faheem, Preyashi
 
+Minutes by: Faheem 
+
 ## Project progress
 
 **Alizée**
