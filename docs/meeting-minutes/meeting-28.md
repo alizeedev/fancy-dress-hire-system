@@ -1,4 +1,4 @@
-# Meeting 15: Daily standup + end-to-end login test
+# Meeting 28: Daily standup + end-to-end login test
 
 Project Name: Grand Atelier (Fancy Dress Hire System) | Group Name: CST 2550 Group Work
 
