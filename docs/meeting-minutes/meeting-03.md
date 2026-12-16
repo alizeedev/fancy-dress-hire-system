@@ -1,11 +1,11 @@
-# Meeting 03 : Implementation approach
+# Meeting 03 : SQL presentation approach
 
-**Date:** Friday, 30 October 2026   
+**Date:** Wednesday, 28 October 2026   
 **Format:** WhatsApp discussion 
-**Participants:** Everyone
-**Minutes prepared by:** Alizee
+**Participants:** Faheem, Alizee, Anju, Sakshee, Preyashi
+**Minutes prepared by:** Faheem
 
-**Discussion summary:** Compared possible interfaces and tools for the coursework and considered what would work across the team’s computers.
+**Discussion summary:** Discussing the SQL presentation work to understand how that can possibly be helpful for the coursework while completing the task set out by the lecturer.
 
-**Decision:** C# console application was selected
+
 
