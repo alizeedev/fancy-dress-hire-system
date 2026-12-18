@@ -7,13 +7,13 @@ evidence for The Grand Atelier Fancy Dress Hire System.
 
 ## Sprint Schedule
 
-| Sprint | Start | End |
-|---|---|---|
+| Sprint | Start       | End         |
+|---|-------------|-------------|
 | Sprint 1 | 17 Nov 2026 | 24 Nov 2026 |
 | Sprint 2 | 25 Nov 2026 | 30 Nov 2026 |
-| Sprint 3 | 1 Dec 2026 | 4 Dec 2026 |
-| Sprint 4 | 5 Dec 2026 | 11 Dec 2026 |
-| Sprint 5 | 12 Dec 2026 | 18 Dec 2026 |
+| Sprint 3 | 1 Dec 2026  | 4 Dec 2026  |
+| Sprint 4 | 5 Dec 2026  | 14 Dec 2026 |
+| Sprint 5 | 15 Dec 2026 | 18 Dec 2026 |
 
 ## Project Management Evidence
 
